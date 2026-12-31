@@ -315,7 +315,7 @@ button {
     padding-bottom: clamp(0px, calc((100dvh - 700px) / 3), 48px);
   }
   .lb-figure { width: 100vw; }
-  .lb-count { font-size: 10px; }
+  .lb-count { font-size: 12px; }
   .lb-count-total { opacity: 0.45; }
   .lb-stage { width: 100vw; }
   .lb-img {
