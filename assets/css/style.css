@@ -1,14 +1,40 @@
-/* Lensa Amatir — mosaik foto rasio asli, font tipis. */
+/* Lensa Amatir — mosaik foto rasio asli, font tipis.
+   Gelap tampilan utama; sistem terang mendapat versi terang.
+   Tanpa tombol: skema mengikuti pengaturan sistem. */
 
 :root {
-  --bg: #fbfbf8;
-  --ink: #232a30;
-  --accent: #3e6b8c;
-  --grey: #6b747c;
-  --line: #d8d6d0;
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --ink: #ffffff;
+  --accent: #7ba7c4;
+  --grey: #ffffff;
+  --line: #2b2b2b;
+  --placeholder: #1c1c1c;
+  --site-name-opacity: 0.45;
+  --foot-ink: #ffffff;
+  --foot-opacity: 0.55;
+  --lb-bg: rgb(10 10 10 / 0.97);
+  --lb-ink: #ffffff;
   --edge: 28px;
   --gutter: 12px;
   --head-h: 54px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #fbfbf8;
+    --ink: #232a30;
+    --accent: #3e6b8c;
+    --grey: #6b747c;
+    --line: #d8d6d0;
+    --placeholder: #d8d6d0;
+    --site-name-opacity: 0.5;
+    --foot-ink: #6b747c;
+    --foot-opacity: 1;
+    --lb-bg: rgb(20 24 28 / 0.94);
+    --lb-ink: #fbfbf8;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -55,7 +81,7 @@ button {
   justify-self: start;
   color: inherit;
   font-size: 17px;
-  font-weight: 300;
+  font-weight: 500;
   letter-spacing: -0.01em;
   text-decoration: none;
 }
@@ -77,7 +103,7 @@ button {
   justify-self: end;
   margin: 0;
   color: var(--grey);
-  opacity: 0.5;
+  opacity: var(--site-name-opacity);
 }
 
 /* ===== Mosaik campur, tiap foto berdiri sendiri ===== */
@@ -100,7 +126,7 @@ button {
   flex: var(--ar) 1 0;
   min-width: 0;
   aspect-ratio: var(--ar);
-  background: var(--line);
+  background: var(--placeholder);
   transition: opacity 0.35s ease, filter 0.35s ease;
 }
 
@@ -136,7 +162,7 @@ button {
   display: grid;
   grid-template-columns: 64px 1fr 64px;
   align-items: center;
-  background: rgb(20 24 28 / 0.94);
+  background: var(--lb-bg);
 }
 
 .lightbox[hidden] { display: none; }
@@ -153,7 +179,7 @@ button {
 
 .lb-count {
   margin: 0 0 10px;
-  color: #fbfbf8;
+  color: var(--lb-ink);
   font-size: 14px;
 }
 
@@ -169,14 +195,14 @@ button {
 .lb-description {
   align-self: flex-start;
   margin-top: 10px;
-  color: #fbfbf8;
+  color: var(--lb-ink);
   font-size: 15px;
 }
 
 .lb-close,
 .lb-prev,
 .lb-next {
-  color: #fbfbf8;
+  color: var(--lb-ink);
   font-weight: 300;
   line-height: 1;
   opacity: 0.85;
@@ -217,7 +243,8 @@ button {
   display: flex;
   justify-content: space-between;
   gap: 24px;
-  color: var(--grey);
+  color: var(--foot-ink);
+  opacity: var(--foot-opacity);
   font-size: 13px;
 }
 

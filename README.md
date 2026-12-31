@@ -20,6 +20,9 @@ utama mengganti nama gambar terprosesnya.
 - Klik foto: lightbox foto besar di tengah, jumlah foto tepat di
   atas foto, deskripsi singkat di bawah kiri. Panah, keyboard, dan
   geser sentuh untuk pindah foto.
+- Gelap tampilan utama (latar hitam, teks putih); sistem terang
+  mendapat versi terang. Mengikuti pengaturan sistem, tanpa
+  tombol ganti tema.
 
 ## Struktur
 
