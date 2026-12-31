@@ -173,6 +173,11 @@
     current = (index + photos.length) % photos.length;
     var photo = photos[current];
     resetZoom();
+    /* Foto potret: area tampil lightbox HP dibatasi rasio 2:3,
+       fotonya sendiri tampil utuh di dalam area itu. */
+    var ar = tiles[current] ? parseFloat(tiles[current].dataset.ar) : 0;
+    lightbox.querySelector(".lb-stage")
+      .classList.toggle("portrait", !!ar && ar <= 1);
     lbImg.src = photo.src;
     lbImg.alt = photo.description;
     lbCount.textContent = (current + 1) + " / " + photos.length;
