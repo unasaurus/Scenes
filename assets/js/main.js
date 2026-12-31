@@ -33,7 +33,8 @@
   });
 
   /* Lightbox: jumlah di atas foto, deskripsi bawah kiri,
-     info kamera bawah kanan hanya bila datanya ada (data-camera). */
+     info kamera bawah kanan bila datanya ada (data-camera);
+     tanpa EXIF, tampil "@unasalee". */
   var lightbox = document.querySelector(".lightbox");
   var lbImg = lightbox.querySelector(".lb-img");
   var lbCount = lightbox.querySelector(".lb-count");
@@ -82,13 +83,8 @@
     lbImg.alt = img.alt;
     lbCount.textContent = (current + 1) + " / " + tiles.length;
     lbDescription.textContent = tile.dataset.description;
-    if (tile.dataset.camera) {
-      lbCamera.textContent = tile.dataset.camera;
-      lbCamera.hidden = false;
-    } else {
-      lbCamera.textContent = "";
-      lbCamera.hidden = true;
-    }
+    lbCamera.textContent = tile.dataset.camera || "@unasalee";
+    lbCamera.hidden = false;
   };
 
   var open = function (index) {

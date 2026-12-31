@@ -19,7 +19,8 @@ utama mengganti nama gambar terprosesnya.
   tempatnya muncul di atas tengah.
 - Klik foto: lightbox foto besar di tengah, jumlah foto tepat di
   atas foto, deskripsi singkat di bawah kiri, info kamera kecil
-  samar di bawah kanan hanya bila EXIF aslinya ada. Panah,
+  samar di bawah kanan bila EXIF aslinya ada; tanpa EXIF tampil
+  "@unasalee". Panah,
   keyboard, dan geser sentuh untuk pindah foto; klik dua kali,
   cubit, atau roda mouse untuk zoom, geser saat zoom.
 - Favicon gelap `favicon.svg` dan kartu bagikan (Open Graph /
@@ -52,7 +53,8 @@ utama mengganti nama gambar terprosesnya.
    singkat. Bila EXIF file aslinya ada, isi `data-camera` dari
    EXIF itu (mis. "24 mm · f/8 · 1/250 · ISO 100") dan field
    `camera` yang sama di `data/albums.json`; bila tidak ada,
-   kosongkan, jangan karang. Perbarui hitungan foto di footer.
+   kosongkan, jangan karang — lightbox menampilkan "@unasalee".
+   Perbarui hitungan foto di footer.
 3. Tambahkan foto ke `data/albums.json` dengan urutan yang sama:
 
    ```json
