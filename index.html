@@ -4,62 +4,84 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Photography | Unas Aleansa</title>
-  <meta name="description" content="Photographs by Unas Aleansa, grouped by album.">
+  <meta name="description" content="Photographs by Unas Aleansa, grouped by series.">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <header class="site-head">
-    <p class="kicker">From the field</p>
-    <h1>Photography</h1>
-    <p class="intro">Photos from work and trips, grouped by album.</p>
+    <a class="brand" href="">Unas Aleansa</a>
+    <p class="head-label" aria-hidden="true"><span class="num"></span><span class="name"></span><span class="count"></span></p>
   </header>
 
   <main>
-    <!-- Trial albums: thumbnails temporarily load from unasaleansa.com.
-         Replace them with original files in photos/<album-slug>/ later.
+    <!-- Trial series: photographs temporarily load from unasaleansa.com.
+         Replace them with original files in photos/<series-slug>/ later.
          Keep data/albums.json in sync with what is shown here. -->
-    <section class="albums" aria-label="Albums">
-      <article class="album">
-        <h2>Field Work</h2>
-        <div class="album-thumbs">
-          <img src="https://unasaleansa.com/images/pt-jkl-1_hu_5a92eea58174f46c.webp" alt="2 surveyors in safety vests working by an orange traditional gate, one holding a prism pole" loading="lazy">
-          <img src="https://unasaleansa.com/images/pt-jkl-2_hu_a612cf739ef2a281.webp" alt="Discussing survey documents on a construction site with scaffolding behind" loading="lazy">
-          <img src="https://unasaleansa.com/images/pt-jkl-3_hu_a3ddde7f7a30b967.webp" alt="Walking in a PT. Jati Konstruksi Lestari vest past a traditional gate" loading="lazy">
-          <img src="https://unasaleansa.com/images/pt-jkl-4_hu_6a6f7edd350a396.webp" alt="Survey team posing by a tent with a mountain in the background" loading="lazy">
-        </div>
-      </article>
-      <article class="album">
-        <h2>Projects</h2>
-        <div class="album-thumbs">
-          <img src="https://unasaleansa.com/images/drainase-1_hu_cdd3f33228ba476b.webp" alt="Measuring the roadside drainage area with a tape measure beside the channel" loading="lazy">
-          <img src="https://unasaleansa.com/images/pena-konsultan-1_hu_59f6b6b51cc968a5.webp" alt="Workers moving a beam reinforcement cage on site, watched up close, column reinforcement standing behind" loading="lazy">
-          <img src="https://unasaleansa.com/images/pena-konsultan-3_hu_952499f5b173f6ed.webp" alt="A worker in a yellow helmet working over slab reinforcement" loading="lazy">
-          <img src="https://unasaleansa.com/images/kunjungan-menteri-kkp-knmp-jember_hu_822ea727c6c91d2c.webp" alt="Minister Sakti Wahyu Trenggono and officials listening to an explanation at the KNMP construction site in Jember" loading="lazy">
-        </div>
-      </article>
-      <article class="album">
-        <h2>Places</h2>
-        <div class="album-thumbs">
-          <img src="https://unasaleansa.com/images/camping-kali-kebo_hu_623a061f50ff8661.webp" alt="The 5-person JKL team in survey vests posing by a blue tent at Kali Kebo, with a mountain behind them" loading="lazy">
-          <img src="https://unasaleansa.com/images/prapatan-mekkah-jls_hu_eca72bac6b313f69.webp" alt="The winding JLS road cut through dry hills at Prapatan Mekkah, with a green sign pointing to Trenggalek, Pucanglaban, and Kedung Tumpang" loading="lazy">
-          <img src="https://unasaleansa.com/images/kkn-pulau-tabuhan_hu_7c4c21859e8a7e78.webp" alt="KKN group members sitting in a small orange-canopied boat at sea on the Pulau Tabuhan trip" loading="lazy">
-          <img src="https://unasaleansa.com/images/pt-jkl-4_hu_6a6f7edd350a396.webp" alt="Survey team posing by a tent with a mountain in the background" loading="lazy">
-        </div>
-      </article>
-      <article class="album">
-        <h2>People</h2>
-        <div class="album-thumbs">
-          <img class="portrait" src="https://unasaleansa.com/images/about-me_hu_6ca8c9ef172801dc.webp" alt="Unas Aleansa in a white safety helmet and sunglasses, arms crossed, leaning on a red car at a construction site" loading="lazy">
-          <img class="portrait" src="https://unasaleansa.com/images/foto-unas_hu_78c717f94cf3b106.webp" alt="Portrait of Unas Aleansa" loading="lazy">
-          <img src="https://unasaleansa.com/images/presentasi-politani-ppn-prigi_hu_86a1919337feb53c.webp" alt="Group photo after the facility maintenance presentation at PPN Prigi, in front of the presentation screen" loading="lazy">
-          <img src="https://unasaleansa.com/images/kunjungan-menteri-kkp-knmp-jember_hu_822ea727c6c91d2c.webp" alt="Minister Sakti Wahyu Trenggono and officials listening to an explanation at the KNMP construction site in Jember" loading="lazy">
-        </div>
-      </article>
+    <section class="mosaic" aria-label="Photograph series">
+      <a class="tile feature-odd" href="field-work/#photo-1" data-album="field-work" data-num="01" data-name="Field Work" data-count="4" aria-label="Field Work, photograph 1 of 4">
+        <img src="https://unasaleansa.com/images/pt-jkl-1_hu_5a92eea58174f46c.webp" alt="2 surveyors in safety vests working by an orange traditional gate, one holding a prism pole" style="object-position: 32% center" loading="eager">
+      </a>
+      <a class="tile small-odd" href="field-work/#photo-2" data-album="field-work" data-num="01" data-name="Field Work" data-count="4" aria-label="Field Work, photograph 2 of 4">
+        <img src="https://unasaleansa.com/images/pt-jkl-2_hu_a612cf739ef2a281.webp" alt="Discussing survey documents on a construction site with scaffolding behind" loading="lazy">
+      </a>
+      <a class="tile small-odd" href="field-work/#photo-3" data-album="field-work" data-num="01" data-name="Field Work" data-count="4" aria-label="Field Work, photograph 3 of 4">
+        <img src="https://unasaleansa.com/images/pt-jkl-3_hu_a3ddde7f7a30b967.webp" alt="Walking in a PT. Jati Konstruksi Lestari vest past a traditional gate" loading="lazy">
+      </a>
+      <a class="tile small-odd mobile-hide" href="field-work/#photo-4" data-album="field-work" data-num="01" data-name="Field Work" data-count="4" aria-label="Field Work, photograph 4 of 4">
+        <img src="https://unasaleansa.com/images/pt-jkl-4_hu_6a6f7edd350a396.webp" alt="Survey team posing by a tent with a mountain in the background" style="object-position: center 40%" loading="lazy">
+      </a>
+      <a class="tile feature-even" href="projects/#photo-1" data-album="projects" data-num="02" data-name="Projects" data-count="4" aria-label="Projects, photograph 1 of 4">
+        <img src="https://unasaleansa.com/images/drainase-1_hu_cdd3f33228ba476b.webp" alt="Measuring the roadside drainage area with a tape measure beside the channel" loading="lazy">
+      </a>
+      <a class="tile small-even" href="projects/#photo-2" data-album="projects" data-num="02" data-name="Projects" data-count="4" aria-label="Projects, photograph 2 of 4">
+        <img src="https://unasaleansa.com/images/pena-konsultan-1_hu_59f6b6b51cc968a5.webp" alt="Workers moving a beam reinforcement cage on site, watched up close, column reinforcement standing behind" loading="lazy">
+      </a>
+      <a class="tile small-even" href="projects/#photo-3" data-album="projects" data-num="02" data-name="Projects" data-count="4" aria-label="Projects, photograph 3 of 4">
+        <img src="https://unasaleansa.com/images/pena-konsultan-3_hu_952499f5b173f6ed.webp" alt="A worker in a yellow helmet working over slab reinforcement" loading="lazy">
+      </a>
+      <a class="tile small-even mobile-hide" href="projects/#photo-4" data-album="projects" data-num="02" data-name="Projects" data-count="4" aria-label="Projects, photograph 4 of 4">
+        <img src="https://unasaleansa.com/images/kunjungan-menteri-kkp-knmp-jember_hu_822ea727c6c91d2c.webp" alt="Minister Sakti Wahyu Trenggono and officials listening to an explanation at the KNMP construction site in Jember" loading="lazy">
+      </a>
+      <a class="tile feature-odd" href="places/#photo-1" data-album="places" data-num="03" data-name="Places" data-count="4" aria-label="Places, photograph 1 of 4">
+        <img src="https://unasaleansa.com/images/camping-kali-kebo_hu_623a061f50ff8661.webp" alt="The 5-person JKL team in survey vests posing by a blue tent at Kali Kebo, with a mountain behind them" style="object-position: center 40%" loading="lazy">
+      </a>
+      <a class="tile small-odd" href="places/#photo-2" data-album="places" data-num="03" data-name="Places" data-count="4" aria-label="Places, photograph 2 of 4">
+        <img src="https://unasaleansa.com/images/prapatan-mekkah-jls_hu_eca72bac6b313f69.webp" alt="The winding JLS road cut through dry hills at Prapatan Mekkah, with a green sign pointing to Trenggalek, Pucanglaban, and Kedung Tumpang" loading="lazy">
+      </a>
+      <a class="tile small-odd" href="places/#photo-3" data-album="places" data-num="03" data-name="Places" data-count="4" aria-label="Places, photograph 3 of 4">
+        <img src="https://unasaleansa.com/images/kkn-pulau-tabuhan_hu_7c4c21859e8a7e78.webp" alt="KKN group members sitting in a small orange-canopied boat at sea on the Pulau Tabuhan trip" style="object-position: center 40%" loading="lazy">
+      </a>
+      <a class="tile small-odd mobile-hide" href="places/#photo-4" data-album="places" data-num="03" data-name="Places" data-count="4" aria-label="Places, photograph 4 of 4">
+        <img src="https://unasaleansa.com/images/pt-jkl-4_hu_6a6f7edd350a396.webp" alt="Survey team posing by a tent with a mountain in the background" style="object-position: center 40%" loading="lazy">
+      </a>
+      <a class="tile feature-even" href="people/#photo-1" data-album="people" data-num="04" data-name="People" data-count="4" aria-label="People, photograph 1 of 4">
+        <img src="https://unasaleansa.com/images/about-me_hu_6ca8c9ef172801dc.webp" alt="Unas Aleansa in a white safety helmet and sunglasses, arms crossed, leaning on a red car at a construction site" style="object-position: center 18%" loading="lazy">
+      </a>
+      <a class="tile small-even" href="people/#photo-2" data-album="people" data-num="04" data-name="People" data-count="4" aria-label="People, photograph 2 of 4">
+        <img src="https://unasaleansa.com/images/foto-unas_hu_78c717f94cf3b106.webp" alt="Portrait of Unas Aleansa" style="object-position: center 15%" loading="lazy">
+      </a>
+      <a class="tile small-even" href="people/#photo-3" data-album="people" data-num="04" data-name="People" data-count="4" aria-label="People, photograph 3 of 4">
+        <img src="https://unasaleansa.com/images/presentasi-politani-ppn-prigi_hu_86a1919337feb53c.webp" alt="Group photo after the facility maintenance presentation at PPN Prigi, in front of the presentation screen" style="object-position: center 35%" loading="lazy">
+      </a>
+      <a class="tile small-even mobile-hide" href="people/#photo-4" data-album="people" data-num="04" data-name="People" data-count="4" aria-label="People, photograph 4 of 4">
+        <img src="https://unasaleansa.com/images/kunjungan-menteri-kkp-knmp-jember_hu_822ea727c6c91d2c.webp" alt="Minister Sakti Wahyu Trenggono and officials listening to an explanation at the KNMP construction site in Jember" loading="lazy">
+      </a>
     </section>
   </main>
 
   <footer class="site-foot">
-    <p><a href="https://unasaleansa.com">Unas Aleansa</a></p>
+    <p class="series-label">Series</p>
+    <ol class="series-list">
+        <li><a href="field-work/"><span class="num">01</span>Field Work<span class="count">4</span></a></li>
+        <li><a href="projects/"><span class="num">02</span>Projects<span class="count">4</span></a></li>
+        <li><a href="places/"><span class="num">03</span>Places<span class="count">4</span></a></li>
+        <li><a href="people/"><span class="num">04</span>People<span class="count">4</span></a></li>
+    </ol>
+    <div class="foot-row">
+      <p>16 photographs in 4 series</p>
+      <p>&copy; Unas Aleansa. All rights reserved.</p>
+    </div>
   </footer>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>
