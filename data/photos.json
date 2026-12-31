@@ -54,5 +54,9 @@
   {
     "src": "photos/view-HMS.jpg", "place": "Site",
     "description": "Civil Engineering Flags"
+  },
+  {
+    "src": "photos/about.jpg", "place": "Construction Site",
+    "description": "At a construction site."
   }
 ]
