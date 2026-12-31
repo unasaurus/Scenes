@@ -1,8 +1,7 @@
 [
   {
     "src": "photos/gedung-jogja.jpg", "place": "Building",
-    "description": "Building",
-    "feature": true
+    "description": "Building"
   },
   {
     "src": "https://unasaleansa.com/images/foto-unas_hu_78c717f94cf3b106.webp", "place": "Portrait",
@@ -34,8 +33,7 @@
   },
   {
     "src": "photos/gw-tumpak-sewu.jpg", "place": "Vacation",
-    "description": "Tumpak Sewu on Action",
-    "feature": true
+    "description": "Tumpak Sewu on Action"
   },
   {
     "src": "photos/gw-tumpak-sewu-1.jpg", "place": "Vacation",

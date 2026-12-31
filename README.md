@@ -16,9 +16,8 @@ dari unasaleansa.com.
   saat foto diklik.
 - Mosaik satu grid rapat tanpa album/kelompok dan tanpa
   lubang kosong. Tanpa tanggal, tanpa filter, tanpa halaman
-  album. Foto bertanda `"feature": true` di
-  `data/photos.json` boleh di posisi mana pun, tidak harus
-  urutan tertentu, dan tampil besar 2x2; foto landscape
+  album. Foto urutan ke-1, ke-8, ke-15, dst (tiap 7) di
+  `data/photos.json` otomatis tampil besar 2x2; foto landscape
   melebar 2 kolom supaya tidak terpotong parah; sel sisa
   diisi pelebaran ubin tetangga. Lightbox tetap utuh rasio
   asli.
@@ -71,20 +70,9 @@ dari unasaleansa.com.
    Jangan lupa koma di akhir entri sebelumnya. Entri terakhir
    tanpa koma sesudah `}`.
 
-   Mau foto itu tampil besar? Tambahkan baris `"feature": true`
-   (jangan lupa koma sesudah baris `description`):
-
-   ```json
-   {
-     "src": "photos/kali-kebo.jpg", "place": "Kali Kebo",
-     "description": "Camping at Kali Kebo.",
-     "feature": true
-   },
-   ```
-
-   Tandanya boleh di foto mana saja, acak; mosaik mengisi
-   celah sendiri supaya tetap rapat tanpa lubang. Hapus barisnya (dan koma di `description`) untuk
-   mengecilkan lagi.
+   Foto besar otomatis: urutan ke-1, ke-8, ke-15, dst (tiap 7)
+   tampil besar, tanpa tanda apa pun di json. Mau foto tertentu
+   yang besar, pindahkan urutannya ke posisi itu.
 
 Hapus foto: hapus 4 barisnya dari `data/photos.json` dan file
 fotonya. Edit: ubah `place`/`description`, atau timpa file foto

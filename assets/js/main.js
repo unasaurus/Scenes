@@ -10,8 +10,8 @@
   var tiles = [];
   var defaultPlace = "";
 
-  /* Mosaik satu grid rapat, tanpa band terpisah. Foto
-     "feature": true boleh di posisi mana pun dan tampil besar
+  /* Mosaik satu grid rapat, tanpa band terpisah. Foto urutan
+     ke-1, ke-8, ke-15, dst (tiap 7) otomatis tampil besar
      2x2; foto landscape melebar 2 kolom supaya tidak terpotong
      parah di ubin potret. Ubin ditempatkan first-fit mengisi
      celah (dense), lalu sel kosong yang tersisa di baris
@@ -123,21 +123,18 @@
 
   var build = function (list) {
     photos = list;
-    var firstFeature = photos.filter(function (photo) {
-      return photo.feature;
-    })[0];
-    defaultPlace = (firstFeature || photos[0] || {}).place || "";
+    defaultPlace = (photos[0] || {}).place || "";
     placeLabel.textContent = defaultPlace;
     tiles = photos.map(function (photo, index) {
       var tile = document.createElement("button");
       tile.type = "button";
-      tile.className = "tile" + (photo.feature ? " feature" : "");
+      tile.className = "tile" + (index % 7 === 0 ? " feature" : "");
       tile.setAttribute("aria-label",
         "View large photograph, " + photo.description);
       var img = document.createElement("img");
       img.src = photo.src;
       img.alt = photo.description;
-      img.loading = photo.feature || index < 4 ? "eager" : "lazy";
+      img.loading = index % 7 === 0 || index < 4 ? "eager" : "lazy";
       img.addEventListener("load", function () {
         if (img.naturalWidth > img.naturalHeight * 1.1 &&
             !tile.classList.contains("wide")) {

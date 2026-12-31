@@ -97,7 +97,7 @@ button {
 
 /* ===== Mosaik satu grid rapat =====
    Grid 5 kolom, ubin ditempatkan main.js first-fit
-   mengisi celah: foto bertanda "feature": true tampil
+   mengisi celah: foto ke-1, ke-8, ke-15, dst otomatis tampil
    besar 2x2, foto landscape melebar 2 kolom, sel sisa
    diisi pelebaran ubin tetangga. Tidak ada lubang kosong.
    Satu sel potret 2:3; lightbox tetap utuh rasio asli. */
