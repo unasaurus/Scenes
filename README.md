@@ -22,8 +22,12 @@ utama mengganti nama gambar terprosesnya.
   samar di bawah kanan bila EXIF aslinya ada; tanpa EXIF tampil
   "@unasalee". Panah, keyboard, dan geser sentuh untuk pindah
   foto; klik dua kali, cubit, atau roda mouse untuk zoom.
-- Favicon gelap `favicon.svg` dan kartu bagikan (Open Graph /
-  Twitter); gambar bagikannya sementara foto uji coba dari
+- Favicon sama dengan situs utama unasaleansa.com: bentuk gelap
+  `#232a30` transparan di tab terang (`favicon.svg`), bentuk
+  putih transparan di tab gelap (`favicon-white.svg`), dan
+  `apple-touch-icon.svg` putih di atas latar `#232a30`. Kartu
+  bagikan (Open Graph / Twitter); gambar bagikannya sementara
+  foto uji coba dari
   unasaleansa.com, nanti diganti file sendiri di repo ini.
 - Gelap tampilan utama (latar hitam, teks putih); sistem terang
   mendapat versi terang. Mengikuti pengaturan sistem, tanpa
