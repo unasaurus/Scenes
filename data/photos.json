@@ -14,5 +14,45 @@
   {
     "src": "photos/gedung-proyek-1.jpg", "place": "Building",
   "description": "Underconstruction Crane"
+  },
+  {
+  "src": "photos/gw-jkl.jpg", "place": "Site",
+  "description": "Me"
+  },
+  {
+    "src": "photos/gw-bareng-jkl.jpg", "place": "Site",
+  "description": "JKL Team on Vacation"
+  },
+  {
+    "src": "photos/gw-kkn-tabuhan.jpg", "place": "Vacation",
+  "description": "On The Way Tabuhan Island"
+  },
+  {
+    "src": "photos/gw-mirror-selfie.jpg", "place": "Site",
+  "description": "Mirror Selfie on Site"
+  },
+  {
+    "src": "photos/gw-tumpak-sewu.jpg", "place": "Vacation",
+  "description": "Tumpak Sewu on Action"
+  },
+  {
+    "src": "photos/gw-tumpak-sewu-1.jpg", "place": "Vacation",
+  "description": "Tumpak Sewu w/ JKL Team"
+  },
+  {
+    "src": "photos/prigi-bay.jpg", "place": "Port",
+  "description": "Tree"
+  },
+  {
+    "src": "photos/prigi-port.jpg", "place": "Port",
+  "description": "Prigi Port"
+  },
+  {
+    "src": "photos/prigi-port-1.jpg", "place": "Port",
+  "description": "Prigi Port"
+  },
+  {
+    "src": "photos/view-HMS.jpg", "place": "Site",
+  "description": "Civil Engineering Flags"
   }
 ]
