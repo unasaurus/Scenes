@@ -100,8 +100,8 @@ button {
    foto besar 2x2 kiri mulai baris pertama, foto besar 2x2
    kanan mulai baris kedua, tumpang tindih tanpa baris
    pemisah. Nomor besar ke-1, ke-8, ke-13, ke-20, dst.
-   Semua ubin potret 2:3, posisi diatur main.js, motif
-   terakhir dirapatkan tanpa lubang. Lightbox utuh rasio asli. */
+   Semua ubin potret 2:3, posisi diatur main.js, ubin ekor
+   motif terakhir tetap ukuran normal. Lightbox utuh rasio asli. */
 
 .mosaic {
   display: grid;

@@ -14,16 +14,17 @@ dari unasaleansa.com.
   di kiri, `place` foto aktif di tengah navbar. Halaman utama
   bersih tanpa judul di foto; deskripsi cukup tampil di lightbox
   saat foto diklik.
-- Mosaik satu grid rapat tanpa album/kelompok dan tanpa
-  lubang kosong. Tanpa tanggal, tanpa filter, tanpa halaman
+- Mosaik satu grid rapat tanpa album/kelompok. Tanpa
+  tanggal, tanpa filter, tanpa halaman
   album. Desktop grid 6 kolom, motif 3 baris (12 foto)
   berulang: foto besar 2x2 kiri mulai baris pertama motif,
   foto besar 2x2 kanan mulai baris kedua, tumpang tindih
   tanpa baris pemisah. Nomor foto besar ke-1, ke-8, ke-13,
   ke-20, ke-25, dst di `data/photos.json`, otomatis tanpa
-  tanda di json. Semua ubin potret 2:3; motif terakhir yang
-  belum lengkap dirapatkan tanpa lubang besar. Lightbox
-  tetap utuh rasio asli.
+  tanda di json. Semua ubin potret 2:3; ubin ekor motif
+  terakhir yang belum lengkap tetap ukuran normal, ruang
+  sisa di kanan/bawahnya kosong menunggu foto berikutnya.
+  Lightbox tetap utuh rasio asli.
 - Hover satu foto (desktop): foto lain meredup ringan tanpa
   frame, `place`-nya tampil di tengah navbar.
 - Di HP foto feature selebar penuh, foto kecil berpasangan,

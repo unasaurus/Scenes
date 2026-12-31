@@ -17,8 +17,9 @@
      besar: ke-1, ke-8, ke-13, ke-20, ke-25, dst. Semua ubin
      potret 2:3. Di HP foto besar selebar penuh, foto kecil
      berpasangan, urutan lurus. Motif terakhir yang belum
-     lengkap dirapatkan: ubin di kiri/atas lubang dilebarkan
-     atau dipajangkan sampai tidak ada lubang kosong. */
+     lengkap dibiarkan apa adanya: ubin ekor tetap ukuran
+     normal pola, ruang sisa di kanan/bawahnya kosong
+     menunggu foto berikutnya. */
   var isFeature = function (index) {
     var m = index % 12;
     return m === 0 || m === 7;
@@ -35,10 +36,6 @@
     var cols = mobile ? 2 : 6;
     var tailStart = Math.floor((tiles.length - 1) / 12) * 12;
     var tailCount = tiles.length - tailStart;
-    /* Sisa 2-3 foto: bagi rata selebar grid, jangan satu ubin
-       raksasa di samping foto besar. */
-    var tailWidths = !mobile && tailCount === 2 ? [3, 3] :
-      !mobile && tailCount === 3 ? [2, 2, 2] : null;
     var lastFeature = tailCount > 7 ? tailStart + 7 : tailStart;
     var spans = tiles.map(function (tile, index) {
       /* HP: foto kecil terakhir yang tidak berpasangan tampil
@@ -46,9 +43,6 @@
       if (mobile && index === tiles.length - 1 &&
           !isFeature(index) && (index - lastFeature) % 2 === 1) {
         return { c: 2, r: 2 };
-      }
-      if (tailWidths && index >= tailStart) {
-        return { c: tailWidths[index - tailStart], r: 2 };
       }
       return isFeature(index) ? { c: 2, r: 2 } : { c: 1, r: 1 };
     });
@@ -64,12 +58,6 @@
         });
       } else {
         spans.forEach(function (span, index) {
-          if (tailWidths && index >= tailStart) {
-            var x = 0;
-            for (var i = tailStart; i < index; i++) x += spans[i].c;
-            spots[index] = { x: x, y: tailStart / 12 * 3 };
-            return;
-          }
           var spot = motifSpots[index % 12];
           spots[index] = {
             x: spot[0],
@@ -92,11 +80,12 @@
       });
       return { grid: grid, spots: spots, overlap: overlap };
     };
-    /* Isi lubang motif terakhir: lebarkan ubin di kiri lubang
-       atau pajangkan ubin di atasnya, asal tidak menabrak ubin
+    /* HP saja: isi lubang dengan melebarkan ubin di kiri lubang
+       atau memajangkan ubin di atasnya, asal tidak menabrak ubin
        lain. Ubin kecil didahulukan; foto besar hanya dilebarkan
-       bila tidak ada pilihan lain. */
-    for (var guard = 0; guard < 100; guard++) {
+       bila tidak ada pilihan lain. Desktop tidak: ubin ekor
+       tetap ukuran normal, ruang sisa dibiarkan kosong. */
+    for (var guard = 0; mobile && guard < 100; guard++) {
       var placed = place();
       var hole = null;
       for (var hy = 0; hy < placed.grid.length && !hole; hy++) {
