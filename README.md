@@ -17,7 +17,9 @@ dari unasaleansa.com.
 - Mosaik satu grid rapat tanpa album/kelompok dan tanpa
   lubang kosong. Tanpa tanggal, tanpa filter, tanpa halaman
   album. Foto urutan ke-1, ke-8, ke-15, dst (tiap 7) di
-  `data/photos.json` otomatis tampil besar 2x2; foto landscape
+  `data/photos.json` otomatis tampil besar 2x2, posisinya
+  bergantian kiri-kanan (ke-1 kiri, ke-8 kanan, ke-15 kiri);
+  foto landscape
   melebar 2 kolom supaya tidak terpotong parah; sel sisa
   diisi pelebaran ubin tetangga. Lightbox tetap utuh rasio
   asli.
@@ -71,8 +73,9 @@ dari unasaleansa.com.
    tanpa koma sesudah `}`.
 
    Foto besar otomatis: urutan ke-1, ke-8, ke-15, dst (tiap 7)
-   tampil besar, tanpa tanda apa pun di json. Mau foto tertentu
-   yang besar, pindahkan urutannya ke posisi itu.
+   tampil besar bergantian kiri-kanan, tanpa tanda apa pun di
+   json. Mau foto tertentu yang besar, pindahkan urutannya ke
+   posisi itu.
 
 Hapus foto: hapus 4 barisnya dari `data/photos.json` dan file
 fotonya. Edit: ubah `place`/`description`, atau timpa file foto

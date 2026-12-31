@@ -12,11 +12,15 @@
 
   /* Mosaik satu grid rapat, tanpa band terpisah. Foto urutan
      ke-1, ke-8, ke-15, dst (tiap 7) otomatis tampil besar
-     2x2; foto landscape melebar 2 kolom supaya tidak terpotong
-     parah di ubin potret. Ubin ditempatkan first-fit mengisi
-     celah (dense), lalu sel kosong yang tersisa di baris
-     terakhir diisi dengan melebarkan/memajangkan ubin
-     tetangganya, jadi tidak ada lubang hitam di tengah. */
+     2x2 dan posisinya bergantian kiri-kanan: ke-1 kiri,
+     ke-8 kanan, ke-15 kiri, dst. Tanpa penanaman posisi ini
+     feature berikutnya selalu mulai lagi di kiri karena band
+     sebelumnya pas dua baris. Foto landscape melebar 2 kolom
+     supaya tidak terpotong parah di ubin potret. Ubin lain
+     ditempatkan first-fit mengisi celah (dense), lalu sel
+     kosong yang tersisa di baris terakhir diisi dengan
+     melebarkan/memajangkan ubin tetangganya, jadi tidak ada
+     lubang hitam di tengah. Di HP feature selebar penuh. */
   var layoutQueued = false;
   var layout = function () {
     if (!tiles.length) return;
@@ -28,7 +32,41 @@
     });
     var place = function () {
       var grid = [];
-      var spots = spans.map(function (span, index) {
+      var spots = new Array(spans.length);
+      var occupy = function (index, x, y) {
+        var span = spans[index];
+        for (var dy = 0; dy < span.r; dy++) {
+          grid[y + dy] = grid[y + dy] || [];
+          for (var dx = 0; dx < span.c; dx++) {
+            grid[y + dy][x + dx] = index;
+          }
+        }
+        spots[index] = { x: x, y: y };
+      };
+      /* Tanam feature dulu di sisi bergantian supaya tidak
+         selalu di kiri. Baris awal tiap feature dihitung dari
+         jumlah sel kelompok 7 fotonya: desktop 2 baris per
+         kelompok, HP 5 baris (feature + 3 pasang foto kecil),
+         jadi urutan visual tetap lurus. */
+      var featureRow = {};
+      var rowCursor = 0;
+      for (var start = 0; start < spans.length; start += 7) {
+        featureRow[start] = rowCursor;
+        var cells = 0;
+        for (var i = start; i < Math.min(start + 7, spans.length); i++) {
+          cells += spans[i].c * spans[i].r;
+        }
+        rowCursor += Math.ceil(cells / cols);
+      }
+      var featureNo = 0;
+      spans.forEach(function (span, index) {
+        if (!tiles[index].classList.contains("feature")) return;
+        var x = cols <= 2 ? 0 : (featureNo % 2 ? cols - span.c : 0);
+        occupy(index, x, featureRow[index]);
+        featureNo++;
+      });
+      spans.forEach(function (span, index) {
+        if (spots[index]) return;
         for (var y = 0; ; y++) {
           for (var x = 0; x + span.c <= cols; x++) {
             var free = true;
@@ -40,13 +78,8 @@
               }
             }
             if (free) {
-              for (var dy2 = 0; dy2 < span.r; dy2++) {
-                grid[y + dy2] = grid[y + dy2] || [];
-                for (var dx2 = 0; dx2 < span.c; dx2++) {
-                  grid[y + dy2][x + dx2] = index;
-                }
-              }
-              return { x: x, y: y };
+              occupy(index, x, y);
+              return;
             }
           }
         }
@@ -54,7 +87,8 @@
       return { grid: grid, spots: spots };
     };
     /* Isi lubang: lebarkan ubin di kiri lubang, atau
-       majangkan ubin di atasnya bila lubang di tepi kiri. */
+       majangkan ubin di atasnya bila lubang di tepi kiri.
+       Feature tidak dilebarkan, ukurannya tetap 2x2. */
     for (var guard = 0; guard < 40; guard++) {
       var placed = place();
       var hole = null;
@@ -70,8 +104,12 @@
         placed.grid[hole.y][hole.x - 1] : undefined;
       var above = hole.y > 0 && placed.grid[hole.y - 1] ?
         placed.grid[hole.y - 1][hole.x] : undefined;
-      if (left !== undefined && spans[left].c < cols) spans[left].c++;
-      else if (above !== undefined) spans[above].r++;
+      var expandable = function (index) {
+        return index !== undefined &&
+          !tiles[index].classList.contains("feature");
+      };
+      if (expandable(left) && spans[left].c < cols) spans[left].c++;
+      else if (expandable(above)) spans[above].r++;
       else break;
     }
     var final = place();
