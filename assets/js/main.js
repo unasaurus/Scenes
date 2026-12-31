@@ -165,27 +165,12 @@
     current = (index + photos.length) % photos.length;
     var photo = photos[current];
     resetZoom();
-    /* Foto potret: area tampil lightbox HP dibatasi rasio 2:3,
-       fotonya sendiri tampil utuh di dalam area itu. */
-    var ar = tiles[current] ? parseFloat(tiles[current].dataset.ar) : 0;
-    lightbox.querySelector(".lb-stage")
-      .classList.toggle("portrait", !!ar && ar <= 1);
     lbImg.src = photo.src;
     lbImg.alt = photo.description;
     lbCount.textContent = (current + 1) + " / " + photos.length;
     lbDescription.textContent = photo.description;
     document.title = photo.place + " | Unas Aleansa";
   };
-
-  /* Koreksi kelas potret dari ukuran asli foto yang tampil,
-     untuk berjaga bila ubinnya belum termuat saat diklik/digeser
-     (dataset.ar ubin masih kosong). */
-  lbImg.addEventListener("load", function () {
-    if (lbImg.naturalWidth && lbImg.naturalHeight) {
-      lightbox.querySelector(".lb-stage").classList.toggle(
-        "portrait", lbImg.naturalWidth <= lbImg.naturalHeight);
-    }
-  });
 
   var open = function (index) {
     lastFocus = document.activeElement;
