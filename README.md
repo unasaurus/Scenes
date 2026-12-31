@@ -20,9 +20,8 @@ utama mengganti nama gambar terprosesnya.
 - Klik foto: lightbox foto besar di tengah, jumlah foto tepat di
   atas foto, deskripsi singkat di bawah kiri, info kamera kecil
   samar di bawah kanan bila EXIF aslinya ada; tanpa EXIF tampil
-  "@unasalee". Panah,
-  keyboard, dan geser sentuh untuk pindah foto; klik dua kali,
-  cubit, atau roda mouse untuk zoom, geser saat zoom.
+  "@unasalee". Panah, keyboard, dan geser sentuh untuk pindah
+  foto; klik dua kali, cubit, atau roda mouse untuk zoom.
 - Favicon gelap `favicon.svg` dan kartu bagikan (Open Graph /
   Twitter); gambar bagikannya sementara foto uji coba dari
   unasaleansa.com, nanti diganti file sendiri di repo ini.
@@ -32,42 +31,38 @@ utama mengganti nama gambar terprosesnya.
 
 ## Struktur
 
-- `index.html` — header, mosaik, lightbox, footer.
-- `assets/css/style.css` — semua gaya.
-- `assets/js/main.js` — hover foto dan lightbox.
-- `data/albums.json` — daftar foto berdiri sendiri (`place` dan
-  `description` per foto), dijaga sama dengan yang tampil.
+- `data/photos.json` — satu-satunya daftar foto. Urutan daftar =
+  urutan mosaik.
 - `photos/` — file foto asli (dibuat bila perlu).
+- `index.html` — header, wadah mosaik, lightbox, footer.
+- `assets/css/style.css` — semua gaya.
+- `assets/js/main.js` — membaca daftar foto, menyusun mosaik,
+  hover, dan lightbox. Jumlah foto di footer dan lightbox
+  dihitung otomatis.
 
 ## Menambah foto
 
-1. Taruh foto di `photos/`, mis. `photos/01.jpg`. Simpan aslinya;
-   itu buktinya.
-2. Di `index.html`, tambahkan satu ubin ke baris `.tile-row` yang
-   seimbang. Ubin mengikuti orientasi foto: landscape
-   `class="tile is-landscape"` dengan `style="--ar: 1.5"`, potret
-   `is-portrait` dengan `--ar: 0.6667`, persegi `is-square` dengan
-   `--ar: 1`. Isi `data-place` (nama tempat) dan
-   `data-description` (deskripsi singkat satu kalimat; jangan
-   karang lokasi/detail), arahkan `<img>` ke fotonya, tulis `alt`
-   singkat. Bila EXIF file aslinya ada, isi `data-camera` dari
-   EXIF itu (mis. "24 mm · f/8 · 1/250 · ISO 100") dan field
-   `camera` yang sama di `data/albums.json`; bila tidak ada,
-   kosongkan, jangan karang — lightbox menampilkan "@unasalee".
-   Perbarui hitungan foto di footer.
-3. Tambahkan foto ke `data/albums.json` dengan urutan yang sama:
+1. Taruh foto di `photos/`, mis. `photos/kali-kebo.jpg`.
+2. Tambahkan 4 baris ke `data/photos.json`:
 
    ```json
    {
-     "photos": [
-       { "src": "photos/01.jpg", "orientation": "landscape",
-         "aspect": "3/2", "place": "Jember",
-         "description": "Deskripsi singkat satu kalimat." }
-     ]
-   }
+     "src": "photos/kali-kebo.jpg", "place": "Kali Kebo",
+     "description": "Berkemah di Kali Kebo."
+   },
    ```
 
-4. Bila bentuk `assets/css/style.css` atau `assets/js/main.js`
-   berubah, naikkan versi `?v=` di link-nya di `index.html`.
-   GitHub Pages menyimpan cache; HTML baru dengan CSS lama dari
-   cache bisa membuat mosaik kolaps jadi kosong.
+   Jangan lupa koma di akhir entri sebelumnya. Entri terakhir
+   tanpa koma sesudah `}`. Bila EXIF file aslinya ada, tambah
+   baris `"camera": "24 mm · f/8 · 1/250 · ISO 100"` dari EXIF
+   itu; bila tidak ada, kosongkan, jangan karang — lightbox
+   menampilkan "@unasalee".
+
+Hapus foto: hapus 4 barisnya dari `data/photos.json` dan file
+fotonya. Edit: ubah `place`/`description`, atau timpa file foto
+dengan nama yang sama.
+
+Bila bentuk `assets/css/style.css` atau `assets/js/main.js`
+berubah, naikkan versi `?v=` di link-nya di `index.html`.
+GitHub Pages menyimpan cache; HTML baru dengan CSS lama dari
+cache bisa membuat mosaik kolaps jadi kosong.

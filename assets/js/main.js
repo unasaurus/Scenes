@@ -1,4 +1,4 @@
-// Lensa Amatir — hover satu foto dan lightbox foto besar di tengah.
+// Lensa Amatir — daftar foto di data/photos.json, mosaik disusun di sini.
 // Lightbox: transisi halus, zoom klik dua kali / cubit / roda mouse.
 
 (function () {
@@ -6,7 +6,53 @@
 
   var mosaic = document.querySelector(".mosaic");
   var label = document.querySelector(".place-label");
-  var tiles = Array.prototype.slice.call(mosaic.querySelectorAll(".tile"));
+  var photos = [];
+  var tiles = [];
+
+  /* Baris mosaik: foto sebaris berbagi tinggi, lebar mengikuti
+     rasio asli tiap foto (diketahui saat gambar termuat). */
+  var layoutQueued = false;
+  var layout = function () {
+    if (!tiles.length) return;
+    var style = getComputedStyle(mosaic);
+    var width = mosaic.clientWidth -
+      parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    var gap = window.innerWidth <= 640 ? 3 : 6;
+    var target = Math.min(360, Math.max(110, width * 0.26));
+    var rows = [], row = [], sum = 0;
+    tiles.forEach(function (tile) {
+      var ar = parseFloat(tile.dataset.ar) || 1.5;
+      row.push(tile);
+      sum += ar;
+      if ((width - gap * (row.length - 1)) / sum <= target) {
+        rows.push({ tiles: row, sum: sum });
+        row = [];
+        sum = 0;
+      }
+    });
+    if (row.length) rows.push({ tiles: row, sum: sum });
+
+    mosaic.textContent = "";
+    rows.forEach(function (r, i) {
+      var rowEl = document.createElement("div");
+      rowEl.className = "tile-row";
+      var height = (width - gap * (r.tiles.length - 1)) / r.sum;
+      if (i === rows.length - 1 && height > target) {
+        rowEl.style.width =
+          ((r.sum * target + gap * (r.tiles.length - 1)) / width * 100) + "%";
+      }
+      r.tiles.forEach(function (tile) { rowEl.appendChild(tile); });
+      mosaic.appendChild(rowEl);
+    });
+  };
+  var queueLayout = function () {
+    if (layoutQueued) return;
+    layoutQueued = true;
+    requestAnimationFrame(function () {
+      layoutQueued = false;
+      layout();
+    });
+  };
 
   /* Hover: foto lain meredup, label tempat di atas tengah. */
   var clearHover = function () {
@@ -16,21 +62,49 @@
     });
     label.classList.remove("show");
   };
-
-  tiles.forEach(function (tile) {
+  var bindTile = function (tile, index) {
     var activate = function () {
       mosaic.classList.add("has-hover");
       tiles.forEach(function (other) {
         other.classList.toggle("in-hover", other === tile);
       });
-      label.textContent = tile.dataset.place;
+      label.textContent = photos[index].place;
       label.classList.add("show");
     };
     tile.addEventListener("mouseenter", activate);
     tile.addEventListener("focus", activate);
     tile.addEventListener("mouseleave", clearHover);
     tile.addEventListener("blur", clearHover);
-  });
+    tile.addEventListener("click", function () { open(index); });
+  };
+
+  var build = function (list) {
+    photos = list;
+    tiles = photos.map(function (photo, index) {
+      var tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "tile";
+      tile.setAttribute("aria-label",
+        "Lihat foto besar, " + photo.description);
+      var img = document.createElement("img");
+      img.src = photo.src;
+      img.alt = photo.description;
+      img.loading = index < 4 ? "eager" : "lazy";
+      img.addEventListener("load", function () {
+        if (img.naturalWidth && img.naturalHeight) {
+          tile.dataset.ar = img.naturalWidth / img.naturalHeight;
+          tile.style.setProperty("--ar", tile.dataset.ar);
+          queueLayout();
+        }
+      });
+      tile.appendChild(img);
+      bindTile(tile, index);
+      return tile;
+    });
+    document.getElementById("photo-count").textContent =
+      photos.length + " foto";
+    layout();
+  };
 
   /* Lightbox: jumlah di atas foto, deskripsi bawah kiri,
      info kamera bawah kanan bila datanya ada (data-camera);
@@ -75,15 +149,14 @@
   };
 
   var show = function (index) {
-    current = (index + tiles.length) % tiles.length;
-    var tile = tiles[current];
-    var img = tile.querySelector("img");
+    current = (index + photos.length) % photos.length;
+    var photo = photos[current];
     resetZoom();
-    lbImg.src = img.src;
-    lbImg.alt = img.alt;
-    lbCount.textContent = (current + 1) + " / " + tiles.length;
-    lbDescription.textContent = tile.dataset.description;
-    lbCamera.textContent = tile.dataset.camera || "@unasalee";
+    lbImg.src = photo.src;
+    lbImg.alt = photo.description;
+    lbCount.textContent = (current + 1) + " / " + photos.length;
+    lbDescription.textContent = photo.description;
+    lbCamera.textContent = photo.camera || "@unasalee";
     lbCamera.hidden = false;
   };
 
@@ -107,10 +180,6 @@
     document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus();
   };
-
-  tiles.forEach(function (tile, index) {
-    tile.addEventListener("click", function () { open(index); });
-  });
 
   lightbox.querySelector(".lb-close").addEventListener("click", close);
   lightbox.querySelector(".lb-prev").addEventListener("click", function () {
@@ -199,4 +268,23 @@
   };
   lbImg.addEventListener("pointerup", endPointer);
   lbImg.addEventListener("pointercancel", endPointer);
+
+  fetch("data/photos.json", { cache: "no-cache" })
+    .then(function (response) {
+      if (!response.ok) throw new Error(response.status);
+      return response.json();
+    })
+    .then(build)
+    .catch(function () {
+      var status = mosaic.querySelector(".mosaic-status");
+      if (status) status.textContent = "Foto gagal dimuat.";
+    });
+
+  var lastWidth = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth !== lastWidth) {
+      lastWidth = window.innerWidth;
+      queueLayout();
+    }
+  });
 })();

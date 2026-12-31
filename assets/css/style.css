@@ -111,7 +111,14 @@ button {
   gap: var(--gutter);
 }
 
+.mosaic-status {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.55;
+}
+
 .tile {
+  --ar: 1.5;
   position: relative;
   overflow: hidden;
   flex: var(--ar) 1 0;
