@@ -37,7 +37,7 @@ dari unasaleansa.com.
   membuka Instagram
   [@unasalee](https://www.instagram.com/unasalee/). Panah,
   keyboard, dan geser sentuh untuk pindah
-  foto; klik dua kali, cubit, atau roda mouse untuk zoom.
+  foto. Tanpa zoom.
 - Favicon sama dengan situs utama unasaleansa.com: bentuk gelap
   `#232a30` transparan di tab terang (`favicon.svg`), bentuk
   putih transparan di tab gelap (`favicon-white.svg`), dan

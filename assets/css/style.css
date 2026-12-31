@@ -196,16 +196,12 @@ button {
   width: auto;
   height: auto;
   object-fit: contain;
-  cursor: zoom-in;
   transform-origin: center;
   transition: transform 0.35s ease;
   user-select: none;
   -webkit-user-select: none;
 }
 
-.lb-img.zoomed { cursor: grab; }
-.lb-img.zoomed:active { cursor: grabbing; }
-.lb-img.no-transition { transition: none; }
 
 .lb-meta {
   align-self: stretch;
@@ -337,12 +333,6 @@ button {
   }
   .lb-prev { left: 0; }
   .lb-next { right: 0; }
-  /* Saat zoom, panah minggir supaya gestur bebas. */
-  .lightbox:has(.lb-img.zoomed) .lb-prev,
-  .lightbox:has(.lb-img.zoomed) .lb-next {
-    opacity: 0;
-    pointer-events: none;
-  }
   .site-foot { margin-top: 60px; }
 }
 
