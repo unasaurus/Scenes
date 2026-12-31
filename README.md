@@ -16,8 +16,12 @@ utama mengganti nama gambar terprosesnya.
   di kiri, label tempat di tengah.
 - Mosaik foto campur rasio asli, tiap foto berdiri sendiri tanpa
   album/kelompok. Tanpa tanggal, tanpa filter, tanpa halaman album.
-- Hover satu foto: foto lain meredup ringan tanpa frame, label
-  tempatnya muncul di atas tengah.
+- Hover satu foto (desktop): foto lain meredup ringan tanpa
+  frame, label tempatnya muncul di atas tengah.
+- Di HP mosaiknya foto besar pola 1-2 (landscape sendiri selebar
+  penuh, potret/persegi berpasangan), tanpa hover; judul gambar
+  pil tipis melayang di pojok bawah kiri tiap foto. Desktop
+  tetap mosaik campur seperti biasa, tanpa pil.
 - Klik foto: lightbox foto besar di tengah, jumlah foto tepat di
   atas foto, deskripsi singkat di bawah kiri, "@unasalee" kecil
   samar di bawah kanan yang membuka Instagram

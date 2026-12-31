@@ -17,27 +17,44 @@
     var style = getComputedStyle(mosaic);
     var width = mosaic.clientWidth -
       parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-    var gap = window.innerWidth <= 640 ? 3 : 6;
+    var mobile = window.innerWidth <= 640;
+    var gap = mobile ? 3 : 6;
     var target = Math.min(360, Math.max(110, width * 0.26));
     var rows = [], row = [], sum = 0;
-    tiles.forEach(function (tile) {
-      var ar = parseFloat(tile.dataset.ar) || 1.5;
-      row.push(tile);
-      sum += ar;
-      if ((width - gap * (row.length - 1)) / sum <= target) {
-        rows.push({ tiles: row, sum: sum });
-        row = [];
-        sum = 0;
+    if (mobile) {
+      /* HP: foto besar pola 1-2. Landscape sendiri selebar penuh,
+         potret/persegi berpasangan dua sebelahan. */
+      for (var i = 0; i < tiles.length; i++) {
+        var arM = parseFloat(tiles[i].dataset.ar) || 1.5;
+        var next = tiles[i + 1];
+        var arNext = next ? parseFloat(next.dataset.ar) || 1.5 : 0;
+        if (arM <= 1.05 && next && arNext <= 1.05) {
+          rows.push({ tiles: [tiles[i], next], sum: arM + arNext });
+          i++;
+        } else {
+          rows.push({ tiles: [tiles[i]], sum: arM });
+        }
       }
-    });
-    if (row.length) rows.push({ tiles: row, sum: sum });
+    } else {
+      tiles.forEach(function (tile) {
+        var ar = parseFloat(tile.dataset.ar) || 1.5;
+        row.push(tile);
+        sum += ar;
+        if ((width - gap * (row.length - 1)) / sum <= target) {
+          rows.push({ tiles: row, sum: sum });
+          row = [];
+          sum = 0;
+        }
+      });
+      if (row.length) rows.push({ tiles: row, sum: sum });
+    }
 
     mosaic.textContent = "";
     rows.forEach(function (r, i) {
       var rowEl = document.createElement("div");
       rowEl.className = "tile-row";
       var height = (width - gap * (r.tiles.length - 1)) / r.sum;
-      if (i === rows.length - 1 && height > target) {
+      if (!mobile && i === rows.length - 1 && height > target) {
         rowEl.style.width =
           ((r.sum * target + gap * (r.tiles.length - 1)) / width * 100) + "%";
       }
@@ -54,7 +71,8 @@
     });
   };
 
-  /* Hover: foto lain meredup, label tempat di atas tengah. */
+  /* Hover desktop saja: foto lain meredup, label tempat di atas
+     tengah. Di HP tanpa hover; judulnya pil di atas foto. */
   var clearHover = function () {
     mosaic.classList.remove("has-hover");
     tiles.forEach(function (tile) {
@@ -64,6 +82,7 @@
   };
   var bindTile = function (tile, index) {
     var activate = function () {
+      if (window.innerWidth <= 640) return;
       mosaic.classList.add("has-hover");
       tiles.forEach(function (other) {
         other.classList.toggle("in-hover", other === tile);
@@ -98,6 +117,10 @@
         }
       });
       tile.appendChild(img);
+      var pill = document.createElement("span");
+      pill.className = "tile-pill";
+      pill.textContent = photo.place;
+      tile.appendChild(pill);
       bindTile(tile, index);
       return tile;
     });
