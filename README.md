@@ -18,8 +18,13 @@ utama mengganti nama gambar terprosesnya.
 - Hover satu foto: foto lain meredup ringan tanpa frame, label
   tempatnya muncul di atas tengah.
 - Klik foto: lightbox foto besar di tengah, jumlah foto tepat di
-  atas foto, deskripsi singkat di bawah kiri. Panah, keyboard, dan
-  geser sentuh untuk pindah foto.
+  atas foto, deskripsi singkat di bawah kiri, info kamera kecil
+  samar di bawah kanan hanya bila EXIF aslinya ada. Panah,
+  keyboard, dan geser sentuh untuk pindah foto; klik dua kali,
+  cubit, atau roda mouse untuk zoom, geser saat zoom.
+- Favicon gelap `favicon.svg` dan kartu bagikan (Open Graph /
+  Twitter); gambar bagikannya sementara foto uji coba dari
+  unasaleansa.com, nanti diganti file sendiri di repo ini.
 - Gelap tampilan utama (latar hitam, teks putih); sistem terang
   mendapat versi terang. Mengikuti pengaturan sistem, tanpa
   tombol ganti tema.
@@ -44,7 +49,10 @@ utama mengganti nama gambar terprosesnya.
    `--ar: 1`. Isi `data-place` (nama tempat) dan
    `data-description` (deskripsi singkat satu kalimat; jangan
    karang lokasi/detail), arahkan `<img>` ke fotonya, tulis `alt`
-   singkat. Perbarui hitungan foto di footer.
+   singkat. Bila EXIF file aslinya ada, isi `data-camera` dari
+   EXIF itu (mis. "24 mm · f/8 · 1/250 · ISO 100") dan field
+   `camera` yang sama di `data/albums.json`; bila tidak ada,
+   kosongkan, jangan karang. Perbarui hitungan foto di footer.
 3. Tambahkan foto ke `data/albums.json` dengan urutan yang sama:
 
    ```json

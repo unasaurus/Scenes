@@ -163,7 +163,13 @@ button {
   grid-template-columns: 64px 1fr 64px;
   align-items: center;
   background: var(--lb-bg);
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
+
+.lightbox.open { opacity: 1; }
+
+.lightbox:not(.open) .lb-img { transform: scale(0.96); }
 
 .lightbox[hidden] { display: none; }
 
@@ -183,6 +189,11 @@ button {
   font-size: 14px;
 }
 
+.lb-stage {
+  overflow: hidden;
+  touch-action: none;
+}
+
 .lb-img {
   max-width: calc(100vw - 128px);
   max-height: calc(100vh - 150px);
@@ -190,13 +201,33 @@ button {
   width: auto;
   height: auto;
   object-fit: contain;
+  cursor: zoom-in;
+  transform-origin: center;
+  transition: transform 0.35s ease;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.lb-description {
-  align-self: flex-start;
+.lb-img.zoomed { cursor: grab; }
+.lb-img.zoomed:active { cursor: grabbing; }
+.lb-img.no-transition { transition: none; }
+
+.lb-meta {
+  align-self: stretch;
   margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
   color: var(--lb-ink);
-  font-size: 15px;
+}
+
+.lb-description { font-size: 15px; }
+
+.lb-camera {
+  font-size: 12px;
+  opacity: 0.55;
+  white-space: nowrap;
 }
 
 .lb-close,
@@ -269,10 +300,12 @@ button {
 
   .lightbox { grid-template-columns: 44px 1fr 44px; }
   .lb-img { max-width: calc(100vw - 88px); }
+  .lb-description { font-size: 13px; }
+  .lb-camera { font-size: 11px; }
   .lb-prev, .lb-next { font-size: 36px; }
   .site-foot { margin-top: 60px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile, .place-label { transition: none; }
+  .tile, .place-label, .lightbox, .lb-img { transition: none; }
 }
