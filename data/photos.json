@@ -2,5 +2,17 @@
   {
     "src": "https://unasaleansa.com/images/foto-unas_hu_78c717f94cf3b106.webp", "place": "Portrait",
     "description": "Portrait of Unas Aleansa."
+  },
+  {
+  "src": "photos/gedung-jogja.jpg", "place": "Building",
+  "description": "Building"
+  },
+  {
+    "src": "photos/gedung-proyek.jpg", "place": "Building",
+  "description": "Underconstruction"
+  },
+  {
+    "src": "photos/gedung-proyek-1.jpg", "place": "Building",
+  "description": "Underconstruction Crane"
   }
 ]
