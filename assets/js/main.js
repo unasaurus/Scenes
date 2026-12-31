@@ -60,25 +60,12 @@
           };
         });
       }
-      var grid = [], overlap = false;
-      spots.forEach(function (spot, index) {
-        var span = spans[index];
-        for (var dy = 0; dy < span.r; dy++) {
-          grid[spot.y + dy] = grid[spot.y + dy] || [];
-          for (var dx = 0; dx < span.c; dx++) {
-            if (grid[spot.y + dy][spot.x + dx] !== undefined) {
-              overlap = true;
-            }
-            grid[spot.y + dy][spot.x + dx] = index;
-          }
-        }
-      });
-      return { grid: grid, spots: spots, overlap: overlap };
+      return spots;
     };
-    var final = place();
+    var spots = place();
     mosaic.textContent = "";
     tiles.forEach(function (tile, index) {
-      var span = spans[index], spot = final.spots[index];
+      var span = spans[index], spot = spots[index];
       tile.style.gridColumn = (spot.x + 1) + " / span " + span.c;
       tile.style.gridRow = (spot.y + 1) + " / span " + span.r;
       /* Satu sel = potret 2:3, jadi rasio ubin mengikuti
@@ -97,8 +84,8 @@
   };
 
   /* Hover desktop saja: foto lain meredup, place foto aktif
-     tampil di tengah navbar. Di HP label mengikuti foto di
-     tengah layar saat scroll, tanpa hover-redup. */
+     tampil di tengah navbar. Di HP tanpa hover-redup dan
+     label place tidak tampil. */
   var clearHover = function () {
     mosaic.classList.remove("has-hover");
     tiles.forEach(function (tile) {
@@ -123,19 +110,30 @@
   };
 
   var build = function (list) {
-    photos = list;
+    photos = list.map(function (photo) {
+      return {
+        src: photo.src || "",
+        place: photo.place || "",
+        description: photo.description || ""
+      };
+    });
     defaultPlace = (photos[0] || {}).place || "";
     placeLabel.textContent = defaultPlace;
     tiles = photos.map(function (photo, index) {
       var tile = document.createElement("button");
       tile.type = "button";
-      tile.className = "tile" + (isFeature(index) ? " feature" : "");
-      tile.setAttribute("aria-label",
-        "View large photograph, " + photo.description);
+      tile.className = "tile";
+      tile.setAttribute("aria-label", photo.description
+        ? "View large photograph, " + photo.description
+        : "View large photograph");
       var img = document.createElement("img");
+      img.alt = "";
+      img.loading = index < 4 ? "eager" : "lazy";
+      img.decoding = "async";
+      img.addEventListener("error", function () {
+        tile.hidden = true;
+      });
       img.src = photo.src;
-      img.alt = photo.description;
-      img.loading = isFeature(index) || index < 4 ? "eager" : "lazy";
       tile.appendChild(img);
       bindTile(tile, index);
       return tile;
@@ -143,19 +141,6 @@
     document.getElementById("photo-count").textContent =
       photos.length + (photos.length === 1 ? " photograph" : " photographs");
     layout();
-    /* HP: label place mengikuti foto di tengah layar. */
-    if ("IntersectionObserver" in window) {
-      var observer = new IntersectionObserver(function (entries) {
-        if (window.innerWidth > 640) return;
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            placeLabel.textContent =
-              photos[tiles.indexOf(entry.target)].place;
-          }
-        });
-      }, { rootMargin: "-45% 0px -45% 0px" });
-      tiles.forEach(function (tile) { observer.observe(tile); });
-    }
   };
 
   /* Lightbox: jumlah di atas foto, deskripsi bawah kiri,
@@ -206,7 +191,9 @@
     lbImg.alt = photo.description;
     lbCount.textContent = (current + 1) + " / " + photos.length;
     lbDescription.textContent = photo.description;
-    document.title = photo.place + " | Unas Aleansa";
+    document.title = photo.place
+      ? photo.place + " | Unas Aleansa"
+      : "Scenes | Unas Aleansa";
   };
 
   var open = function (index) {
@@ -244,6 +231,19 @@
 
   document.addEventListener("keydown", function (event) {
     if (lightbox.hidden) return;
+    if (event.key === "Tab") {
+      var focusable = Array.prototype.slice.call(
+        lightbox.querySelectorAll("button, a[href]"));
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
     if (event.key === "Escape") close();
     if (event.key === "ArrowLeft") show(current - 1);
     if (event.key === "ArrowRight") show(current + 1);

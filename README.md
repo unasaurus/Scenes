@@ -43,8 +43,8 @@ dari unasaleansa.com.
   putih transparan di tab gelap (`favicon-white.svg`), dan
   `apple-touch-icon.svg` putih di atas latar `#232a30`. Kartu
   bagikan (Open Graph / Twitter); gambar bagikannya sementara
-  foto uji coba dari
-  unasaleansa.com, nanti diganti file sendiri di repo ini.
+  foto profil dari unasaleansa.com, nanti diganti file sendiri
+  di repo ini.
 - Gelap tampilan utama (latar hitam, teks putih); sistem terang
   mendapat versi terang. Mengikuti pengaturan sistem, tanpa
   tombol ganti tema.
