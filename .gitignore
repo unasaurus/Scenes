@@ -1,0 +1,8 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local previews
+*.local.html
