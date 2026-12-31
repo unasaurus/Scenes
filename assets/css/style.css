@@ -131,6 +131,7 @@ button {
   overflow: hidden;
   flex: var(--ar) 1 0;
   aspect-ratio: var(--ar);
+  background: var(--line);
   transition: opacity 0.35s ease;
 }
 
@@ -328,6 +329,7 @@ button {
 .album-photos img {
   width: 100%;
   object-fit: cover;
+  background: var(--line);
 }
 
 /* Photographs keep their own orientation in the column. */
@@ -429,6 +431,7 @@ button {
 .overview-grid button {
   position: relative;
   overflow: hidden;
+  background: var(--line);
 }
 
 /* Overview thumbnails follow each photograph's orientation too. */

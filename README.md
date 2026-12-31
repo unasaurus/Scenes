@@ -68,3 +68,7 @@ thumbnails will break if the main site renames its processed images.
    ```
 
 4. Keep the album order in `index.html` and `data/albums.json` the same.
+5. When `assets/css/style.css` or `assets/js/main.js` changes shape,
+   bump the `?v=` version on their links in every HTML file. GitHub
+   Pages caches them, and new HTML with a cached old stylesheet can
+   collapse the mosaic to nothing.
