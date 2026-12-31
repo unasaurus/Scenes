@@ -34,16 +34,11 @@
     if (!tiles.length) return;
     var mobile = window.innerWidth <= 640;
     var cols = mobile ? 2 : 6;
-    var tailStart = Math.floor((tiles.length - 1) / 12) * 12;
-    var tailCount = tiles.length - tailStart;
-    var lastFeature = tailCount > 7 ? tailStart + 7 : tailStart;
+    /* Ukuran ubin tetap normal di semua keadaan, termasuk
+       ekor: foto besar pola selebar penuh di HP, foto kecil
+       berpasangan potret. Sisa tak berpasangan dibiarkan
+       kosong di sampingnya, tidak dilebarkan. */
     var spans = tiles.map(function (tile, index) {
-      /* HP: foto kecil terakhir yang tidak berpasangan tampil
-         selebar penuh potret, bukan strip landscape. */
-      if (mobile && index === tiles.length - 1 &&
-          !isFeature(index) && (index - lastFeature) % 2 === 1) {
-        return { c: 2, r: 2 };
-      }
       return isFeature(index) ? { c: 2, r: 2 } : { c: 1, r: 1 };
     });
     var place = function () {
@@ -80,51 +75,6 @@
       });
       return { grid: grid, spots: spots, overlap: overlap };
     };
-    /* HP saja: isi lubang dengan melebarkan ubin di kiri lubang
-       atau memajangkan ubin di atasnya, asal tidak menabrak ubin
-       lain. Ubin kecil didahulukan; foto besar hanya dilebarkan
-       bila tidak ada pilihan lain. Desktop tidak: ubin ekor
-       tetap ukuran normal, ruang sisa dibiarkan kosong. */
-    for (var guard = 0; mobile && guard < 100; guard++) {
-      var placed = place();
-      var hole = null;
-      for (var hy = 0; hy < placed.grid.length && !hole; hy++) {
-        for (var hx = 0; hx < cols; hx++) {
-          if (!placed.grid[hy] || placed.grid[hy][hx] === undefined) {
-            hole = { x: hx, y: hy }; break;
-          }
-        }
-      }
-      if (!hole) break;
-      var left = hole.x > 0 && placed.grid[hole.y] ?
-        placed.grid[hole.y][hole.x - 1] : undefined;
-      var above = hole.y > 0 && placed.grid[hole.y - 1] ?
-        placed.grid[hole.y - 1][hole.x] : undefined;
-      /* Hanya ubin motif terakhir yang boleh berubah ukuran;
-         motif lengkap sebelumnya tidak disentuh. */
-      var tries = [];
-      [[left, "c"], [above, "r"]].forEach(function (t) {
-        if (t[0] !== undefined && t[0] >= tailStart &&
-            !isFeature(t[0])) tries.push(t);
-      });
-      [[left, "c"], [above, "r"]].forEach(function (t) {
-        if (t[0] !== undefined && t[0] >= tailStart &&
-            isFeature(t[0])) tries.push(t);
-      });
-      var filled = false;
-      for (var t = 0; t < tries.length && !filled; t++) {
-        var index = tries[t][0], dir = tries[t][1];
-        spans[index][dir]++;
-        var next = place();
-        if (!next.overlap && next.grid[hole.y] &&
-            next.grid[hole.y][hole.x] === index) {
-          filled = true;
-        } else {
-          spans[index][dir]--;
-        }
-      }
-      if (!filled) break;
-    }
     var final = place();
     mosaic.textContent = "";
     tiles.forEach(function (tile, index) {

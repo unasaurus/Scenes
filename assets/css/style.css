@@ -294,9 +294,11 @@ button {
 
   .site-head { gap: 8px; }
   .brand { font-size: 15px; }
-  .place-label { font-size: 13px; }
+  /* Label place hanya desktop; di HP navbar cukup nama. */
+  .place-label { display: none; }
   /* HP: grid 2 kolom, foto besar selebar penuh,
-     foto kecil berpasangan, tetap rapat tanpa lubang. */
+     foto kecil berpasangan potret; sisa ekor tak
+     berpasangan tetap ukuran normal, tidak dilebarkan. */
   .mosaic {
     grid-template-columns: repeat(2, 1fr);
     gap: 3px;

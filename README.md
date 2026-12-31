@@ -27,9 +27,10 @@ dari unasaleansa.com.
   Lightbox tetap utuh rasio asli.
 - Hover satu foto (desktop): foto lain meredup ringan tanpa
   frame, `place`-nya tampil di tengah navbar.
-- Di HP foto feature selebar penuh, foto kecil berpasangan,
-  tanpa hover-redup; label `place` di tengah navbar mengikuti
-  foto di tengah layar saat scroll.
+- Di HP foto feature selebar penuh, foto kecil berpasangan
+  potret; sisa ekor tak berpasangan tetap ukuran normal,
+  tidak dilebarkan selebar penuh. Tanpa hover-redup; label `place` di navbar tidak tampil di HP,
+  hanya di desktop.
 - Klik foto: lightbox foto besar di tengah, jumlah foto tepat di
   atas foto, deskripsi singkat di bawah kiri, "@unasalee" samar
   seukuran deskripsi dan segaris hurufnya di bawah kanan yang
