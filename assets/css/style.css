@@ -205,16 +205,17 @@ button {
   margin-top: 10px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  /* Baseline + ukuran font sama: garis tengah huruf deskripsi
+     dan "@unasalee" persis segaris, bukan cuma kotaknya. */
+  align-items: baseline;
   gap: 24px;
   color: var(--lb-ink);
+  font-size: 15px;
+  line-height: 1;
 }
-
-.lb-description { font-size: 15px; }
 
 .lb-instagram {
   color: inherit;
-  font-size: 12px;
   opacity: 0.55;
   white-space: nowrap;
   text-decoration: none;
@@ -309,9 +310,7 @@ button {
     height: auto;
     max-height: none;
   }
-  .lb-meta { padding-inline: 16px; }
-  .lb-description { font-size: 13px; }
-  .lb-instagram { font-size: 11px; }
+  .lb-meta { padding-inline: 16px; font-size: 13px; }
   .lb-prev,
   .lb-next {
     position: absolute;

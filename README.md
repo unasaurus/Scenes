@@ -23,8 +23,9 @@ utama mengganti nama gambar terprosesnya.
   penuh, potret/persegi berpasangan), tanpa hover dan tanpa
   judul di foto. Desktop mosaik campur seperti biasa.
 - Klik foto: lightbox foto besar di tengah, jumlah foto tepat di
-  atas foto, deskripsi singkat di bawah kiri, "@unasalee" kecil
-  samar di bawah kanan yang membuka Instagram
+  atas foto, deskripsi singkat di bawah kiri, "@unasalee" samar
+  seukuran deskripsi dan segaris hurufnya di bawah kanan yang
+  membuka Instagram
   [@unasalee](https://www.instagram.com/unasalee/). Panah,
   keyboard, dan geser sentuh untuk pindah
   foto; klik dua kali, cubit, atau roda mouse untuk zoom.
