@@ -1,4 +1,4 @@
-/* scenes — mosaik band, foto feature besar, font tipis.
+/* scenes — mosaik grid rapat, foto feature besar, font tipis.
    Gelap tampilan utama; sistem terang mendapat versi terang.
    Tanpa tombol: skema mengikuti pengaturan sistem. */
 
@@ -95,25 +95,18 @@ button {
   white-space: nowrap;
 }
 
-/* ===== Mosaik band: feature 2x2 + foto kecil 2:3 =====
-   Tiap band 7 foto, grid 5 kolom. Foto bertanda
-   "feature": true di photos.json tampil besar 2x2,
-   bergantian kiri/kanan per band (diatur main.js).
-   Ubin 2:3: foto persegi/landscape dicrop di ubin saja
-   (object-fit cover), lightbox tetap utuh rasio asli. */
+/* ===== Mosaik satu grid rapat =====
+   Grid 5 kolom, ubin ditempatkan main.js first-fit
+   mengisi celah: foto bertanda "feature": true tampil
+   besar 2x2, foto landscape melebar 2 kolom, sel sisa
+   diisi pelebaran ubin tetangga. Tidak ada lubang kosong.
+   Satu sel potret 2:3; lightbox tetap utuh rasio asli. */
 
 .mosaic {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gutter);
-  padding-inline: var(--edge);
-}
-
-.band {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  grid-auto-flow: dense;
   gap: var(--gutter);
+  padding-inline: var(--edge);
 }
 
 .mosaic-status {
@@ -131,16 +124,7 @@ button {
   transition: opacity 0.35s ease, filter 0.35s ease;
 }
 
-.tile.feature {
-  grid-column: span 2;
-  grid-row: span 2;
-  /* Rasio menjaga tinggi feature tetap 2 baris walau band-nya
-     kekurangan foto kecil (mis. feature di akhir daftar). */
-  aspect-ratio: 2 / 3;
-}
-
-.tile.feature-left { grid-column: 1 / span 2; }
-.tile.feature-right { grid-column: 4 / span 2; }
+/* Posisi, rentang, dan rasio ubin diatur main.js. */
 
 .tile img {
   position: absolute;
@@ -310,21 +294,12 @@ button {
   .site-head { gap: 8px; }
   .brand { font-size: 15px; }
   .place-label { font-size: 13px; }
+  /* HP: grid 2 kolom, feature/landscape selebar penuh,
+     foto kecil berpasangan, tetap rapat tanpa lubang. */
   .mosaic {
-    gap: 3px;
-    padding-inline: 4px;
-  }
-
-  /* HP: feature selebar penuh, foto kecil berpasangan. */
-  .band {
     grid-template-columns: repeat(2, 1fr);
     gap: 3px;
-  }
-
-  .tile.feature {
-    grid-column: span 2;
-    grid-row: auto;
-    aspect-ratio: 2 / 3;
+    padding-inline: 4px;
   }
 
   .mosaic.has-hover .tile {
