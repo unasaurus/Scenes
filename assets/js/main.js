@@ -10,92 +10,99 @@
   var tiles = [];
   var defaultPlace = "";
 
-  /* Mosaik satu grid rapat, tanpa band terpisah. Foto urutan
-     ke-1, ke-8, ke-15, dst (tiap 7) otomatis tampil besar
-     2x2 dan posisinya bergantian kiri-kanan: ke-1 kiri,
-     ke-8 kanan, ke-15 kiri, dst. Tanpa penanaman posisi ini
-     feature berikutnya selalu mulai lagi di kiri karena band
-     sebelumnya pas dua baris. Foto landscape melebar 2 kolom
-     supaya tidak terpotong parah di ubin potret. Ubin lain
-     ditempatkan first-fit mengisi celah (dense), lalu sel
-     kosong yang tersisa di baris terakhir diisi dengan
-     melebarkan/memajangkan ubin tetangganya, jadi tidak ada
-     lubang hitam di tengah. Di HP feature selebar penuh. */
+  /* Mosaik pola gambar unyaa: grid desktop 6 kolom, motif
+     3 baris (12 foto) berulang. Foto besar 2x2 kiri mulai
+     baris pertama motif, foto besar 2x2 kanan mulai baris
+     kedua, tumpang tindih tanpa baris pemisah. Nomor foto
+     besar: ke-1, ke-8, ke-13, ke-20, ke-25, dst. Semua ubin
+     potret 2:3. Di HP foto besar selebar penuh, foto kecil
+     berpasangan, urutan lurus. Motif terakhir yang belum
+     lengkap dirapatkan: ubin di kiri/atas lubang dilebarkan
+     atau dipajangkan sampai tidak ada lubang kosong. */
+  var isFeature = function (index) {
+    var m = index % 12;
+    return m === 0 || m === 7;
+  };
+  /* Posisi tiap foto dalam motif desktop: [kolom, baris]. */
+  var motifSpots = [
+    [0, 0], [2, 0], [3, 0], [4, 0], [5, 0], [2, 1],
+    [3, 1], [4, 1], [0, 2], [1, 2], [2, 2], [3, 2]
+  ];
   var layoutQueued = false;
   var layout = function () {
     if (!tiles.length) return;
-    var cols = window.innerWidth <= 640 ? 2 : 5;
-    var spans = tiles.map(function (tile) {
-      if (tile.classList.contains("feature")) return { c: 2, r: 2 };
-      if (tile.classList.contains("wide")) return { c: 2, r: 1 };
-      return { c: 1, r: 1 };
+    var mobile = window.innerWidth <= 640;
+    var cols = mobile ? 2 : 6;
+    var tailStart = Math.floor((tiles.length - 1) / 12) * 12;
+    var tailCount = tiles.length - tailStart;
+    /* Sisa 2-3 foto: bagi rata selebar grid, jangan satu ubin
+       raksasa di samping foto besar. */
+    var tailWidths = !mobile && tailCount === 2 ? [3, 3] :
+      !mobile && tailCount === 3 ? [2, 2, 2] : null;
+    var lastFeature = tailCount > 7 ? tailStart + 7 : tailStart;
+    var spans = tiles.map(function (tile, index) {
+      /* HP: foto kecil terakhir yang tidak berpasangan tampil
+         selebar penuh potret, bukan strip landscape. */
+      if (mobile && index === tiles.length - 1 &&
+          !isFeature(index) && (index - lastFeature) % 2 === 1) {
+        return { c: 2, r: 2 };
+      }
+      if (tailWidths && index >= tailStart) {
+        return { c: tailWidths[index - tailStart], r: 2 };
+      }
+      return isFeature(index) ? { c: 2, r: 2 } : { c: 1, r: 1 };
     });
     var place = function () {
-      var grid = [];
       var spots = new Array(spans.length);
-      var occupy = function (index, x, y) {
+      if (mobile) {
+        var x = 0, y = 0;
+        spans.forEach(function (span, index) {
+          if (span.c > 1 && x > 0) { x = 0; y++; }
+          spots[index] = { x: x, y: y };
+          x += span.c;
+          if (x >= cols) { x = 0; y += span.r; }
+        });
+      } else {
+        spans.forEach(function (span, index) {
+          if (tailWidths && index >= tailStart) {
+            var x = 0;
+            for (var i = tailStart; i < index; i++) x += spans[i].c;
+            spots[index] = { x: x, y: tailStart / 12 * 3 };
+            return;
+          }
+          var spot = motifSpots[index % 12];
+          spots[index] = {
+            x: spot[0],
+            y: spot[1] + Math.floor(index / 12) * 3
+          };
+        });
+      }
+      var grid = [], overlap = false;
+      spots.forEach(function (spot, index) {
         var span = spans[index];
         for (var dy = 0; dy < span.r; dy++) {
-          grid[y + dy] = grid[y + dy] || [];
+          grid[spot.y + dy] = grid[spot.y + dy] || [];
           for (var dx = 0; dx < span.c; dx++) {
-            grid[y + dy][x + dx] = index;
-          }
-        }
-        spots[index] = { x: x, y: y };
-      };
-      /* Tanam feature dulu di sisi bergantian supaya tidak
-         selalu di kiri. Baris awal tiap feature dihitung dari
-         jumlah sel kelompok 7 fotonya: desktop 2 baris per
-         kelompok, HP 5 baris (feature + 3 pasang foto kecil),
-         jadi urutan visual tetap lurus. */
-      var featureRow = {};
-      var rowCursor = 0;
-      for (var start = 0; start < spans.length; start += 7) {
-        featureRow[start] = rowCursor;
-        var cells = 0;
-        for (var i = start; i < Math.min(start + 7, spans.length); i++) {
-          cells += spans[i].c * spans[i].r;
-        }
-        rowCursor += Math.ceil(cells / cols);
-      }
-      var featureNo = 0;
-      spans.forEach(function (span, index) {
-        if (!tiles[index].classList.contains("feature")) return;
-        var x = cols <= 2 ? 0 : (featureNo % 2 ? cols - span.c : 0);
-        occupy(index, x, featureRow[index]);
-        featureNo++;
-      });
-      spans.forEach(function (span, index) {
-        if (spots[index]) return;
-        for (var y = 0; ; y++) {
-          for (var x = 0; x + span.c <= cols; x++) {
-            var free = true;
-            for (var dy = 0; dy < span.r && free; dy++) {
-              for (var dx = 0; dx < span.c; dx++) {
-                if (grid[y + dy] && grid[y + dy][x + dx] !== undefined) {
-                  free = false; break;
-                }
-              }
+            if (grid[spot.y + dy][spot.x + dx] !== undefined) {
+              overlap = true;
             }
-            if (free) {
-              occupy(index, x, y);
-              return;
-            }
+            grid[spot.y + dy][spot.x + dx] = index;
           }
         }
       });
-      return { grid: grid, spots: spots };
+      return { grid: grid, spots: spots, overlap: overlap };
     };
-    /* Isi lubang: lebarkan ubin di kiri lubang, atau
-       majangkan ubin di atasnya bila lubang di tepi kiri.
-       Feature tidak dilebarkan, ukurannya tetap 2x2. */
-    for (var guard = 0; guard < 40; guard++) {
+    /* Isi lubang motif terakhir: lebarkan ubin di kiri lubang
+       atau pajangkan ubin di atasnya, asal tidak menabrak ubin
+       lain. Ubin kecil didahulukan; foto besar hanya dilebarkan
+       bila tidak ada pilihan lain. */
+    for (var guard = 0; guard < 100; guard++) {
       var placed = place();
       var hole = null;
-      for (var y = 0; y < placed.grid.length && !hole; y++) {
-        for (var x = 0; x < cols; x++) {
-          if (!placed.grid[y] || placed.grid[y][x] === undefined) {
-            hole = { x: x, y: y }; break;
+      for (var hy = 0; hy < placed.grid.length && !hole; hy++) {
+        for (var hx = 0; hx < cols; hx++) {
+          if (!placed.grid[hy] || placed.grid[hy][hx] === undefined) {
+            hole = { x: hx, y: hy }; break;
           }
         }
       }
@@ -104,13 +111,30 @@
         placed.grid[hole.y][hole.x - 1] : undefined;
       var above = hole.y > 0 && placed.grid[hole.y - 1] ?
         placed.grid[hole.y - 1][hole.x] : undefined;
-      var expandable = function (index) {
-        return index !== undefined &&
-          !tiles[index].classList.contains("feature");
-      };
-      if (expandable(left) && spans[left].c < cols) spans[left].c++;
-      else if (expandable(above)) spans[above].r++;
-      else break;
+      /* Hanya ubin motif terakhir yang boleh berubah ukuran;
+         motif lengkap sebelumnya tidak disentuh. */
+      var tries = [];
+      [[left, "c"], [above, "r"]].forEach(function (t) {
+        if (t[0] !== undefined && t[0] >= tailStart &&
+            !isFeature(t[0])) tries.push(t);
+      });
+      [[left, "c"], [above, "r"]].forEach(function (t) {
+        if (t[0] !== undefined && t[0] >= tailStart &&
+            isFeature(t[0])) tries.push(t);
+      });
+      var filled = false;
+      for (var t = 0; t < tries.length && !filled; t++) {
+        var index = tries[t][0], dir = tries[t][1];
+        spans[index][dir]++;
+        var next = place();
+        if (!next.overlap && next.grid[hole.y] &&
+            next.grid[hole.y][hole.x] === index) {
+          filled = true;
+        } else {
+          spans[index][dir]--;
+        }
+      }
+      if (!filled) break;
     }
     var final = place();
     mosaic.textContent = "";
@@ -166,20 +190,13 @@
     tiles = photos.map(function (photo, index) {
       var tile = document.createElement("button");
       tile.type = "button";
-      tile.className = "tile" + (index % 7 === 0 ? " feature" : "");
+      tile.className = "tile" + (isFeature(index) ? " feature" : "");
       tile.setAttribute("aria-label",
         "View large photograph, " + photo.description);
       var img = document.createElement("img");
       img.src = photo.src;
       img.alt = photo.description;
-      img.loading = index % 7 === 0 || index < 4 ? "eager" : "lazy";
-      img.addEventListener("load", function () {
-        if (img.naturalWidth > img.naturalHeight * 1.1 &&
-            !tile.classList.contains("wide")) {
-          tile.classList.add("wide");
-          queueLayout();
-        }
-      });
+      img.loading = isFeature(index) || index < 4 ? "eager" : "lazy";
       tile.appendChild(img);
       bindTile(tile, index);
       return tile;

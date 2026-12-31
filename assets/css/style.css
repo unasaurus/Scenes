@@ -95,16 +95,17 @@ button {
   white-space: nowrap;
 }
 
-/* ===== Mosaik satu grid rapat =====
-   Grid 5 kolom, ubin ditempatkan main.js first-fit
-   mengisi celah: foto ke-1, ke-8, ke-15, dst otomatis tampil
-   besar 2x2, foto landscape melebar 2 kolom, sel sisa
-   diisi pelebaran ubin tetangga. Tidak ada lubang kosong.
-   Satu sel potret 2:3; lightbox tetap utuh rasio asli. */
+/* ===== Mosaik pola gambar unyaa =====
+   Grid desktop 6 kolom, motif 3 baris (12 foto) berulang:
+   foto besar 2x2 kiri mulai baris pertama, foto besar 2x2
+   kanan mulai baris kedua, tumpang tindih tanpa baris
+   pemisah. Nomor besar ke-1, ke-8, ke-13, ke-20, dst.
+   Semua ubin potret 2:3, posisi diatur main.js, motif
+   terakhir dirapatkan tanpa lubang. Lightbox utuh rasio asli. */
 
 .mosaic {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: var(--gutter);
   padding-inline: var(--edge);
 }
@@ -294,7 +295,7 @@ button {
   .site-head { gap: 8px; }
   .brand { font-size: 15px; }
   .place-label { font-size: 13px; }
-  /* HP: grid 2 kolom, feature/landscape selebar penuh,
+  /* HP: grid 2 kolom, foto besar selebar penuh,
      foto kecil berpasangan, tetap rapat tanpa lubang. */
   .mosaic {
     grid-template-columns: repeat(2, 1fr);

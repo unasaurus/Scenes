@@ -16,13 +16,14 @@ dari unasaleansa.com.
   saat foto diklik.
 - Mosaik satu grid rapat tanpa album/kelompok dan tanpa
   lubang kosong. Tanpa tanggal, tanpa filter, tanpa halaman
-  album. Foto urutan ke-1, ke-8, ke-15, dst (tiap 7) di
-  `data/photos.json` otomatis tampil besar 2x2, posisinya
-  bergantian kiri-kanan (ke-1 kiri, ke-8 kanan, ke-15 kiri);
-  foto landscape
-  melebar 2 kolom supaya tidak terpotong parah; sel sisa
-  diisi pelebaran ubin tetangga. Lightbox tetap utuh rasio
-  asli.
+  album. Desktop grid 6 kolom, motif 3 baris (12 foto)
+  berulang: foto besar 2x2 kiri mulai baris pertama motif,
+  foto besar 2x2 kanan mulai baris kedua, tumpang tindih
+  tanpa baris pemisah. Nomor foto besar ke-1, ke-8, ke-13,
+  ke-20, ke-25, dst di `data/photos.json`, otomatis tanpa
+  tanda di json. Semua ubin potret 2:3; motif terakhir yang
+  belum lengkap dirapatkan tanpa lubang besar. Lightbox
+  tetap utuh rasio asli.
 - Hover satu foto (desktop): foto lain meredup ringan tanpa
   frame, `place`-nya tampil di tengah navbar.
 - Di HP foto feature selebar penuh, foto kecil berpasangan,
@@ -72,10 +73,10 @@ dari unasaleansa.com.
    Jangan lupa koma di akhir entri sebelumnya. Entri terakhir
    tanpa koma sesudah `}`.
 
-   Foto besar otomatis: urutan ke-1, ke-8, ke-15, dst (tiap 7)
-   tampil besar bergantian kiri-kanan, tanpa tanda apa pun di
-   json. Mau foto tertentu yang besar, pindahkan urutannya ke
-   posisi itu.
+   Foto besar otomatis: urutan ke-1, ke-8, ke-13, ke-20,
+   ke-25, dst tampil besar bergantian kiri-kanan, tanpa tanda
+   apa pun di json. Mau foto tertentu yang besar, pindahkan
+   urutannya ke posisi itu.
 
 Hapus foto: hapus 4 barisnya dari `data/photos.json` dan file
 fotonya. Edit: ubah `place`/`description`, atau timpa file foto
