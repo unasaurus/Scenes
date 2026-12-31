@@ -1,23 +1,19 @@
-/* Lensa Amatir — photographs by Unas Aleansa.
-   Warm off-white, near-black text, warm grey labels.
-   Sharp-cornered photographs, no borders, no shadows. */
+/* Lensa Amatir — foto dari lapangan dan perjalanan.
+   Latar terang situs utama, biru baja, mosaik rasio asli. */
 
 :root {
-  --bg: #f1f0ec;
-  --ink: #1a1a1a;
-  --grey: #9a9893;
+  --bg: #fbfbf8;
+  --ink: #232a30;
+  --accent: #3e6b8c;
+  --grey: #6b747c;
   --line: #d8d6d0;
   --edge: 28px;
   --gutter: 12px;
-  --head-h: 50px;
+  --head-h: 54px;
 }
 
 * {
   box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 body {
@@ -29,11 +25,6 @@ body {
   font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
 }
 
 img {
@@ -49,57 +40,34 @@ button {
   cursor: pointer;
 }
 
-/* ===== Header: name left, album label centre ===== */
+/* ===== Header bersih: nama + tagline ===== */
 
 .site-head {
   position: sticky;
   top: 0;
   z-index: 40;
-  height: var(--head-h);
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  padding-inline: var(--edge);
+  min-height: var(--head-h);
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px var(--edge) 10px;
   background: var(--bg);
-  font-size: 14px;
 }
 
 .brand {
+  margin: 0;
+  font-size: 17px;
   font-weight: 600;
-  justify-self: start;
+  letter-spacing: -0.01em;
 }
 
-.head-label {
-  justify-self: center;
-  display: flex;
-  gap: 14px;
-  align-items: baseline;
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-
-.head-label.show {
-  opacity: 1;
-}
-
-.head-label .num,
-.head-label .count {
+.tagline {
+  margin: 0;
   color: var(--grey);
+  font-size: 13px;
 }
 
-.head-label .name {
-  font-weight: 600;
-}
-
-
-/* ===== Home mosaic: bands of two albums, tiles keep their orientation =====
-   Each album is two justified rows of two photographs. A tile's width
-   follows its aspect ratio (--ar), so landscape photographs show wide
-   (3:2), portrait ones stay portrait (2:3), square ones square (1:1),
-   and both tiles in a row share one height. --album-flex widens an
-   album block a little when its pair heights would otherwise end
-   short of its band neighbour. */
+/* ===== Mosaik: band dua album, ubin rasio asli ===== */
 
 .mosaic {
   display: flex;
@@ -132,7 +100,7 @@ button {
   flex: var(--ar) 1 0;
   aspect-ratio: var(--ar);
   background: var(--line);
-  transition: opacity 0.35s ease;
+  transition: opacity 0.35s ease, filter 0.35s ease;
 }
 
 .tile img {
@@ -143,66 +111,129 @@ button {
   object-fit: cover;
 }
 
-/* Hovering an album fades every other album's photographs. */
+.tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Hover album: yang lain meredup ringan. */
 .mosaic.has-hover .tile {
-  opacity: 0.15;
+  opacity: 0.48;
+  filter: saturate(0.65);
 }
 
 .mosaic.has-hover .tile.in-hover {
   opacity: 1;
+  filter: none;
 }
 
-/* ===== Home footer: series index ===== */
-
-.site-foot {
-  margin-top: 120px;
-  padding-inline: var(--edge);
-  padding-bottom: 28px;
-}
-
-.series-label {
+/* Chip label album, kiri bawah layar. */
+.album-chip {
+  position: fixed;
+  left: var(--edge);
+  bottom: 24px;
+  z-index: 45;
   margin: 0;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-  color: var(--grey);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgb(35 42 48 / 0.88);
+  color: #fff;
   font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
-.series-list {
-  list-style: none;
-  margin: 26px 0 0;
-  padding: 0;
+.album-chip.show {
+  opacity: 1;
+}
+
+/* ===== Lightbox: foto besar di tengah, nama tempat saja ===== */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px 40px;
+  grid-template-columns: 64px 1fr 64px;
+  align-items: center;
+  background: rgb(20 24 28 / 0.94);
 }
 
-.series-list a {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  color: var(--grey);
-  font-size: 20px;
-  transition: color 0.2s ease;
-}
-
-.series-list a:hover,
-.series-list a:focus-visible {
-  color: var(--ink);
-}
-
-.series-list .num {
-  font-size: 13px;
-}
-
-.series-list .count {
-  margin-left: auto;
-  font-size: 13px;
+.lightbox[hidden] {
   display: none;
 }
 
-.foot-row {
+.lb-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.lb-img {
+  width: 100%;
+  height: calc(100vh - 120px);
+  height: calc(100dvh - 120px);
+  object-fit: contain;
+}
+
+.lb-place {
+  color: #fbfbf8;
+  font-size: 15px;
+}
+
+.lb-close,
+.lb-prev,
+.lb-next {
+  color: #fbfbf8;
+  line-height: 1;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.lb-close:hover,
+.lb-prev:hover,
+.lb-next:hover,
+.lb-close:focus-visible,
+.lb-prev:focus-visible,
+.lb-next:focus-visible {
+  opacity: 1;
+}
+
+.lb-close {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  font-size: 34px;
+  padding: 8px;
+}
+
+.lb-prev,
+.lb-next {
+  font-size: 44px;
+  padding: 24px 0;
+}
+
+/* ===== Footer sendiri ===== */
+
+.site-foot {
   margin-top: 90px;
+  padding: 0 var(--edge) 28px;
+}
+
+.foot-albums {
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.foot-row {
+  margin-top: 34px;
   display: flex;
   justify-content: space-between;
   gap: 24px;
@@ -214,272 +245,17 @@ button {
   margin: 0;
 }
 
-/* ===== Album page: fixed sidebar, one column of photographs ===== */
-
-.album-layout {
-  display: grid;
-  grid-template-columns: 320px 1fr;
-  align-items: start;
-}
-
-.album-side {
-  position: sticky;
-  top: var(--head-h);
-  height: calc(100vh - var(--head-h));
-  display: flex;
-  flex-direction: column;
-  padding: 8px 0 28px var(--edge);
-}
-
-.album-side .serial {
-  margin: 0;
-  color: var(--grey);
-  font-size: 14px;
-}
-
-.album-side h1 {
-  margin: 10px 0 0;
-  font-size: 44px;
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
-}
-
-.album-side .counter {
-  margin: 26px 0 0;
-  color: var(--grey);
-  font-size: 14px;
-}
-
-.album-side .counter .current {
-  color: var(--ink);
-}
-
-.photo-index {
-  margin-top: 18px;
-  display: grid;
-  grid-template-columns: repeat(4, 34px);
-  gap: 6px;
-}
-
-.photo-index button {
-  height: 30px;
-  color: var(--grey);
-  font-size: 13px;
-  text-align: left;
-  transition: color 0.2s ease;
-}
-
-.photo-index button:hover,
-.photo-index button:focus-visible,
-.photo-index button.active {
-  color: var(--ink);
-}
-
-.overview-btn {
-  margin-top: 22px;
-  align-self: flex-start;
-  color: var(--grey);
-  font-size: 14px;
-  transition: color 0.2s ease;
-}
-
-.overview-btn:hover,
-.overview-btn:focus-visible {
-  color: var(--ink);
-}
-
-.series-nav {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 14px;
-}
-
-.series-nav a {
-  color: var(--grey);
-  transition: color 0.2s ease;
-}
-
-.series-nav a:hover,
-.series-nav a:focus-visible {
-  color: var(--ink);
-}
-
-.series-nav .num {
-  margin-right: 12px;
-}
-
-.album-photos {
-  width: min(607px, calc(100% - 56px));
-  margin-inline: auto;
-  padding-bottom: 40px;
-}
-
-.album-photos figure {
-  margin: 0 0 110px;
-  scroll-margin-top: calc(var(--head-h) + 24px);
-}
-
-.album-photos figure:last-of-type {
-  margin-bottom: 70px;
-}
-
-.album-photos img {
-  width: 100%;
-  object-fit: cover;
-  background: var(--line);
-}
-
-/* Photographs keep their own orientation in the column. */
-.album-photos .is-landscape img {
-  aspect-ratio: 3 / 2;
-}
-
-.album-photos .is-portrait img {
-  aspect-ratio: 2 / 3;
-}
-
-.album-photos .is-square img {
-  aspect-ratio: 1 / 1;
-}
-
-.album-end {
-  border-top: 1px solid var(--line);
-  padding-top: 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 20px;
-}
-
-.album-end a {
-  color: var(--grey);
-  transition: color 0.2s ease;
-}
-
-.album-end a:hover,
-.album-end a:focus-visible {
-  color: var(--ink);
-}
-
-.album-end .num {
-  font-size: 13px;
-  margin-right: 16px;
-}
-
-/* Mobile sub-bar replaces the sidebar. */
-.album-bar {
-  display: none;
-}
-
-/* ===== Overview: contact sheet overlay ===== */
-
-.overview {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  background: var(--bg);
-  padding: calc(var(--head-h) + 18px) var(--edge) 32px;
-  overflow-y: auto;
-}
-
-.overview[hidden] {
-  display: none;
-}
-
-.overview-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 22px;
-  font-size: 14px;
-}
-
-.overview-head p {
-  margin: 0;
-}
-
-.overview-head .title {
-  font-weight: 600;
-}
-
-.overview-head .title .num {
-  color: var(--grey);
-  font-weight: 400;
-  margin-right: 14px;
-}
-
-.overview-close {
-  color: var(--grey);
-  transition: color 0.2s ease;
-}
-
-.overview-close:hover,
-.overview-close:focus-visible {
-  color: var(--ink);
-}
-
-.overview-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--gutter);
-  align-items: start;
-}
-
-.overview-grid button {
-  position: relative;
-  overflow: hidden;
-  background: var(--line);
-}
-
-/* Overview thumbnails follow each photograph's orientation too. */
-.overview-grid .is-landscape {
-  aspect-ratio: 3 / 2;
-}
-
-.overview-grid .is-portrait {
-  aspect-ratio: 2 / 3;
-}
-
-.overview-grid .is-square {
-  aspect-ratio: 1 / 1;
-}
-
-.overview-grid img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.overview-grid .idx {
-  position: absolute;
-  left: 8px;
-  bottom: 6px;
-  color: #fff;
-  font-size: 12px;
-  text-shadow: 0 1px 4px rgb(0 0 0 / 0.55);
-}
-
-/* ===== Phones ===== */
+/* ===== HP ===== */
 
 @media (max-width: 640px) {
   :root {
     --edge: 16px;
   }
 
-  .site-head {
-    font-size: 13px;
-  }
-
-  .head-label {
+  .tagline {
     display: none;
   }
 
-  /* Albums stack; each justified pair keeps its orientations. */
   .mosaic {
     gap: 6px;
     padding-inline: 4px;
@@ -495,114 +271,28 @@ button {
     gap: 6px;
   }
 
+  .album-chip {
+    left: 16px;
+    bottom: 16px;
+  }
+
+  .lightbox {
+    grid-template-columns: 44px 1fr 44px;
+  }
+
+  .lb-prev,
+  .lb-next {
+    font-size: 36px;
+  }
+
   .site-foot {
-    margin-top: 70px;
-  }
-
-  .series-list {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 24px;
-  }
-
-  .series-list a {
-    font-size: 17px;
-    gap: 10px;
-  }
-
-  .series-list .count {
-    display: block;
-  }
-
-  .foot-row {
-    margin-top: 56px;
-  }
-
-  .album-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .album-side {
-    display: none;
-  }
-
-  .album-bar {
-    position: sticky;
-    top: var(--head-h);
-    z-index: 30;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    padding: 10px 16px;
-    background: var(--bg);
-    font-size: 14px;
-  }
-
-  .album-bar p {
-    margin: 0;
-  }
-
-  .album-bar .num {
-    color: var(--grey);
-    margin-right: 12px;
-  }
-
-  .album-bar .title {
-    font-weight: 600;
-  }
-
-  .album-bar .right {
-    display: flex;
-    gap: 18px;
-    align-items: baseline;
-    white-space: nowrap;
-  }
-
-  .album-bar .counter {
-    color: var(--grey);
-  }
-
-  .album-bar .counter .current {
-    color: var(--ink);
-  }
-
-  .album-bar .overview-btn {
-    margin-top: 0;
-  }
-
-  .album-photos {
-    width: 100%;
-  }
-
-  .album-photos figure {
-    margin-bottom: 6px;
-  }
-
-  .album-photos figure:last-of-type {
-    margin-bottom: 40px;
-  }
-
-  .album-end {
-    margin-inline: 16px;
-  }
-
-  .overview {
-    padding-inline: 4px;
-  }
-
-  .overview-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
+    margin-top: 60px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   .tile,
-  .head-label {
+  .album-chip {
     transition: none;
   }
 }

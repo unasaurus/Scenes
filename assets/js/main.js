@@ -1,143 +1,103 @@
-// Lensa Amatir — home hover labels and album page behaviour.
+// Lensa Amatir — hover album dan lightbox foto besar di tengah.
 
 (function () {
   "use strict";
 
-  var pad = function (n) {
-    return String(n).padStart(2, "0");
-  };
-
-  /* Home: hovering an album fades the others and shows its label
-     in the centre of the header. */
   var mosaic = document.querySelector(".mosaic");
-  if (mosaic) {
-    var label = document.querySelector(".head-label");
-    var tiles = Array.prototype.slice.call(mosaic.querySelectorAll(".tile"));
+  var chip = document.querySelector(".album-chip");
+  var tiles = Array.prototype.slice.call(mosaic.querySelectorAll(".tile"));
 
-    var clearHover = function () {
-      mosaic.classList.remove("has-hover");
-      tiles.forEach(function (tile) {
-        tile.classList.remove("in-hover");
-      });
-      if (label) label.classList.remove("show");
-    };
-
+  /* Hover: album lain meredup, chip nama album kiri bawah. */
+  var clearHover = function () {
+    mosaic.classList.remove("has-hover");
     tiles.forEach(function (tile) {
-      var activate = function () {
-        var album = tile.getAttribute("data-album");
-        mosaic.classList.add("has-hover");
-        tiles.forEach(function (other) {
-          other.classList.toggle(
-            "in-hover",
-            other.getAttribute("data-album") === album
-          );
-        });
-        if (label) {
-          label.querySelector(".num").textContent = tile.dataset.num;
-          label.querySelector(".name").textContent = tile.dataset.name;
-          label.querySelector(".count").textContent =
-            tile.dataset.count + " photographs";
-          label.classList.add("show");
-        }
-      };
-      tile.addEventListener("mouseenter", activate);
-      tile.addEventListener("focus", activate);
-      tile.addEventListener("mouseleave", clearHover);
-      tile.addEventListener("blur", clearHover);
+      tile.classList.remove("in-hover");
     });
-  }
-
-  /* Album page: counter and hash follow the scroll, the number grid
-     and the Overview contact sheet jump to a photograph. */
-  var figures = Array.prototype.slice.call(
-    document.querySelectorAll(".album-photos figure")
-  );
-  if (!figures.length) return;
-
-  var counters = document.querySelectorAll(".counter .current");
-  var indexButtons = Array.prototype.slice.call(
-    document.querySelectorAll(".photo-index button")
-  );
-  var overview = document.querySelector(".overview");
-
-  var setCurrent = function (index) {
-    counters.forEach(function (counter) {
-      counter.textContent = pad(index + 1);
-    });
-    indexButtons.forEach(function (button, i) {
-      button.classList.toggle("active", i === index);
-    });
-    var hash = "#photo-" + (index + 1);
-    if (window.location.hash !== hash) {
-      history.replaceState(null, "", hash);
-    }
+    chip.classList.remove("show");
   };
 
-  var observer = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          setCurrent(figures.indexOf(entry.target));
-        }
+  tiles.forEach(function (tile) {
+    var activate = function () {
+      var album = tile.getAttribute("data-album");
+      mosaic.classList.add("has-hover");
+      tiles.forEach(function (other) {
+        other.classList.toggle(
+          "in-hover",
+          other.getAttribute("data-album") === album
+        );
       });
-    },
-    { rootMargin: "-40% 0px -55% 0px" }
-  );
-  figures.forEach(function (figure) {
-    observer.observe(figure);
+      chip.textContent = tile.dataset.name + " · 4 foto";
+      chip.classList.add("show");
+    };
+    tile.addEventListener("mouseenter", activate);
+    tile.addEventListener("focus", activate);
+    tile.addEventListener("mouseleave", clearHover);
+    tile.addEventListener("blur", clearHover);
   });
 
-  var jumpTo = function (index) {
-    figures[index].scrollIntoView({ behavior: "smooth", block: "start" });
-    setCurrent(index);
+  /* Lightbox: klik foto, besar di tengah, nama tempat saja. */
+  var lightbox = document.querySelector(".lightbox");
+  var lbImg = lightbox.querySelector(".lb-img");
+  var lbPlace = lightbox.querySelector(".lb-place");
+  var current = 0;
+  var lastFocus = null;
+
+  var show = function (index) {
+    current = (index + tiles.length) % tiles.length;
+    var tile = tiles[current];
+    var img = tile.querySelector("img");
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbPlace.textContent = tile.dataset.place;
   };
 
-  indexButtons.forEach(function (button, i) {
-    button.addEventListener("click", function () {
-      jumpTo(i);
+  var open = function (index) {
+    lastFocus = document.activeElement;
+    show(index);
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    lightbox.querySelector(".lb-close").focus();
+  };
+
+  var close = function () {
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  };
+
+  tiles.forEach(function (tile, index) {
+    tile.addEventListener("click", function () {
+      open(index);
     });
   });
 
-  if (overview) {
-    var openButtons = document.querySelectorAll(".overview-btn");
-    var closeButton = overview.querySelector(".overview-close");
+  lightbox.querySelector(".lb-close").addEventListener("click", close);
+  lightbox.querySelector(".lb-prev").addEventListener("click", function () {
+    show(current - 1);
+  });
+  lightbox.querySelector(".lb-next").addEventListener("click", function () {
+    show(current + 1);
+  });
+  lightbox.addEventListener("click", function (event) {
+    if (event.target === lightbox) close();
+  });
 
-    var openOverview = function () {
-      overview.hidden = false;
-      document.body.style.overflow = "hidden";
-      closeButton.focus();
-    };
-    var closeOverview = function () {
-      overview.hidden = true;
-      document.body.style.overflow = "";
-    };
+  document.addEventListener("keydown", function (event) {
+    if (lightbox.hidden) return;
+    if (event.key === "Escape") close();
+    if (event.key === "ArrowLeft") show(current - 1);
+    if (event.key === "ArrowRight") show(current + 1);
+  });
 
-    openButtons.forEach(function (button) {
-      button.addEventListener("click", openOverview);
-    });
-    closeButton.addEventListener("click", closeOverview);
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !overview.hidden) closeOverview();
-    });
-    overview
-      .querySelectorAll(".overview-grid button")
-      .forEach(function (button, i) {
-        button.addEventListener("click", function () {
-          closeOverview();
-          jumpTo(i);
-        });
-      });
-  }
-
-  /* Arriving with #photo-n in the URL starts on that photograph. */
-  var match = window.location.hash.match(/^#photo-(\d+)$/);
-  if (match) {
-    var start = Math.min(parseInt(match[1], 10) - 1, figures.length - 1);
-    if (start > 0) {
-      requestAnimationFrame(function () {
-        figures[start].scrollIntoView({ block: "start" });
-        setCurrent(start);
-      });
-    }
-  }
+  /* Geser sentuh di HP. */
+  var touchX = null;
+  lightbox.addEventListener("touchstart", function (event) {
+    touchX = event.changedTouches[0].clientX;
+  }, { passive: true });
+  lightbox.addEventListener("touchend", function (event) {
+    if (touchX === null) return;
+    var dx = event.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 48) show(current + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
 })();
