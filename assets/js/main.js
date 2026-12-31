@@ -154,6 +154,7 @@
     lbImg.alt = photo.description;
     lbCount.textContent = (current + 1) + " / " + photos.length;
     lbDescription.textContent = photo.description;
+    document.title = photo.place + " | Unas Aleansa";
   };
 
   var open = function (index) {
@@ -170,6 +171,7 @@
   };
 
   var close = function () {
+    document.title = "Scenes | Unas Aleansa";
     lightbox.classList.remove("open");
     lightbox.hidden = true;
     resetZoom();
