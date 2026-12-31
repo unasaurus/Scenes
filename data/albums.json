@@ -1,124 +1,116 @@
 {
-  "albums": [
+  "photos": [
     {
-      "slug": "lapangan",
-      "name": "Lapangan",
-      "photos": [
-        {
-          "src": "https://unasaleansa.com/images/pt-jkl-1_hu_5a92eea58174f46c.webp",
-          "orientation": "landscape",
-          "aspect": "3/2",
-          "place": "Lapangan"
-        },
-        {
-          "src": "https://unasaleansa.com/images/pt-jkl-2_hu_a612cf739ef2a281.webp",
-          "orientation": "landscape",
-          "aspect": "3/2",
-          "place": "Lapangan"
-        },
-        {
-          "src": "https://unasaleansa.com/images/pt-jkl-3_hu_a3ddde7f7a30b967.webp",
-          "orientation": "landscape",
-          "aspect": "3/2",
-          "place": "Lapangan"
-        },
-        {
-          "src": "https://unasaleansa.com/images/pt-jkl-4_hu_6a6f7edd350a396.webp",
-          "orientation": "landscape",
-          "aspect": "3/2",
-          "place": "Lapangan"
-        }
-      ]
+      "src": "https://unasaleansa.com/images/camping-kali-kebo_hu_623a061f50ff8661.webp",
+      "orientation": "landscape",
+      "aspect": "3/2",
+      "place": "Kali Kebo",
+      "description": "Berkemah di Kali Kebo."
     },
     {
-      "slug": "proyek",
-      "name": "Proyek",
-      "photos": [
-        {
-          "src": "https://unasaleansa.com/images/drainase-1_hu_cdd3f33228ba476b.webp",
-          "orientation": "landscape",
-          "aspect": "3/2",
-          "place": "Jember"
-        },
-        {
-          "src": "https://unasaleansa.com/images/pena-konsultan-1_hu_59f6b6b51cc968a5.webp",
-          "orientation": "landscape",
-          "aspect": "3/2",
-          "place": "Jember"
-        },
-        {
-          "src": "https://unasaleansa.com/images/pena-konsultan-3_hu_952499f5b173f6ed.webp",
-          "orientation": "landscape",
-          "aspect": "3/2",
-          "place": "Jember"
-        },
-        {
-          "src": "https://unasaleansa.com/images/kunjungan-menteri-kkp-knmp-jember_hu_822ea727c6c91d2c.webp",
-          "orientation": "landscape",
-          "aspect": "3/2",
-          "place": "Jember"
-        }
-      ]
+      "src": "https://unasaleansa.com/images/prapatan-mekkah-jls_hu_eca72bac6b313f69.webp",
+      "orientation": "portrait",
+      "aspect": "2/3",
+      "place": "Prapatan Mekkah",
+      "description": "Jalur Lintas Selatan di Prapatan Mekkah."
     },
     {
-      "slug": "tempat-singgah",
-      "name": "Tempat Singgah",
-      "photos": [
-        {
-          "src": "https://unasaleansa.com/images/camping-kali-kebo_hu_623a061f50ff8661.webp",
-          "orientation": "landscape",
-          "aspect": "3/2",
-          "place": "Kali Kebo"
-        },
-        {
-          "src": "https://unasaleansa.com/images/prapatan-mekkah-jls_hu_eca72bac6b313f69.webp",
-          "orientation": "portrait",
-          "aspect": "2/3",
-          "place": "Prapatan Mekkah"
-        },
-        {
-          "src": "https://unasaleansa.com/images/kkn-pulau-tabuhan_hu_7c4c21859e8a7e78.webp",
-          "orientation": "square",
-          "aspect": "1/1",
-          "place": "Pulau Tabuhan"
-        },
-        {
-          "src": "https://unasaleansa.com/images/pt-jkl-4_hu_6a6f7edd350a396.webp",
-          "orientation": "landscape",
-          "aspect": "3/2",
-          "place": "Tempat Singgah"
-        }
-      ]
+      "src": "https://unasaleansa.com/images/about-me_hu_655681f371449807.webp",
+      "orientation": "portrait",
+      "aspect": "2/3",
+      "place": "Di lapangan",
+      "description": "Di area konstruksi."
     },
     {
-      "slug": "orang-orang",
-      "name": "Orang-Orang",
-      "photos": [
-        {
-          "src": "https://unasaleansa.com/images/about-me_hu_655681f371449807.webp",
-          "orientation": "portrait",
-          "aspect": "2/3",
-          "place": "Orang-Orang"
-        },
-        {
-          "src": "https://unasaleansa.com/images/foto-unas_hu_78c717f94cf3b106.webp",
-          "orientation": "square",
-          "aspect": "1/1",
-          "place": "Orang-Orang"
-        },
-        {
-          "src": "https://unasaleansa.com/images/presentasi-politani-ppn-prigi_hu_86a1919337feb53c.webp",
-          "orientation": "landscape",
-          "aspect": "3/2",
-          "place": "Prigi"
-        },
-        {
-          "src": "https://unasaleansa.com/images/kunjungan-menteri-kkp-knmp-jember_hu_822ea727c6c91d2c.webp",
-          "orientation": "landscape",
-          "aspect": "3/2",
-          "place": "Jember"
-        }
-      ]
+      "src": "https://unasaleansa.com/images/foto-unas_hu_78c717f94cf3b106.webp",
+      "orientation": "square",
+      "aspect": "1/1",
+      "place": "Potret",
+      "description": "Potret Unas Aleansa."
+    },
+    {
+      "src": "https://unasaleansa.com/images/pt-jkl-1_hu_5a92eea58174f46c.webp",
+      "orientation": "landscape",
+      "aspect": "3/2",
+      "place": "Traffic Counting",
+      "description": "Survei traffic counting di lapangan."
+    },
+    {
+      "src": "https://unasaleansa.com/images/drainase-1_hu_cdd3f33228ba476b.webp",
+      "orientation": "landscape",
+      "aspect": "3/2",
+      "place": "Jember",
+      "description": "Pengukuran saluran drainase Jalan Kaliurang, Jember."
+    },
+    {
+      "src": "https://unasaleansa.com/images/kkn-pulau-tabuhan_hu_7c4c21859e8a7e78.webp",
+      "orientation": "square",
+      "aspect": "1/1",
+      "place": "Pulau Tabuhan",
+      "description": "Perjalanan ke Pulau Tabuhan."
+    },
+    {
+      "src": "https://unasaleansa.com/images/pena-konsultan-1_hu_59f6b6b51cc968a5.webp",
+      "orientation": "landscape",
+      "aspect": "3/2",
+      "place": "Jember",
+      "description": "Pengawasan gedung PGSD, Universitas Jember."
+    },
+    {
+      "src": "https://unasaleansa.com/images/pt-jkl-4_hu_6a6f7edd350a396.webp",
+      "orientation": "landscape",
+      "aspect": "3/2",
+      "place": "Di lapangan",
+      "description": "Tim survei berfoto di depan tenda."
+    },
+    {
+      "src": "https://unasaleansa.com/images/presentasi-politani-ppn-prigi_hu_86a1919337feb53c.webp",
+      "orientation": "landscape",
+      "aspect": "3/2",
+      "place": "Prigi",
+      "description": "Presentasi mahasiswa POLITANI di PPN Prigi."
+    },
+    {
+      "src": "https://unasaleansa.com/images/pt-jkl-2_hu_a612cf739ef2a281.webp",
+      "orientation": "landscape",
+      "aspect": "3/2",
+      "place": "Jember",
+      "description": "Pengawasan gedung PGSD, Universitas Jember."
+    },
+    {
+      "src": "https://unasaleansa.com/images/kunjungan-menteri-kkp-knmp-jember_hu_822ea727c6c91d2c.webp",
+      "orientation": "landscape",
+      "aspect": "3/2",
+      "place": "Jember",
+      "description": "Kunjungan Menteri KKP ke proyek KNMP di Jember."
+    },
+    {
+      "src": "https://unasaleansa.com/images/pt-jkl-3_hu_a3ddde7f7a30b967.webp",
+      "orientation": "landscape",
+      "aspect": "3/2",
+      "place": "Traffic Counting",
+      "description": "Survei traffic counting di lapangan."
+    },
+    {
+      "src": "https://unasaleansa.com/images/pena-konsultan-3_hu_952499f5b173f6ed.webp",
+      "orientation": "landscape",
+      "aspect": "3/2",
+      "place": "Jember",
+      "description": "Pengawasan gedung PGSD, Universitas Jember."
+    },
+    {
+      "src": "https://unasaleansa.com/images/pt-jkl-4_hu_6a6f7edd350a396.webp",
+      "orientation": "landscape",
+      "aspect": "3/2",
+      "place": "Di lapangan",
+      "description": "Tim survei berfoto di depan tenda."
+    },
+    {
+      "src": "https://unasaleansa.com/images/kunjungan-menteri-kkp-knmp-jember_hu_822ea727c6c91d2c.webp",
+      "orientation": "landscape",
+      "aspect": "3/2",
+      "place": "Jember",
+      "description": "Kunjungan Menteri KKP ke proyek KNMP di Jember."
     }
   ]
 }

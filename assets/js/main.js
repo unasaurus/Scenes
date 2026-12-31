@@ -1,33 +1,29 @@
-// Lensa Amatir — hover album dan lightbox foto besar di tengah.
+// Lensa Amatir — hover satu foto dan lightbox foto besar di tengah.
 
 (function () {
   "use strict";
 
   var mosaic = document.querySelector(".mosaic");
-  var chip = document.querySelector(".album-chip");
+  var label = document.querySelector(".place-label");
   var tiles = Array.prototype.slice.call(mosaic.querySelectorAll(".tile"));
 
-  /* Hover: album lain meredup, chip nama album kiri bawah. */
+  /* Hover: foto lain meredup, label tempat di atas tengah. */
   var clearHover = function () {
     mosaic.classList.remove("has-hover");
     tiles.forEach(function (tile) {
       tile.classList.remove("in-hover");
     });
-    chip.classList.remove("show");
+    label.classList.remove("show");
   };
 
   tiles.forEach(function (tile) {
     var activate = function () {
-      var album = tile.getAttribute("data-album");
       mosaic.classList.add("has-hover");
       tiles.forEach(function (other) {
-        other.classList.toggle(
-          "in-hover",
-          other.getAttribute("data-album") === album
-        );
+        other.classList.toggle("in-hover", other === tile);
       });
-      chip.textContent = tile.dataset.name + " · 4 foto";
-      chip.classList.add("show");
+      label.textContent = tile.dataset.place;
+      label.classList.add("show");
     };
     tile.addEventListener("mouseenter", activate);
     tile.addEventListener("focus", activate);
@@ -35,10 +31,11 @@
     tile.addEventListener("blur", clearHover);
   });
 
-  /* Lightbox: klik foto, besar di tengah, nama tempat saja. */
+  /* Lightbox: jumlah di atas foto, deskripsi singkat bawah kiri. */
   var lightbox = document.querySelector(".lightbox");
   var lbImg = lightbox.querySelector(".lb-img");
-  var lbPlace = lightbox.querySelector(".lb-place");
+  var lbCount = lightbox.querySelector(".lb-count");
+  var lbDescription = lightbox.querySelector(".lb-description");
   var current = 0;
   var lastFocus = null;
 
@@ -48,7 +45,8 @@
     var img = tile.querySelector("img");
     lbImg.src = img.src;
     lbImg.alt = img.alt;
-    lbPlace.textContent = tile.dataset.place;
+    lbCount.textContent = (current + 1) + " / " + tiles.length;
+    lbDescription.textContent = tile.dataset.description;
   };
 
   var open = function (index) {
@@ -66,9 +64,7 @@
   };
 
   tiles.forEach(function (tile, index) {
-    tile.addEventListener("click", function () {
-      open(index);
-    });
+    tile.addEventListener("click", function () { open(index); });
   });
 
   lightbox.querySelector(".lb-close").addEventListener("click", close);
@@ -89,7 +85,6 @@
     if (event.key === "ArrowRight") show(current + 1);
   });
 
-  /* Geser sentuh di HP. */
   var touchX = null;
   lightbox.addEventListener("touchstart", function (event) {
     touchX = event.changedTouches[0].clientX;

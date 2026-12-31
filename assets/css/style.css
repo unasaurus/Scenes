@@ -1,5 +1,4 @@
-/* Lensa Amatir — foto dari lapangan dan perjalanan.
-   Latar terang situs utama, biru baja, mosaik rasio asli. */
+/* Lensa Amatir — mosaik foto rasio asli, font tipis. */
 
 :root {
   --bg: #fbfbf8;
@@ -12,9 +11,7 @@
   --head-h: 54px;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -23,13 +20,12 @@ body {
   font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system,
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 15px;
+  font-weight: 300;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
-img {
-  display: block;
-}
+img { display: block; }
 
 button {
   font: inherit;
@@ -40,14 +36,15 @@ button {
   cursor: pointer;
 }
 
-/* ===== Header bersih: nama + tagline ===== */
+/* ===== Header: nama kiri, label tempat tengah, Lensa Amatir kanan ===== */
 
 .site-head {
   position: sticky;
   top: 0;
   z-index: 40;
   min-height: var(--head-h);
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: baseline;
   gap: 16px;
   padding: 14px var(--edge) 10px;
@@ -55,19 +52,35 @@ button {
 }
 
 .brand {
-  margin: 0;
+  justify-self: start;
+  color: inherit;
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 300;
   letter-spacing: -0.01em;
+  text-decoration: none;
 }
 
-.tagline {
+.brand:hover,
+.brand:focus-visible { color: var(--accent); }
+
+.place-label {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.place-label.show { opacity: 1; }
+
+.site-name {
+  justify-self: end;
   margin: 0;
   color: var(--grey);
-  font-size: 13px;
+  opacity: 0.5;
 }
 
-/* ===== Mosaik: band dua album, ubin rasio asli ===== */
+/* ===== Mosaik campur, tiap foto berdiri sendiri ===== */
 
 .mosaic {
   display: flex;
@@ -76,20 +89,7 @@ button {
   padding-inline: var(--edge);
 }
 
-.band {
-  display: flex;
-  gap: var(--gutter);
-}
-
-.album-block {
-  flex: var(--album-flex, 1) 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--gutter);
-}
-
-.tile-pair {
+.tile-row {
   display: flex;
   gap: var(--gutter);
 }
@@ -98,6 +98,7 @@ button {
   position: relative;
   overflow: hidden;
   flex: var(--ar) 1 0;
+  min-width: 0;
   aspect-ratio: var(--ar);
   background: var(--line);
   transition: opacity 0.35s ease, filter 0.35s ease;
@@ -116,7 +117,6 @@ button {
   outline-offset: 2px;
 }
 
-/* Hover album: yang lain meredup ringan. */
 .mosaic.has-hover .tile {
   opacity: 0.48;
   filter: saturate(0.65);
@@ -127,28 +127,7 @@ button {
   filter: none;
 }
 
-/* Chip label album, kiri bawah layar. */
-.album-chip {
-  position: fixed;
-  left: var(--edge);
-  bottom: 24px;
-  z-index: 45;
-  margin: 0;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgb(35 42 48 / 0.88);
-  color: #fff;
-  font-size: 13px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-}
-
-.album-chip.show {
-  opacity: 1;
-}
-
-/* ===== Lightbox: foto besar di tengah, nama tempat saja ===== */
+/* ===== Lightbox: jumlah di atas foto, deskripsi bawah kiri ===== */
 
 .lightbox {
   position: fixed;
@@ -160,27 +139,36 @@ button {
   background: rgb(20 24 28 / 0.94);
 }
 
-.lightbox[hidden] {
-  display: none;
-}
+.lightbox[hidden] { display: none; }
 
 .lb-figure {
-  margin: 0;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
   min-width: 0;
 }
 
+.lb-count {
+  margin: 0 0 10px;
+  color: #fbfbf8;
+  font-size: 14px;
+}
+
 .lb-img {
-  width: 100%;
-  height: calc(100vh - 120px);
-  height: calc(100dvh - 120px);
+  max-width: calc(100vw - 128px);
+  max-height: calc(100vh - 150px);
+  max-height: calc(100dvh - 150px);
+  width: auto;
+  height: auto;
   object-fit: contain;
 }
 
-.lb-place {
+.lb-description {
+  align-self: flex-start;
+  margin-top: 10px;
   color: #fbfbf8;
   font-size: 15px;
 }
@@ -189,6 +177,7 @@ button {
 .lb-prev,
 .lb-next {
   color: #fbfbf8;
+  font-weight: 300;
   line-height: 1;
   opacity: 0.85;
   transition: opacity 0.2s ease;
@@ -199,9 +188,7 @@ button {
 .lb-next:hover,
 .lb-close:focus-visible,
 .lb-prev:focus-visible,
-.lb-next:focus-visible {
-  opacity: 1;
-}
+.lb-next:focus-visible { opacity: 1; }
 
 .lb-close {
   position: absolute;
@@ -217,23 +204,16 @@ button {
   padding: 24px 0;
 }
 
-/* ===== Footer sendiri ===== */
+/* ===== Footer bersih ===== */
 
 .site-foot {
   margin-top: 90px;
   padding: 0 var(--edge) 28px;
 }
 
-.foot-albums {
-  margin: 0;
+.foot-row {
   padding-top: 18px;
   border-top: 1px solid var(--line);
-  color: var(--accent);
-  font-size: 14px;
-}
-
-.foot-row {
-  margin-top: 34px;
   display: flex;
   justify-content: space-between;
   gap: 24px;
@@ -241,58 +221,31 @@ button {
   font-size: 13px;
 }
 
-.foot-row p {
-  margin: 0;
-}
+.foot-row p { margin: 0; }
 
 /* ===== HP ===== */
 
 @media (max-width: 640px) {
-  :root {
-    --edge: 16px;
-  }
+  :root { --edge: 16px; }
 
-  .tagline {
-    display: none;
-  }
+  .site-head { gap: 8px; }
+  .brand { font-size: 15px; }
+  .place-label { font-size: 14px; }
+  .site-name { font-size: 14px; }
 
   .mosaic {
     gap: 6px;
     padding-inline: 4px;
   }
 
-  .band {
-    flex-direction: column;
-    gap: 6px;
-  }
+  .tile-row { gap: 6px; }
 
-  .album-block,
-  .tile-pair {
-    gap: 6px;
-  }
-
-  .album-chip {
-    left: 16px;
-    bottom: 16px;
-  }
-
-  .lightbox {
-    grid-template-columns: 44px 1fr 44px;
-  }
-
-  .lb-prev,
-  .lb-next {
-    font-size: 36px;
-  }
-
-  .site-foot {
-    margin-top: 60px;
-  }
+  .lightbox { grid-template-columns: 44px 1fr 44px; }
+  .lb-img { max-width: calc(100vw - 88px); }
+  .lb-prev, .lb-next { font-size: 36px; }
+  .site-foot { margin-top: 60px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile,
-  .album-chip {
-    transition: none;
-  }
+  .tile, .place-label { transition: none; }
 }
