@@ -53,7 +53,7 @@ utama mengganti nama gambar terprosesnya.
    ```json
    {
      "src": "photos/kali-kebo.jpg", "place": "Kali Kebo",
-     "description": "Berkemah di Kali Kebo."
+     "description": "Camping at Kali Kebo."
    },
    ```
 

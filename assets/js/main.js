@@ -85,7 +85,7 @@
       tile.type = "button";
       tile.className = "tile";
       tile.setAttribute("aria-label",
-        "Lihat foto besar, " + photo.description);
+        "View large photograph, " + photo.description);
       var img = document.createElement("img");
       img.src = photo.src;
       img.alt = photo.description;
@@ -102,7 +102,7 @@
       return tile;
     });
     document.getElementById("photo-count").textContent =
-      photos.length + " foto";
+      photos.length + (photos.length === 1 ? " photograph" : " photographs");
     layout();
   };
 
@@ -273,7 +273,7 @@
     .then(build)
     .catch(function () {
       var status = mosaic.querySelector(".mosaic-status");
-      if (status) status.textContent = "Foto gagal dimuat.";
+      if (status) status.textContent = "Photographs failed to load.";
     });
 
   var lastWidth = window.innerWidth;
