@@ -177,6 +177,16 @@
     document.title = photo.place + " | Unas Aleansa";
   };
 
+  /* Koreksi kelas potret dari ukuran asli foto yang tampil,
+     untuk berjaga bila ubinnya belum termuat saat diklik/digeser
+     (dataset.ar ubin masih kosong). */
+  lbImg.addEventListener("load", function () {
+    if (lbImg.naturalWidth && lbImg.naturalHeight) {
+      lightbox.querySelector(".lb-stage").classList.toggle(
+        "portrait", lbImg.naturalWidth <= lbImg.naturalHeight);
+    }
+  });
+
   var open = function (index) {
     lastFocus = document.activeElement;
     show(index);

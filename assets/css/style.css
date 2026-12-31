@@ -303,19 +303,22 @@ button {
     max-width: 100vw;
     margin-inline: auto;
   }
-  /* Foto potret: batas area tampilnya rasio 2:3, fotonya
-     sendiri tidak dicrop, tampil utuh di dalam area itu.
-     Landscape tetap rasio aslinya. */
+  /* Foto potret: batas area tampilnya rasio 2:3 selebar layar,
+     fotonya sendiri tidak dicrop, tampil utuh di dalam area itu.
+     Cadangan tinggi hanya untuk jumlah + deskripsi (±96px);
+     cadangan 150px lama menyusutkan area di HP pendek sehingga
+     foto tidak lebar full dan kepalanya terpotong. Landscape
+     tetap rasio aslinya. */
   .lb-stage.portrait {
-    width: min(100vw, calc((100dvh - 150px) * 2 / 3));
+    width: min(100vw, calc((100dvh - 96px) * 2 / 3));
     aspect-ratio: 2 / 3;
     margin-inline: auto;
     display: grid;
     place-items: center;
   }
   .lb-stage.portrait .lb-img {
-    width: auto;
-    height: auto;
+    width: 100%;
+    height: 100%;
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
