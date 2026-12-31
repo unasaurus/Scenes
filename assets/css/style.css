@@ -308,8 +308,15 @@ button {
      dicrop, tinggi mengikuti rasio; panah tipis di dalam
      gambar. Batas tinggi desktop dicabut supaya tepi foto
      benar-benar full, tidak menyusut di HP pendek. */
-  .lightbox { grid-template-columns: 1fr; }
+  .lightbox {
+    grid-template-columns: 1fr;
+    /* Blok digeser ke atas terasa di HP tinggi; HP pendek
+       geserannya mengecil sendiri supaya tidak terpotong. */
+    padding-bottom: clamp(0px, calc((100dvh - 700px) / 3), 48px);
+  }
   .lb-figure { width: 100vw; }
+  .lb-count { font-size: 10px; }
+  .lb-count-total { opacity: 0.45; }
   .lb-stage { width: 100vw; }
   .lb-img {
     width: 100vw;

@@ -183,7 +183,11 @@
     lbImg.dataset.fallback = photo.src;
     lbImg.src = displaySrc(photo.src);
     lbImg.alt = photo.description;
-    lbCount.textContent = (current + 1) + " / " + photos.length;
+    var lbTotal = document.createElement("span");
+    lbTotal.className = "lb-count-total";
+    lbTotal.textContent = "/ " + photos.length;
+    lbCount.replaceChildren(
+      document.createTextNode((current + 1) + " "), lbTotal);
     lbDescription.textContent = photo.description;
     document.title = photo.place
       ? photo.place + " | Unas Aleansa"
