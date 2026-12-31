@@ -5,23 +5,26 @@ terpisah dari [unasaleansa.com](https://unasaleansa.com), live di
 GitHub Pages: `https://scenes.unasaleansa.com/` (file `CNAME`
 mengarahkannya; DNS `scenes` CNAME ke `unasaurus.github.io`).
 
-Foto yang tampil sekarang masih uji coba: sementara dimuat dari
-unasaleansa.com karena file aslinya belum ada di repo ini. Nanti
-diganti file asli di `photos/`; foto uji coba bisa pecah bila situs
-utama mengganti nama gambar terprosesnya.
+Foto asli ada di `photos/`; foto profil sementara masih dimuat
+dari unasaleansa.com.
 
 ## Bentuknya
 
 - Satu halaman: header tipis "Unas Aleansa" (tautan ke situs utama)
-  di kiri. Halaman utama bersih tanpa judul di foto; judul dan
-  deskripsi cukup tampil di lightbox saat foto diklik.
-- Mosaik foto campur rasio asli, tiap foto berdiri sendiri tanpa
-  album/kelompok. Tanpa tanggal, tanpa filter, tanpa halaman album.
+  di kiri, `place` foto aktif di tengah navbar. Halaman utama
+  bersih tanpa judul di foto; deskripsi cukup tampil di lightbox
+  saat foto diklik.
+- Mosaik band, tiap band 7 foto, tanpa album/kelompok. Tanpa
+  tanggal, tanpa filter, tanpa halaman album. Foto bertanda
+  `"feature": true` di `data/photos.json` tampil besar 2x2 di
+  desktop, bergantian kiri/kanan per band; foto lain ubin
+  kecil 2:3. Ubin 2:3: foto persegi/landscape dicrop di ubin
+  saja, lightbox tetap utuh rasio asli.
 - Hover satu foto (desktop): foto lain meredup ringan tanpa
-  frame dan tanpa label.
-- Di HP mosaiknya foto besar pola 1-2 (landscape sendiri selebar
-  penuh, potret/persegi berpasangan), tanpa hover dan tanpa
-  judul di foto. Desktop mosaik campur seperti biasa.
+  frame, `place`-nya tampil di tengah navbar.
+- Di HP foto feature selebar penuh, foto kecil berpasangan,
+  tanpa hover-redup; label `place` di tengah navbar mengikuti
+  foto di tengah layar saat scroll.
 - Klik foto: lightbox foto besar di tengah, jumlah foto tepat di
   atas foto, deskripsi singkat di bawah kiri, "@unasalee" samar
   seukuran deskripsi dan segaris hurufnya di bawah kanan yang
@@ -65,6 +68,20 @@ utama mengganti nama gambar terprosesnya.
 
    Jangan lupa koma di akhir entri sebelumnya. Entri terakhir
    tanpa koma sesudah `}`.
+
+   Mau foto itu tampil besar? Tambahkan baris `"feature": true`
+   (jangan lupa koma sesudah baris `description`):
+
+   ```json
+   {
+     "src": "photos/kali-kebo.jpg", "place": "Kali Kebo",
+     "description": "Camping at Kali Kebo.",
+     "feature": true
+   },
+   ```
+
+   Idealnya satu foto feature per 7 foto (satu band). Hapus
+   barisnya (dan koma di `description`) untuk mengecilkan lagi.
 
 Hapus foto: hapus 4 barisnya dari `data/photos.json` dan file
 fotonya. Edit: ubah `place`/`description`, atau timpa file foto

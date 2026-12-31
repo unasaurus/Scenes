@@ -5,61 +5,40 @@
   "use strict";
 
   var mosaic = document.querySelector(".mosaic");
+  var placeLabel = document.querySelector(".place-label");
   var photos = [];
   var tiles = [];
+  var defaultPlace = "";
 
-  /* Baris mosaik: foto sebaris berbagi tinggi, lebar mengikuti
-     rasio asli tiap foto (diketahui saat gambar termuat). */
+  /* Band mosaik: tiap band 7 foto. Desktop grid 5 kolom,
+     foto "feature": true besar 2x2 bergantian kiri/kanan
+     per band; HP feature selebar penuh, kecil berpasangan. */
   var layoutQueued = false;
   var layout = function () {
     if (!tiles.length) return;
-    var style = getComputedStyle(mosaic);
-    var width = mosaic.clientWidth -
-      parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     var mobile = window.innerWidth <= 640;
-    var gap = mobile ? 3 : 6;
-    var target = Math.min(360, Math.max(110, width * 0.26));
-    var rows = [], row = [], sum = 0;
-    if (mobile) {
-      /* HP: foto besar pola 1-2. Landscape sendiri selebar penuh,
-         potret/persegi berpasangan dua sebelahan. */
-      for (var i = 0; i < tiles.length; i++) {
-        var arM = parseFloat(tiles[i].dataset.ar) || 1.5;
-        var next = tiles[i + 1];
-        var arNext = next ? parseFloat(next.dataset.ar) || 1.5 : 0;
-        if (arM <= 1.05 && next && arNext <= 1.05) {
-          rows.push({ tiles: [tiles[i], next], sum: arM + arNext });
-          i++;
-        } else {
-          rows.push({ tiles: [tiles[i]], sum: arM });
-        }
-      }
-    } else {
-      tiles.forEach(function (tile) {
-        var ar = parseFloat(tile.dataset.ar) || 1.5;
-        row.push(tile);
-        sum += ar;
-        if ((width - gap * (row.length - 1)) / sum <= target) {
-          rows.push({ tiles: row, sum: sum });
-          row = [];
-          sum = 0;
-        }
-      });
-      if (row.length) rows.push({ tiles: row, sum: sum });
-    }
-
     mosaic.textContent = "";
-    rows.forEach(function (r, i) {
-      var rowEl = document.createElement("div");
-      rowEl.className = "tile-row";
-      var height = (width - gap * (r.tiles.length - 1)) / r.sum;
-      if (!mobile && i === rows.length - 1 && height > target) {
-        rowEl.style.width =
-          ((r.sum * target + gap * (r.tiles.length - 1)) / width * 100) + "%";
+    for (var start = 0, bandIndex = 0;
+         start < tiles.length; start += 7, bandIndex++) {
+      var bandTiles = tiles.slice(start, start + 7);
+      var features = bandTiles.filter(function (tile) {
+        return tile.classList.contains("feature");
+      });
+      var smalls = bandTiles.filter(function (tile) {
+        return !tile.classList.contains("feature");
+      });
+      var ordered;
+      if (mobile || !features.length || bandIndex % 2 === 0) {
+        ordered = features.concat(smalls);
+      } else {
+        /* Band ganjil: 3 kecil dulu, feature jadi di kanan. */
+        ordered = smalls.slice(0, 3).concat(features, smalls.slice(3));
       }
-      r.tiles.forEach(function (tile) { rowEl.appendChild(tile); });
-      mosaic.appendChild(rowEl);
-    });
+      var band = document.createElement("div");
+      band.className = "band";
+      ordered.forEach(function (tile) { band.appendChild(tile); });
+      mosaic.appendChild(band);
+    }
   };
   var queueLayout = function () {
     if (layoutQueued) return;
@@ -70,13 +49,15 @@
     });
   };
 
-  /* Hover desktop saja: foto lain meredup. Judul/deskripsi
-     cukup tampil di lightbox saat foto diklik. */
+  /* Hover desktop saja: foto lain meredup, place foto aktif
+     tampil di tengah navbar. Di HP label mengikuti foto di
+     tengah layar saat scroll, tanpa hover-redup. */
   var clearHover = function () {
     mosaic.classList.remove("has-hover");
     tiles.forEach(function (tile) {
       tile.classList.remove("in-hover");
     });
+    placeLabel.textContent = defaultPlace;
   };
   var bindTile = function (tile, index) {
     var activate = function () {
@@ -85,6 +66,7 @@
       tiles.forEach(function (other) {
         other.classList.toggle("in-hover", other === tile);
       });
+      placeLabel.textContent = photos[index].place;
     };
     tile.addEventListener("mouseenter", activate);
     tile.addEventListener("focus", activate);
@@ -95,23 +77,21 @@
 
   var build = function (list) {
     photos = list;
+    var firstFeature = photos.filter(function (photo) {
+      return photo.feature;
+    })[0];
+    defaultPlace = (firstFeature || photos[0] || {}).place || "";
+    placeLabel.textContent = defaultPlace;
     tiles = photos.map(function (photo, index) {
       var tile = document.createElement("button");
       tile.type = "button";
-      tile.className = "tile";
+      tile.className = "tile" + (photo.feature ? " feature" : "");
       tile.setAttribute("aria-label",
         "View large photograph, " + photo.description);
       var img = document.createElement("img");
       img.src = photo.src;
       img.alt = photo.description;
-      img.loading = index < 4 ? "eager" : "lazy";
-      img.addEventListener("load", function () {
-        if (img.naturalWidth && img.naturalHeight) {
-          tile.dataset.ar = img.naturalWidth / img.naturalHeight;
-          tile.style.setProperty("--ar", tile.dataset.ar);
-          queueLayout();
-        }
-      });
+      img.loading = photo.feature || index < 4 ? "eager" : "lazy";
       tile.appendChild(img);
       bindTile(tile, index);
       return tile;
@@ -119,6 +99,19 @@
     document.getElementById("photo-count").textContent =
       photos.length + (photos.length === 1 ? " photograph" : " photographs");
     layout();
+    /* HP: label place mengikuti foto di tengah layar. */
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        if (window.innerWidth > 640) return;
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            placeLabel.textContent =
+              photos[tiles.indexOf(entry.target)].place;
+          }
+        });
+      }, { rootMargin: "-45% 0px -45% 0px" });
+      tiles.forEach(function (tile) { observer.observe(tile); });
+    }
   };
 
   /* Lightbox: jumlah di atas foto, deskripsi bawah kiri,
