@@ -1,4 +1,4 @@
-/* Lensa Amatir — mosaik foto rasio asli, font tipis.
+/* scenes — mosaik foto rasio asli, font tipis.
    Gelap tampilan utama; sistem terang mendapat versi terang.
    Tanpa tombol: skema mengikuti pengaturan sistem. */
 
@@ -222,11 +222,17 @@ button {
 
 .lb-description { font-size: 15px; }
 
-.lb-camera {
+.lb-instagram {
+  color: inherit;
   font-size: 12px;
   opacity: 0.55;
   white-space: nowrap;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
 }
+
+.lb-instagram:hover,
+.lb-instagram:focus-visible { opacity: 1; }
 
 .lb-close,
 .lb-prev,
@@ -298,11 +304,11 @@ button {
   .lightbox { grid-template-columns: 44px 1fr 44px; }
   .lb-img { max-width: calc(100vw - 88px); }
   .lb-description { font-size: 13px; }
-  .lb-camera { font-size: 11px; }
+  .lb-instagram { font-size: 11px; }
   .lb-prev, .lb-next { font-size: 36px; }
   .site-foot { margin-top: 60px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile, .place-label, .lightbox, .lb-img { transition: none; }
+  .tile, .place-label, .lightbox, .lb-img, .lb-instagram { transition: none; }
 }

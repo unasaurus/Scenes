@@ -1,4 +1,4 @@
-# Lensa Amatir
+# scenes
 
 Foto dari lapangan dan perjalanan, oleh Unas Aleansa. Situs kecil
 terpisah dari [unasaleansa.com](https://unasaleansa.com), live di
@@ -18,9 +18,10 @@ utama mengganti nama gambar terprosesnya.
 - Hover satu foto: foto lain meredup ringan tanpa frame, label
   tempatnya muncul di atas tengah.
 - Klik foto: lightbox foto besar di tengah, jumlah foto tepat di
-  atas foto, deskripsi singkat di bawah kiri, info kamera kecil
-  samar di bawah kanan bila EXIF aslinya ada; tanpa EXIF tampil
-  "@unasalee". Panah, keyboard, dan geser sentuh untuk pindah
+  atas foto, deskripsi singkat di bawah kiri, "@unasalee" kecil
+  samar di bawah kanan yang membuka Instagram
+  [@unasalee](https://www.instagram.com/unasalee/). Panah,
+  keyboard, dan geser sentuh untuk pindah
   foto; klik dua kali, cubit, atau roda mouse untuk zoom.
 - Favicon sama dengan situs utama unasaleansa.com: bentuk gelap
   `#232a30` transparan di tab terang (`favicon.svg`), bentuk
@@ -57,10 +58,7 @@ utama mengganti nama gambar terprosesnya.
    ```
 
    Jangan lupa koma di akhir entri sebelumnya. Entri terakhir
-   tanpa koma sesudah `}`. Bila EXIF file aslinya ada, tambah
-   baris `"camera": "24 mm · f/8 · 1/250 · ISO 100"` dari EXIF
-   itu; bila tidak ada, kosongkan, jangan karang — lightbox
-   menampilkan "@unasalee".
+   tanpa koma sesudah `}`.
 
 Hapus foto: hapus 4 barisnya dari `data/photos.json` dan file
 fotonya. Edit: ubah `place`/`description`, atau timpa file foto

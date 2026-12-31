@@ -1,4 +1,4 @@
-// Lensa Amatir — daftar foto di data/photos.json, mosaik disusun di sini.
+// scenes — daftar foto di data/photos.json, mosaik disusun di sini.
 // Lightbox: transisi halus, zoom klik dua kali / cubit / roda mouse.
 
 (function () {
@@ -107,13 +107,11 @@
   };
 
   /* Lightbox: jumlah di atas foto, deskripsi bawah kiri,
-     info kamera bawah kanan bila datanya ada (data-camera);
-     tanpa EXIF, tampil "@unasalee". */
+     "@unasalee" tautan Instagram di bawah kanan. */
   var lightbox = document.querySelector(".lightbox");
   var lbImg = lightbox.querySelector(".lb-img");
   var lbCount = lightbox.querySelector(".lb-count");
   var lbDescription = lightbox.querySelector(".lb-description");
-  var lbCamera = lightbox.querySelector(".lb-camera");
   var current = 0;
   var lastFocus = null;
 
@@ -156,8 +154,6 @@
     lbImg.alt = photo.description;
     lbCount.textContent = (current + 1) + " / " + photos.length;
     lbDescription.textContent = photo.description;
-    lbCamera.textContent = photo.camera || "@unasalee";
-    lbCamera.hidden = false;
   };
 
   var open = function (index) {
