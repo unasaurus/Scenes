@@ -2,7 +2,8 @@
 
 Foto dari lapangan dan perjalanan, oleh Unas Aleansa. Situs kecil
 terpisah dari [unasaleansa.com](https://unasaleansa.com), live di
-GitHub Pages: `https://unasaurus.github.io/Scenes/`.
+GitHub Pages: `https://scenes.unasaleansa.com/` (file `CNAME`
+mengarahkannya; DNS `scenes` CNAME ke `unasaurus.github.io`).
 
 Foto yang tampil sekarang masih uji coba: sementara dimuat dari
 unasaleansa.com karena file aslinya belum ada di repo ini. Nanti
