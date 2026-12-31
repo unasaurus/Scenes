@@ -1,12 +1,12 @@
 [
   {
-    "src": "https://unasaleansa.com/images/foto-unas_hu_78c717f94cf3b106.webp", "place": "Portrait",
-    "description": "Portrait of Unas Aleansa."
-  },
-  {
     "src": "photos/gedung-jogja.jpg", "place": "Building",
     "description": "Building",
     "feature": true
+  },
+  {
+    "src": "https://unasaleansa.com/images/foto-unas_hu_78c717f94cf3b106.webp", "place": "Portrait",
+    "description": "Portrait of Unas Aleansa."
   },
   {
     "src": "photos/gedung-proyek.jpg", "place": "Building",
