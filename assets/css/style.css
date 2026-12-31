@@ -10,13 +10,12 @@
   --grey: #ffffff;
   --line: #2b2b2b;
   --placeholder: #1c1c1c;
-  --site-name-opacity: 0.45;
   --foot-ink: #ffffff;
   --foot-opacity: 0.55;
   --lb-bg: rgb(10 10 10 / 0.97);
   --lb-ink: #ffffff;
   --edge: 28px;
-  --gutter: 12px;
+  --gutter: 6px;
   --head-h: 54px;
 }
 
@@ -29,7 +28,6 @@
     --grey: #6b747c;
     --line: #d8d6d0;
     --placeholder: #d8d6d0;
-    --site-name-opacity: 0.5;
     --foot-ink: #6b747c;
     --foot-opacity: 1;
     --lb-bg: rgb(20 24 28 / 0.94);
@@ -62,7 +60,7 @@ button {
   cursor: pointer;
 }
 
-/* ===== Header: nama kiri, label tempat tengah, Lensa Amatir kanan ===== */
+/* ===== Header: nama kiri, label tempat tengah ===== */
 
 .site-head {
   position: sticky;
@@ -91,20 +89,13 @@ button {
 
 .place-label {
   margin: 0;
-  color: var(--accent);
+  color: var(--ink);
   font-weight: 400;
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
 .place-label.show { opacity: 1; }
-
-.site-name {
-  justify-self: end;
-  margin: 0;
-  color: var(--grey);
-  opacity: var(--site-name-opacity);
-}
 
 /* ===== Mosaik campur, tiap foto berdiri sendiri ===== */
 
@@ -289,14 +280,13 @@ button {
   .site-head { gap: 8px; }
   .brand { font-size: 15px; }
   .place-label { font-size: 14px; }
-  .site-name { font-size: 14px; }
 
   .mosaic {
-    gap: 6px;
+    gap: 3px;
     padding-inline: 4px;
   }
 
-  .tile-row { gap: 6px; }
+  .tile-row { gap: 3px; }
 
   .lightbox { grid-template-columns: 44px 1fr 44px; }
   .lb-img { max-width: calc(100vw - 88px); }

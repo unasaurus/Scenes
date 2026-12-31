@@ -12,7 +12,7 @@ utama mengganti nama gambar terprosesnya.
 ## Bentuknya
 
 - Satu halaman: header tipis "Unas Aleansa" (tautan ke situs utama)
-  di kiri, label tempat di tengah, "Lensa Amatir" samar di kanan.
+  di kiri, label tempat di tengah.
 - Mosaik foto campur rasio asli, tiap foto berdiri sendiri tanpa
   album/kelompok. Tanpa tanggal, tanpa filter, tanpa halaman album.
 - Hover satu foto: foto lain meredup ringan tanpa frame, label
