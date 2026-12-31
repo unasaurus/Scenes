@@ -28,16 +28,22 @@ thumbnails will break if the main site renames its processed images.
 
 1. Put the photos in `photos/<album-slug>/`, for example
    `photos/field-work/01.jpg`. Keep the originals; they are the evidence.
-2. In `index.html`, copy the four `<a class="tile ...">` blocks of an
-   existing series inside `<section class="mosaic">` (odd series:
-   `feature-odd` + three `small-odd`; even series: three `small-even`
-   + `feature-even`; the fourth photograph also gets `mobile-hide`),
-   set `data-album`, `data-num`, `data-name`, and point the `<img>`
-   tags at the photos. Write a short `alt` for each photo. Copy a
-   series page folder (for example `field-work/`) to
-   `<album-slug>/` and update its title, numbers, photographs and
-   prev/next links. Add the series to the footer list in `index.html`
-   and update the photograph/series counts.
+2. In `index.html`, copy an existing `<div class="album-block">`
+   inside a `<div class="band">` (two albums per band, two justified
+   rows of two photographs per album). Photographs keep their own
+   orientation: landscape tiles get `class="tile is-landscape"` and
+   `style="--ar: 1.5"`, portrait `is-portrait` with `--ar: 0.6667`,
+   square `is-square` with `--ar: 1`. Set `data-album`, `data-num`,
+   `data-name`, and point the `<img>` tags at the photos. Write a
+   short `alt` for each photo. If one album in a band ends noticeably
+   higher than its neighbour, widen it a little with
+   `style="--album-flex: 1.08"` on its `album-block`. Copy a series
+   page folder (for example `field-work/`) to `<album-slug>/` and
+   update its title, numbers, photographs (each `<figure>` and
+   Overview button gets the same `is-landscape` / `is-portrait` /
+   `is-square` class) and prev/next links. Add the series to the
+   footer list in `index.html` and update the photograph/series
+   counts.
 3. Add the album to `data/albums.json`:
 
    ```json
@@ -47,10 +53,14 @@ thumbnails will break if the main site renames its processed images.
          "slug": "field-work",
          "name": { "en": "Field Work", "id": "Lapangan" },
          "photos": [
-           "photos/field-work/01.jpg",
-           "photos/field-work/02.jpg",
-           "photos/field-work/03.jpg",
-           "photos/field-work/04.jpg"
+           { "src": "photos/field-work/01.jpg",
+             "orientation": "landscape", "aspect": "3/2" },
+           { "src": "photos/field-work/02.jpg",
+             "orientation": "landscape", "aspect": "3/2" },
+           { "src": "photos/field-work/03.jpg",
+             "orientation": "portrait", "aspect": "2/3" },
+           { "src": "photos/field-work/04.jpg",
+             "orientation": "square", "aspect": "1/1" }
          ]
        }
      ]
