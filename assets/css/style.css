@@ -134,8 +134,13 @@ button {
 .tile.feature {
   grid-column: span 2;
   grid-row: span 2;
-  aspect-ratio: auto;
+  /* Rasio menjaga tinggi feature tetap 2 baris walau band-nya
+     kekurangan foto kecil (mis. feature di akhir daftar). */
+  aspect-ratio: 2 / 3;
 }
+
+.tile.feature-left { grid-column: 1 / span 2; }
+.tile.feature-right { grid-column: 4 / span 2; }
 
 .tile img {
   position: absolute;

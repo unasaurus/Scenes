@@ -10,34 +10,58 @@
   var tiles = [];
   var defaultPlace = "";
 
-  /* Band mosaik: tiap band 7 foto. Desktop grid 5 kolom,
-     foto "feature": true besar 2x2 bergantian kiri/kanan
-     per band; HP feature selebar penuh, kecil berpasangan. */
+  /* Band mosaik: foto "feature": true boleh di posisi mana
+     pun, tidak harus urutan tertentu. Band dimulai dari foto
+     feature itu, 6 foto sesudahnya jadi ubin kecil (grid
+     desktop 5 kolom x 2 baris = 10 sel, feature makan 4).
+     Foto sebelum feature pertama, atau kelebihan sesudah 6,
+     tampil baris biasa. Dua feature berdekatan berbagi satu
+     band (4+4 sel + 2 kecil) supaya tidak ada ruang kosong
+     besar. Feature bergantian kiri/kanan per band; HP
+     feature selebar penuh, kecil berpasangan. */
   var layoutQueued = false;
   var layout = function () {
     if (!tiles.length) return;
-    var mobile = window.innerWidth <= 640;
     mosaic.textContent = "";
-    for (var start = 0, bandIndex = 0;
-         start < tiles.length; start += 7, bandIndex++) {
-      var bandTiles = tiles.slice(start, start + 7);
-      var features = bandTiles.filter(function (tile) {
-        return tile.classList.contains("feature");
-      });
-      var smalls = bandTiles.filter(function (tile) {
-        return !tile.classList.contains("feature");
-      });
-      var ordered;
-      if (mobile || !features.length || bandIndex % 2 === 0) {
-        ordered = features.concat(smalls);
-      } else {
-        /* Band ganjil: 3 kecil dulu, feature jadi di kanan. */
-        ordered = smalls.slice(0, 3).concat(features, smalls.slice(3));
-      }
+    var isFeature = function (tile) {
+      return tile.classList.contains("feature");
+    };
+    var addBand = function (bandTiles, side) {
       var band = document.createElement("div");
       band.className = "band";
-      ordered.forEach(function (tile) { band.appendChild(tile); });
+      var featureCount = 0;
+      bandTiles.forEach(function (tile) {
+        tile.classList.remove("feature-left", "feature-right");
+        if (isFeature(tile)) {
+          /* Feature pertama ikut giliran band, feature kedua
+             (berdekatan) di sisi seberangnya. */
+          var right = (side + featureCount) % 2 === 1;
+          tile.classList.add(right ? "feature-right" : "feature-left");
+          featureCount++;
+        }
+        band.appendChild(tile);
+      });
       mosaic.appendChild(band);
+    };
+    var i = 0, bandIndex = 0;
+    while (i < tiles.length) {
+      if (!isFeature(tiles[i])) {
+        var plain = [];
+        while (i < tiles.length && !isFeature(tiles[i])) {
+          plain.push(tiles[i++]);
+        }
+        addBand(plain, 0);
+        continue;
+      }
+      var bandTiles = [], cells = 0;
+      while (i < tiles.length) {
+        var cost = isFeature(tiles[i]) ? 4 : 1;
+        if (cells + cost > 10) break;
+        cells += cost;
+        bandTiles.push(tiles[i++]);
+        if (cells === 10) break;
+      }
+      addBand(bandTiles, bandIndex++);
     }
   };
   var queueLayout = function () {

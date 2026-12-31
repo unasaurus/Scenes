@@ -14,11 +14,14 @@ dari unasaleansa.com.
   di kiri, `place` foto aktif di tengah navbar. Halaman utama
   bersih tanpa judul di foto; deskripsi cukup tampil di lightbox
   saat foto diklik.
-- Mosaik band, tiap band 7 foto, tanpa album/kelompok. Tanpa
-  tanggal, tanpa filter, tanpa halaman album. Foto bertanda
-  `"feature": true` di `data/photos.json` tampil besar 2x2 di
-  desktop, bergantian kiri/kanan per band; foto lain ubin
-  kecil 2:3. Ubin 2:3: foto persegi/landscape dicrop di ubin
+- Mosaik band tanpa album/kelompok. Tanpa tanggal, tanpa
+  filter, tanpa halaman album. Foto bertanda `"feature": true`
+  di `data/photos.json` boleh di posisi mana pun, tidak harus
+  urutan tertentu: band dimulai dari foto itu, 6 foto
+  sesudahnya jadi ubin kecil 2:3, feature-nya besar 2x2 di
+  desktop bergantian kiri/kanan per band. Foto sebelum feature
+  pertama tampil baris biasa; dua feature berdekatan berbagi
+  satu band. Ubin 2:3: foto persegi/landscape dicrop di ubin
   saja, lightbox tetap utuh rasio asli.
 - Hover satu foto (desktop): foto lain meredup ringan tanpa
   frame, `place`-nya tampil di tengah navbar.
@@ -80,8 +83,10 @@ dari unasaleansa.com.
    },
    ```
 
-   Idealnya satu foto feature per 7 foto (satu band). Hapus
-   barisnya (dan koma di `description`) untuk mengecilkan lagi.
+   Tandanya boleh di foto mana saja, acak. Sesudah satu feature,
+   6 foto berikutnya jadi kecil; feature berikutnya memulai
+   band baru. Hapus barisnya (dan koma di `description`) untuk
+   mengecilkan lagi.
 
 Hapus foto: hapus 4 barisnya dari `data/photos.json` dan file
 fotonya. Edit: ubah `place`/`description`, atau timpa file foto
