@@ -13,15 +13,15 @@ utama mengganti nama gambar terprosesnya.
 ## Bentuknya
 
 - Satu halaman: header tipis "Unas Aleansa" (tautan ke situs utama)
-  di kiri, label tempat di tengah.
+  di kiri. Halaman utama bersih tanpa judul di foto; judul dan
+  deskripsi cukup tampil di lightbox saat foto diklik.
 - Mosaik foto campur rasio asli, tiap foto berdiri sendiri tanpa
   album/kelompok. Tanpa tanggal, tanpa filter, tanpa halaman album.
 - Hover satu foto (desktop): foto lain meredup ringan tanpa
-  frame, label tempatnya muncul di atas tengah.
+  frame dan tanpa label.
 - Di HP mosaiknya foto besar pola 1-2 (landscape sendiri selebar
-  penuh, potret/persegi berpasangan), tanpa hover; judul gambar
-  pil tipis melayang di pojok bawah kiri tiap foto. Desktop
-  tetap mosaik campur seperti biasa, tanpa pil.
+  penuh, potret/persegi berpasangan), tanpa hover dan tanpa
+  judul di foto. Desktop mosaik campur seperti biasa.
 - Klik foto: lightbox foto besar di tengah, jumlah foto tepat di
   atas foto, deskripsi singkat di bawah kiri, "@unasalee" kecil
   samar di bawah kanan yang membuka Instagram

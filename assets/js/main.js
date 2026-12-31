@@ -5,7 +5,6 @@
   "use strict";
 
   var mosaic = document.querySelector(".mosaic");
-  var label = document.querySelector(".place-label");
   var photos = [];
   var tiles = [];
 
@@ -71,14 +70,13 @@
     });
   };
 
-  /* Hover desktop saja: foto lain meredup, label tempat di atas
-     tengah. Di HP tanpa hover; judulnya pil di atas foto. */
+  /* Hover desktop saja: foto lain meredup. Judul/deskripsi
+     cukup tampil di lightbox saat foto diklik. */
   var clearHover = function () {
     mosaic.classList.remove("has-hover");
     tiles.forEach(function (tile) {
       tile.classList.remove("in-hover");
     });
-    label.classList.remove("show");
   };
   var bindTile = function (tile, index) {
     var activate = function () {
@@ -87,8 +85,6 @@
       tiles.forEach(function (other) {
         other.classList.toggle("in-hover", other === tile);
       });
-      label.textContent = photos[index].place;
-      label.classList.add("show");
     };
     tile.addEventListener("mouseenter", activate);
     tile.addEventListener("focus", activate);
@@ -117,10 +113,6 @@
         }
       });
       tile.appendChild(img);
-      var pill = document.createElement("span");
-      pill.className = "tile-pill";
-      pill.textContent = photo.place;
-      tile.appendChild(pill);
       bindTile(tile, index);
       return tile;
     });
