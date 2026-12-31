@@ -109,6 +109,15 @@
     tile.addEventListener("click", function () { open(index); });
   };
 
+  /* Mosaik memakai thumbnail WebP buatan GitHub Actions
+     (photos/nama.jpg -> thumbs/nama.webp); lightbox tetap
+     foto asli. Foto luar repo (URL http) apa adanya. Bila
+     thumbnail belum jadi, ubin jatuh ke foto asli. */
+  var thumbSrc = function (src) {
+    var m = /^photos\/([^/]+)\.(jpe?g|png|webp)$/i.exec(src);
+    return m ? "thumbs/" + m[1] + ".webp" : src;
+  };
+
   var build = function (list) {
     photos = list.map(function (photo) {
       return {
@@ -131,9 +140,13 @@
       img.loading = index < 4 ? "eager" : "lazy";
       img.decoding = "async";
       img.addEventListener("error", function () {
-        tile.hidden = true;
+        if (img.src.indexOf("/thumbs/") !== -1) {
+          img.src = photo.src;
+        } else {
+          tile.hidden = true;
+        }
       });
-      img.src = photo.src;
+      img.src = thumbSrc(photo.src);
       tile.appendChild(img);
       bindTile(tile, index);
       return tile;
