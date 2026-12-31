@@ -3,11 +3,14 @@
 Photographs by Unas Aleansa, grouped by album. A small standalone site,
 separate from [unasaleansa.com](https://unasaleansa.com).
 
-Status: **private for now.** GitHub Pages cannot publish from a private
-repository on a free account, so this stays unpublished until the
-repository is made public. After that, enable Pages (Settings → Pages →
-deploy from `main`, root folder) and the site will live at
-`https://unasaurus.github.io/photography/`.
+Status: **public, live on GitHub Pages** at
+`https://unasaurus.github.io/lensa-amatir/`.
+
+The four albums shown now are a trial: their thumbnails temporarily load
+from [unasaleansa.com](https://unasaleansa.com) because the original
+photo files are not in this repository yet. Replace them with originals
+under `photos/<album-slug>/` when the real selection is ready; the trial
+thumbnails will break if the main site renames its processed images.
 
 ## Structure
 
@@ -20,9 +23,9 @@ deploy from `main`, root folder) and the site will live at
 
 1. Put the photos in `photos/<album-slug>/`, for example
    `photos/field-work/01.jpg`. Keep the originals; they are the evidence.
-2. In `index.html`, copy the commented album block inside
-   `<section class="albums">`, set the album name, and point the four
-   `<img>` tags at the photos. Write a short `alt` for each photo.
+2. In `index.html`, copy an existing `<article class="album">` block
+   inside `<section class="albums">`, set the album name, and point the
+   four `<img>` tags at the photos. Write a short `alt` for each photo.
 3. Add the album to `data/albums.json`:
 
    ```json
@@ -42,4 +45,4 @@ deploy from `main`, root folder) and the site will live at
    }
    ```
 
-4. Remove the "Albums coming soon." line once the first album is in.
+4. Keep the album order in `index.html` and `data/albums.json` the same.

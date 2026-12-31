@@ -92,11 +92,9 @@ h1 {
   transform: scale(1.03);
 }
 
-.empty {
-  grid-column: 1 / -1;
-  margin: 0;
-  color: var(--muted);
-  text-align: center;
+/* Portrait photos keep the head in frame when cropped to 3:2. */
+.album-thumbs img.portrait {
+  object-position: center top;
 }
 
 .site-foot {

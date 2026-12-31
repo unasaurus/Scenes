@@ -1,3 +1,56 @@
 {
-  "albums": []
+  "albums": [
+    {
+      "slug": "field-work",
+      "name": {
+        "en": "Field Work",
+        "id": "Lapangan"
+      },
+      "photos": [
+        "https://unasaleansa.com/images/pt-jkl-1_hu_5a92eea58174f46c.webp",
+        "https://unasaleansa.com/images/pt-jkl-2_hu_a612cf739ef2a281.webp",
+        "https://unasaleansa.com/images/pt-jkl-3_hu_a3ddde7f7a30b967.webp",
+        "https://unasaleansa.com/images/pt-jkl-4_hu_6a6f7edd350a396.webp"
+      ]
+    },
+    {
+      "slug": "projects",
+      "name": {
+        "en": "Projects",
+        "id": "Proyek"
+      },
+      "photos": [
+        "https://unasaleansa.com/images/drainase-1_hu_cdd3f33228ba476b.webp",
+        "https://unasaleansa.com/images/pena-konsultan-1_hu_59f6b6b51cc968a5.webp",
+        "https://unasaleansa.com/images/pena-konsultan-3_hu_952499f5b173f6ed.webp",
+        "https://unasaleansa.com/images/kunjungan-menteri-kkp-knmp-jember_hu_822ea727c6c91d2c.webp"
+      ]
+    },
+    {
+      "slug": "places",
+      "name": {
+        "en": "Places",
+        "id": "Tempat"
+      },
+      "photos": [
+        "https://unasaleansa.com/images/camping-kali-kebo_hu_623a061f50ff8661.webp",
+        "https://unasaleansa.com/images/prapatan-mekkah-jls_hu_eca72bac6b313f69.webp",
+        "https://unasaleansa.com/images/kkn-pulau-tabuhan_hu_7c4c21859e8a7e78.webp",
+        "https://unasaleansa.com/images/pt-jkl-4_hu_6a6f7edd350a396.webp"
+      ]
+    },
+    {
+      "slug": "people",
+      "name": {
+        "en": "People",
+        "id": "Orang"
+      },
+      "photos": [
+        "https://unasaleansa.com/images/about-me_hu_6ca8c9ef172801dc.webp",
+        "https://unasaleansa.com/images/foto-unas_hu_78c717f94cf3b106.webp",
+        "https://unasaleansa.com/images/presentasi-politani-ppn-prigi_hu_86a1919337feb53c.webp",
+        "https://unasaleansa.com/images/kunjungan-menteri-kkp-knmp-jember_hu_822ea727c6c91d2c.webp"
+      ]
+    }
+  ]
 }
