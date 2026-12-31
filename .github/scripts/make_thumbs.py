@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Buat thumbnail WebP lebar maks 800px dari photos/ ke thumbs/.
+"""Buat varian WebP dari photos/ ke thumbs/.
 
-Mosaik memakai thumbnail ini; lightbox tetap foto asli.
-Thumbnail yatim (foto aslinya sudah dihapus) ikut dibuang.
+Dua varian per foto: thumbnail lebar maks 800px untuk mosaik
+(thumbs/nama.webp) dan varian tampil lebar maks 1600px untuk
+lightbox (thumbs/nama-1600.webp), pola Edo supaya lightbox
+cepat tanpa mengunduh foto asli ber-MB. Varian 1600 sengaja
+di thumbs/ supaya ikut tercommit workflow yang hanya
+git add thumbs. Varian yatim (foto aslinya sudah dihapus)
+ikut dibuang.
 """
 from pathlib import Path
 
@@ -12,8 +17,17 @@ ROOT = Path(__file__).resolve().parents[2]
 PHOTOS = ROOT / "photos"
 THUMBS = ROOT / "thumbs"
 EXTS = {".jpg", ".jpeg", ".png", ".webp"}
-MAX_WIDTH = 800
-QUALITY = 72
+# (akhiran nama, lebar maks, kualitas WebP)
+VARIANTS = [("", 800, 72), ("-1600", 1600, 82)]
+
+
+def save_variant(img: Image.Image, dst: Path, max_width: int,
+                 quality: int) -> None:
+    out = img
+    if out.width > max_width:
+        height = round(out.height * max_width / out.width)
+        out = out.resize((max_width, height), Image.LANCZOS)
+    out.save(dst, "WEBP", quality=quality, method=6)
 
 
 def main() -> None:
@@ -23,15 +37,13 @@ def main() -> None:
         for src in sorted(PHOTOS.iterdir()):
             if not src.is_file() or src.suffix.lower() not in EXTS:
                 continue
-            dst = THUMBS / (src.stem + ".webp")
-            made.add(dst.name)
-            with Image.open(src) as img:
-                img = ImageOps.exif_transpose(img).convert("RGB")
-                if img.width > MAX_WIDTH:
-                    height = round(img.height * MAX_WIDTH / img.width)
-                    img = img.resize((MAX_WIDTH, height), Image.LANCZOS)
-                img.save(dst, "WEBP", quality=QUALITY, method=6)
-            print(f"{src.name} -> thumbs/{dst.name}")
+            with Image.open(src) as raw:
+                img = ImageOps.exif_transpose(raw).convert("RGB")
+                for suffix, max_width, quality in VARIANTS:
+                    dst = THUMBS / (src.stem + suffix + ".webp")
+                    made.add(dst.name)
+                    save_variant(img, dst, max_width, quality)
+                    print(f"{src.name} -> thumbs/{dst.name}")
     for old in THUMBS.glob("*.webp"):
         if old.name not in made:
             old.unlink()

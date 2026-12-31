@@ -54,11 +54,13 @@ dari unasaleansa.com.
 - `data/photos.json` — satu-satunya daftar foto. Urutan daftar =
   urutan mosaik.
 - `photos/` — file foto asli (dibuat bila perlu).
-- `thumbs/` — thumbnail WebP lebar maks 800px untuk mosaik,
-  dibuat otomatis GitHub Actions
+- `thumbs/` — varian WebP dibuat otomatis GitHub Actions
   (`.github/workflows/thumbs.yml`) tiap `photos/` berubah;
-  jangan edit manual. Lightbox tetap foto asli. Bila
-  thumbnail belum jadi, mosaik memakai foto asli dulu.
+  jangan edit manual. Thumbnail lebar maks 800px
+  (`nama.webp`) untuk mosaik, varian tampil lebar maks
+  1600px (`nama-1600.webp`) untuk lightbox pola Edo supaya
+  cepat tanpa mengunduh foto asli ber-MB. Bila varian belum
+  jadi, mosaik/lightbox memakai foto asli dulu.
 - Font Plus Jakarta Sans dimuat dari Google Fonts.
 - `index.html` — header, wadah mosaik, lightbox, footer.
 - `assets/css/style.css` — semua gaya.

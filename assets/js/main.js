@@ -109,14 +109,18 @@
     tile.addEventListener("click", function () { open(index); });
   };
 
-  /* Mosaik memakai thumbnail WebP buatan GitHub Actions
-     (photos/nama.jpg -> thumbs/nama.webp); lightbox tetap
-     foto asli. Foto luar repo (URL http) apa adanya. Bila
-     thumbnail belum jadi, ubin jatuh ke foto asli. */
-  var thumbSrc = function (src) {
+  /* Varian WebP buatan GitHub Actions: mosaik memakai
+     thumbnail 800px (thumbs/nama.webp), lightbox varian
+     tampil 1600px (thumbs/nama-1600.webp) pola Edo supaya
+     cepat tanpa mengunduh foto asli ber-MB. Foto luar repo
+     (URL http) apa adanya. Bila varian belum jadi, jatuh
+     ke foto asli. */
+  var variantSrc = function (src, suffix) {
     var m = /^photos\/([^/]+)\.(jpe?g|png|webp)$/i.exec(src);
-    return m ? "thumbs/" + m[1] + ".webp" : src;
+    return m ? "thumbs/" + m[1] + suffix + ".webp" : src;
   };
+  var thumbSrc = function (src) { return variantSrc(src, ""); };
+  var displaySrc = function (src) { return variantSrc(src, "-1600"); };
 
   var build = function (list) {
     photos = list.map(function (photo) {
@@ -165,10 +169,19 @@
   var current = 0;
   var lastFocus = null;
 
+  lbImg.addEventListener("error", function () {
+    /* Varian 1600 belum jadi: pakai foto asli. */
+    if (lbImg.dataset.fallback &&
+        lbImg.src.indexOf("-1600.webp") !== -1) {
+      lbImg.src = lbImg.dataset.fallback;
+    }
+  });
+
   var show = function (index) {
     current = (index + photos.length) % photos.length;
     var photo = photos[current];
-    lbImg.src = photo.src;
+    lbImg.dataset.fallback = photo.src;
+    lbImg.src = displaySrc(photo.src);
     lbImg.alt = photo.description;
     lbCount.textContent = (current + 1) + " / " + photos.length;
     lbDescription.textContent = photo.description;
