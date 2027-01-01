@@ -43,7 +43,7 @@ dari unasaleansa.com.
 - Favicon sama dengan situs utama unasaleansa.com: bentuk gelap
   `#232a30` transparan di tab terang (`favicon.svg`), bentuk
   putih transparan di tab gelap (`favicon-white.svg`), dan
-  `apple-touch-icon.svg` putih di atas latar `#232a30`. Kartu
+  `apple-touch-icon.png` 180x180 putih di atas latar `#232a30`. Kartu
   bagikan (Open Graph / Twitter) memakai file logo tersendiri:
   `thumbs/og-preview.jpg`, logo putih di atas latar hitam,
   1099x1099. Sumbernya tersimpan terenkode teks di
