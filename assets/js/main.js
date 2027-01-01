@@ -163,20 +163,77 @@
     document.getElementById("photo-count").textContent =
       photos.length + (photos.length === 1 ? " photograph" : " photographs");
     layout();
+    /* Tautan langsung per foto: #nama-file membuka
+       lightbox foto itu begitu halaman dimuat. */
+    var fromHash = hashIndex();
+    if (fromHash !== -1) open(fromHash, false);
   };
 
   /* Lightbox: jumlah di atas foto, deskripsi bawah kiri,
-     "@unasalee" tautan Instagram di bawah kanan. */
+     "@unasalee" tengah (di dalam foto pada HP), ikon
+     pesawat salin tautan kanan. Tiap foto punya tautan
+     langsung #nama-file. */
   var lightbox = document.querySelector(".lightbox");
+  var lbStage = lightbox.querySelector(".lb-stage");
+  var lbMeta = lightbox.querySelector(".lb-meta");
   var lbImg = lightbox.querySelector(".lb-img");
   var lbCount = lightbox.querySelector(".lb-count");
   var lbDescription = lightbox.querySelector(".lb-description");
+  var lbInstagram = lightbox.querySelector(".lb-instagram");
+  var lbCopy = lightbox.querySelector(".lb-copy");
   var current = 0;
   var lastFocus = null;
+  /* true bila entri riwayat lightbox dibuat klik ubin,
+     jadi menutup cukup history.back() dan tombol Back
+     browser ikut menutup lightbox. */
+  var pushedHash = false;
+
+  var slugOf = function (photo) {
+    var name = (photo.src || "").split("/").pop() || "";
+    return name.replace(/\.[^.]*$/, "").toLowerCase();
+  };
+  var hashIndex = function () {
+    var slug = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    if (!slug) return -1;
+    for (var i = 0; i < photos.length; i++) {
+      if (slugOf(photos[i]) === slug) return i;
+    }
+    return -1;
+  };
+
+  /* "@unasalee" satu simpul: desktop di baris bawah
+     tengah, HP di dalam foto bawah tengah. */
+  var mobileQuery = window.matchMedia("(max-width: 640px)");
+  var placeInstagram = function () {
+    if (mobileQuery.matches) {
+      lbStage.appendChild(lbInstagram);
+    } else {
+      lbMeta.insertBefore(lbInstagram, lbCopy);
+    }
+  };
+  placeInstagram();
+  if (mobileQuery.addEventListener) {
+    mobileQuery.addEventListener("change", placeInstagram);
+  }
 
   /* Nomor urut tampil: hasil muat foto lama yang datang
      terlambat tidak boleh menimpa foto yang sedang dibuka. */
   var showSeq = 0;
+
+  /* Deskripsi panjang membungkus 2 baris: foto desktop
+     menyusut secukupnya supaya baris bawah tidak keluar
+     layar. HP foto tetap selebar penuh. */
+  var lbFigure = lightbox.querySelector(".lb-figure");
+  var fitLightbox = function () {
+    lbImg.style.maxHeight = "";
+    if (window.innerWidth <= 640 || lightbox.hidden) return;
+    /* offsetHeight, bukan rect: transisi scale foto tidak
+       ikut terhitung. */
+    var excess = lbFigure.offsetHeight - window.innerHeight;
+    if (excess > 0) {
+      lbImg.style.maxHeight = (lbImg.offsetHeight - excess) + "px";
+    }
+  };
 
   var preloadNeighbours = function (index) {
     [index - 1, index + 1].forEach(function (n) {
@@ -199,6 +256,7 @@
     full.onload = function () {
       if (seq !== showSeq) return;
       lbImg.src = full.src;
+      fitLightbox();
       preloadNeighbours(current);
     };
     full.onerror = function () {
@@ -217,15 +275,22 @@
     lbCount.replaceChildren(
       document.createTextNode((current + 1) + " "), lbTotal);
     lbDescription.textContent = photo.description;
+    history.replaceState(null, "", "#" + slugOf(photo));
     document.title = photo.place
       ? photo.place + " | Unas Aleansa"
       : "Scenes | Unas Aleansa";
+    fitLightbox();
   };
 
-  var open = function (index) {
+  var open = function (index, push) {
     lastFocus = document.activeElement;
+    pushedHash = push !== false;
+    if (pushedHash) {
+      history.pushState(null, "", "#" + slugOf(photos[index]));
+    }
     show(index);
     lightbox.hidden = false;
+    fitLightbox();
     document.body.style.overflow = "hidden";
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
@@ -235,15 +300,66 @@
     lightbox.querySelector(".lb-close").focus();
   };
 
-  var close = function () {
+  var close = function (fromHistory) {
+    if (pushedHash && !fromHistory) {
+      history.back();
+      return;
+    }
+    pushedHash = false;
+    history.replaceState(null, "",
+      location.pathname + location.search);
     document.title = "Scenes | Unas Aleansa";
     lightbox.classList.remove("open");
     lightbox.hidden = true;
     document.body.style.overflow = "";
-    if (lastFocus) lastFocus.focus();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
   };
 
-  lightbox.querySelector(".lb-close").addEventListener("click", close);
+  /* Back/Forward dan hash yang diubah tangan: samakan
+     lightbox dengan alamat. */
+  var syncFromHash = function () {
+    if (!photos.length) return;
+    var index = hashIndex();
+    if (index === -1) {
+      if (!lightbox.hidden) close(true);
+    } else if (lightbox.hidden) {
+      open(index, false);
+    } else if (index !== current) {
+      show(index);
+    }
+  };
+  window.addEventListener("popstate", syncFromHash);
+  window.addEventListener("hashchange", syncFromHash);
+
+  /* Ikon pesawat menyalin tautan foto yang sedang
+     dibuka; sesudah tersalin berubah centang sebentar. */
+  var copyTimer = null;
+  lbCopy.addEventListener("click", function () {
+    var done = function () {
+      lbCopy.classList.add("copied");
+      lbCopy.setAttribute("aria-label", "Copied");
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () {
+        lbCopy.classList.remove("copied");
+        lbCopy.setAttribute("aria-label", "Copy link");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(location.href).then(done, done);
+    } else {
+      var field = document.createElement("textarea");
+      field.value = location.href;
+      document.body.appendChild(field);
+      field.select();
+      try { document.execCommand("copy"); } catch (e) { /* abaikan */ }
+      field.remove();
+      done();
+    }
+  });
+
+  lightbox.querySelector(".lb-close").addEventListener("click", function () {
+    close();
+  });
   lightbox.querySelector(".lb-prev").addEventListener("click", function () {
     show(current - 1);
   });
@@ -308,5 +424,6 @@
       lastWidth = window.innerWidth;
       queueLayout();
     }
+    fitLightbox();
   });
 })();

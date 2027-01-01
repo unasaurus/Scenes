@@ -187,6 +187,7 @@ button {
 .lb-count-total { opacity: 0.45; }
 
 .lb-stage {
+  position: relative;
   overflow: hidden;
   touch-action: none;
 }
@@ -205,21 +206,29 @@ button {
 }
 
 
+/* Baris bawah foto: deskripsi kiri, "@unasalee" persis
+   tengah foto, ikon pesawat salin tautan mentok kanan.
+   Lebar dikunci selebar foto (width 0 + min-width 100%)
+   supaya deskripsi panjang membungkus, tidak melebar
+   melewati foto. Font ketiganya sama samar. */
 .lb-meta {
   align-self: stretch;
+  width: 0;
+  min-width: 100%;
   margin-top: 10px;
-  display: flex;
-  justify-content: space-between;
-  /* Baseline + ukuran font sama: garis tengah huruf deskripsi
-     dan "@unasalee" persis segaris, bukan cuma kotaknya. */
-  align-items: baseline;
-  gap: 24px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 16px;
   color: var(--lb-ink);
   font-size: 15px;
-  line-height: 1;
+  line-height: 1.4;
 }
 
+.lb-description { opacity: 0.55; }
+
 .lb-instagram {
+  justify-self: center;
   color: inherit;
   opacity: 0.55;
   white-space: nowrap;
@@ -229,6 +238,35 @@ button {
 
 .lb-instagram:hover,
 .lb-instagram:focus-visible { opacity: 1; }
+
+.lb-copy {
+  justify-self: end;
+  display: grid;
+  place-items: center end;
+  width: 44px;
+  height: 32px;
+  margin-block: -6px;
+  color: inherit;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.lb-copy:hover,
+.lb-copy:focus-visible { opacity: 1; }
+
+.lb-copy svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lb-copy-check { display: none; }
+.lb-copy.copied .lb-copy-icon { display: none; }
+.lb-copy.copied .lb-copy-check { display: block; }
 
 .lb-close,
 .lb-prev,
@@ -325,7 +363,30 @@ button {
     height: auto;
     max-height: none;
   }
-  .lb-meta { padding-inline: 16px; font-size: 13px; }
+  /* HP: deskripsi selebar foto di kiri, pesawat kanan;
+     "@unasalee" pindah ke dalam foto bawah tengah
+     (dipindah main.js), tetap bisa diklik, area 44px. */
+  .lb-meta {
+    grid-template-columns: 1fr auto;
+    padding-inline: 16px;
+    font-size: 13px;
+  }
+  .lb-stage .lb-instagram {
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    height: 44px;
+    padding-inline: 16px;
+    font-size: 13px;
+    color: #ffffff;
+    opacity: 0.9;
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
+    transform: translateX(-50%);
+  }
+  .lb-copy svg { width: 18px; height: 18px; }
   .lb-prev,
   .lb-next {
     position: absolute;
@@ -345,5 +406,5 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile, .lightbox, .lb-img, .lb-instagram { transition: none; }
+  .tile, .lightbox, .lb-img, .lb-instagram, .lb-copy { transition: none; }
 }
