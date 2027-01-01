@@ -390,6 +390,9 @@ button {
   :root { --edge: 16px; }
 
   .site-head { gap: 8px; }
+  /* Lightbox terbuka: navbar HP sembunyi, tidak tembus
+     samar di belakang latar lightbox. */
+  body.lightbox-open .site-head { visibility: hidden; }
   .brand { font-size: 15px; }
   /* HP: nama kiri, ikon hitam-putih persis tengah navbar. */
   .bw-toggle {

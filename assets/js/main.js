@@ -260,6 +260,7 @@
     savedScrollX = window.scrollX;
     savedScrollY = window.scrollY;
     show(index);
+    document.body.classList.add("lightbox-open");
     lightbox.hidden = false;
     fitLightbox();
     document.body.style.overflow = "hidden";
@@ -275,6 +276,7 @@
     document.title = "Scenes | Unas Aleansa";
     if (document.fullscreenElement) document.exitFullscreen();
     lightbox.classList.remove("open");
+    document.body.classList.remove("lightbox-open");
     lightbox.hidden = true;
     document.body.style.overflow = "";
     if (lastFocus && lastFocus.focus) {
