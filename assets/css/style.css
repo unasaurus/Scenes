@@ -238,6 +238,7 @@ button {
 .lb-instagram:focus-visible { opacity: 1; }
 
 .lb-close,
+.lb-fullscreen,
 .lb-prev,
 .lb-next {
   color: var(--lb-ink);
@@ -248,9 +249,11 @@ button {
 }
 
 .lb-close:hover,
+.lb-fullscreen:hover,
 .lb-prev:hover,
 .lb-next:hover,
 .lb-close:focus-visible,
+.lb-fullscreen:focus-visible,
 .lb-prev:focus-visible,
 .lb-next:focus-visible { opacity: 1; }
 
@@ -261,6 +264,25 @@ button {
   font-size: 34px;
   padding: 8px;
 }
+
+/* Layar penuh: pojok kiri atas, seberang tombol tutup.
+   Ikon berganti jadi kecilkan saat layar penuh aktif. */
+.lb-fullscreen {
+  position: absolute;
+  top: 10px;
+  left: 18px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.lb-fullscreen .lb-fs-compress { display: none; }
+.lb-fullscreen[aria-pressed="true"] .lb-fs-expand { display: none; }
+.lb-fullscreen[aria-pressed="true"] .lb-fs-compress { display: block; }
 
 .lb-prev,
 .lb-next {

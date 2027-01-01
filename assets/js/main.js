@@ -283,6 +283,7 @@
 
   var close = function () {
     document.title = "Scenes | Unas Aleansa";
+    if (document.fullscreenElement) document.exitFullscreen();
     lightbox.classList.remove("open");
     lightbox.hidden = true;
     document.body.style.overflow = "";
@@ -291,6 +292,31 @@
     }
     window.scrollTo(savedScrollX, savedScrollY);
   };
+
+  /* Layar penuh lightbox: ikon dan label mengikuti keadaan
+     sungguhan browser. Browser tanpa layar penuh elemen
+     (mis. Safari iPhone) tombolnya disembunyikan. */
+  var lbFullscreen = lightbox.querySelector(".lb-fullscreen");
+  if (!lightbox.requestFullscreen) {
+    lbFullscreen.hidden = true;
+  } else {
+    var syncFullscreen = function () {
+      var active = document.fullscreenElement === lightbox;
+      lbFullscreen.setAttribute("aria-pressed", active ? "true" : "false");
+      lbFullscreen.setAttribute("aria-label",
+        active ? "Exit full screen" : "Full screen");
+      fitLightbox();
+    };
+    lbFullscreen.addEventListener("click", function () {
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else {
+        var request = lightbox.requestFullscreen();
+        if (request && request.catch) request.catch(function () {});
+      }
+    });
+    document.addEventListener("fullscreenchange", syncFullscreen);
+  }
 
   lightbox.querySelector(".lb-close").addEventListener("click", function () {
     close();
