@@ -394,21 +394,9 @@ button {
      samar di belakang latar lightbox. */
   body.lightbox-open .site-head { visibility: hidden; }
   .brand { font-size: 15px; }
-  /* HP: nama kiri, ikon hitam-putih persis tengah navbar. */
-  .bw-toggle {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    margin: 0;
-    transform: translate(-50%, -50%);
-  }
-  /* HP: nama kiri, ikon tengah, label place kanan. */
-  .brand { grid-column: 1; }
-  .place-label {
-    grid-column: 3;
-    justify-self: end;
-    font-size: 13px;
-  }
+  /* HP: nama kiri, ikon hitam-putih kanan, tanpa label place. */
+  .place-label { display: none; }
+  .bw-toggle { grid-column: 3; }
   /* HP: grid 2 kolom, foto besar selebar penuh,
      foto kecil berpasangan potret; sisa ekor tak
      berpasangan tetap ukuran normal, tidak dilebarkan. */

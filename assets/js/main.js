@@ -92,8 +92,8 @@
   };
 
   /* Hover desktop saja: foto lain meredup, place foto aktif
-     tampil di tengah navbar. Di HP tanpa hover-redup,
-     label place tetap di kanan navbar. */
+     tampil di tengah navbar. Di HP tanpa hover-redup dan
+     tanpa label place. */
   var clearHover = function () {
     mosaic.classList.remove("has-hover");
     tiles.forEach(function (tile) {
