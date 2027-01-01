@@ -169,6 +169,7 @@ button {
 .lightbox[hidden] { display: none; }
 
 .lb-figure {
+  position: relative;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -178,8 +179,16 @@ button {
   min-width: 0;
 }
 
+/* Baris jumlah setinggi tombol 44px: tombol layar penuh
+   dan tutup duduk sebaris di kiri-kanan jumlah, mepet
+   tepi foto dan mudah dijangkau, bukan di pojok layar
+   yang jauh dari foto pada layar tinggi. */
 .lb-count {
-  margin: 0 0 10px;
+  height: 44px;
+  margin: 0 0 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   color: var(--lb-ink);
   font-size: 14px;
 }
@@ -194,8 +203,8 @@ button {
 
 .lb-img {
   max-width: calc(100vw - 128px);
-  max-height: calc(100vh - 64px);
-  max-height: calc(100dvh - 64px);
+  max-height: calc(100vh - 77px);
+  max-height: calc(100dvh - 77px);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -257,20 +266,12 @@ button {
 .lb-prev:focus-visible,
 .lb-next:focus-visible { opacity: 1; }
 
-.lb-close {
-  position: absolute;
-  top: 10px;
-  right: 18px;
-  font-size: 34px;
-  padding: 8px;
-}
-
-/* Layar penuh: pojok kiri atas, seberang tombol tutup.
-   Ikon berganti jadi kecilkan saat layar penuh aktif. */
+/* Kedua tombol sama persis 44x44px, tepi atas sejajar
+   dengan baris jumlah, menempel tepi kiri-kanan foto. */
+.lb-close,
 .lb-fullscreen {
   position: absolute;
-  top: 10px;
-  left: 18px;
+  top: 0;
   z-index: 2;
   display: flex;
   align-items: center;
@@ -279,6 +280,18 @@ button {
   height: 44px;
   padding: 0;
 }
+
+.lb-close {
+  right: 0;
+  font-size: 34px;
+  /* Glyph &times; duduk 5,5px di bawah tengah barisnya;
+     bantalan bawah mengangkatnya sejajar ikon layar penuh
+     tanpa menggeser kotak tombolnya. */
+  padding-bottom: 11px;
+}
+
+/* Ikon layar penuh berganti jadi kecilkan saat aktif. */
+.lb-fullscreen { left: 0; }
 
 .lb-fullscreen .lb-fs-compress { display: none; }
 .lb-fullscreen[aria-pressed="true"] .lb-fs-expand { display: none; }
@@ -347,6 +360,9 @@ button {
   }
   .lb-figure { width: 100vw; }
   .lb-count { font-size: 12px; }
+  /* Foto selebar layar: tombol masuk 8px dari tepi. */
+  .lb-fullscreen { left: 8px; }
+  .lb-close { right: 8px; }
   .lb-stage { width: 100vw; }
   .lb-img {
     width: 100vw;
