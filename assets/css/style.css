@@ -205,12 +205,10 @@ button {
   -webkit-user-select: none;
 }
 
-
 /* Baris bawah foto: deskripsi kiri, "@unasalee" persis
-   tengah foto, ikon pesawat salin tautan mentok kanan.
-   Lebar dikunci selebar foto (width 0 + min-width 100%)
-   supaya deskripsi panjang membungkus, tidak melebar
-   melewati foto. Font ketiganya sama samar. */
+   tengah foto. Lebar dikunci selebar foto (width 0 +
+   min-width 100%) supaya deskripsi panjang membungkus,
+   tidak melebar melewati foto. Font sama samar. */
 .lb-meta {
   align-self: stretch;
   width: 0;
@@ -238,35 +236,6 @@ button {
 
 .lb-instagram:hover,
 .lb-instagram:focus-visible { opacity: 1; }
-
-.lb-copy {
-  justify-self: end;
-  display: grid;
-  place-items: center end;
-  width: 44px;
-  height: 32px;
-  margin-block: -6px;
-  color: inherit;
-  opacity: 0.55;
-  transition: opacity 0.2s ease;
-}
-
-.lb-copy:hover,
-.lb-copy:focus-visible { opacity: 1; }
-
-.lb-copy svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.lb-copy-check { display: none; }
-.lb-copy.copied .lb-copy-icon { display: none; }
-.lb-copy.copied .lb-copy-check { display: block; }
 
 .lb-close,
 .lb-prev,
@@ -363,11 +332,11 @@ button {
     height: auto;
     max-height: none;
   }
-  /* HP: deskripsi selebar foto di kiri, pesawat kanan;
-     "@unasalee" pindah ke dalam foto bawah tengah
-     (dipindah main.js), tetap bisa diklik, area 44px. */
+  /* HP: deskripsi selebar foto di kiri; "@unasalee"
+     pindah ke dalam foto bawah tengah (dipindah main.js),
+     tetap bisa diklik, area 44px. */
   .lb-meta {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr;
     padding-inline: 16px;
     font-size: 13px;
   }
@@ -386,7 +355,6 @@ button {
     text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
     transform: translateX(-50%);
   }
-  .lb-copy svg { width: 18px; height: 18px; }
   .lb-prev,
   .lb-next {
     position: absolute;
@@ -406,5 +374,5 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile, .lightbox, .lb-img, .lb-instagram, .lb-copy { transition: none; }
+  .tile, .lightbox, .lb-img, .lb-instagram { transition: none; }
 }
