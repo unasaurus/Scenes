@@ -93,7 +93,7 @@ button {
   white-space: nowrap;
 }
 
-/* Ikon lingkaran separuh 11px (75% font navbar 15px),
+/* Ikon lingkaran separuh 15px, seukuran font navbar,
    area klik 44px; margin negatif menjaga tinggi header. */
 .bw-toggle {
   justify-self: end;
