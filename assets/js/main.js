@@ -18,6 +18,16 @@
   });
   var defaultPlace = "";
 
+  /* Menu simpan gambar dari klik kanan dan sentuh lama
+     dinonaktifkan pada foto mosaik dan lightbox. */
+  ["contextmenu", "dragstart"].forEach(function (type) {
+    document.addEventListener(type, function (event) {
+      if (event.target.closest(".tile, .lb-img")) {
+        event.preventDefault();
+      }
+    });
+  });
+
   /* Mosaik: grid desktop 6 kolom, motif
      3 baris (12 foto) berulang. Foto besar 2x2 kiri mulai
      baris pertama motif, foto besar 2x2 kanan mulai baris
@@ -152,6 +162,7 @@
         : "View large photograph");
       var img = document.createElement("img");
       img.alt = "";
+      img.draggable = false;
       img.loading = index < 4 ? "eager" : "lazy";
       img.decoding = "async";
       img.addEventListener("error", function () {

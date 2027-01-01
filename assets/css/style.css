@@ -153,6 +153,17 @@ button {
   transition: filter 0.35s ease;
 }
 
+/* Menu simpan gambar dari klik kanan dan sentuh lama
+   dinonaktifkan pada foto. */
+.tile,
+.tile img,
+.lb-img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 /* Tombol hitam-putih: hanya mosaik, lightbox tetap warna. */
 .mosaic.bw .tile img { filter: grayscale(1) contrast(1.05); }
 
