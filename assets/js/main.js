@@ -109,17 +109,20 @@
     tile.addEventListener("click", function () { open(index); });
   };
 
-  /* Varian WebP buatan GitHub Actions: mosaik memakai
-     thumbnail 800px (thumbs/nama.webp), lightbox varian
-     tampil 1600px (thumbs/nama-1600.webp) pola Edo supaya
-     cepat tanpa mengunduh foto asli ber-MB. Foto luar repo
-     (URL http) apa adanya. Bila varian belum jadi, jatuh
-     ke foto asli. */
+  /* Varian WebP buatan GitHub Actions pola Edo supaya cepat
+     tanpa mengunduh foto asli ber-MB: ubin kecil mosaik
+     thumbnail 480px (thumbs/nama-480.webp), ubin besar
+     800px (thumbs/nama.webp), lightbox varian tampil
+     1600px (thumbs/nama-1600.webp). Foto luar repo (URL
+     http) apa adanya. Bila varian belum jadi, jatuh ke
+     varian yang lebih besar, terakhir ke foto asli. */
   var variantSrc = function (src, suffix) {
     var m = /^photos\/([^/]+)\.(jpe?g|png|webp)$/i.exec(src);
     return m ? "thumbs/" + m[1] + suffix + ".webp" : src;
   };
-  var thumbSrc = function (src) { return variantSrc(src, ""); };
+  var thumbSrc = function (src, index) {
+    return variantSrc(src, isFeature(index) ? "" : "-480");
+  };
   var displaySrc = function (src) { return variantSrc(src, "-1600"); };
 
   var build = function (list) {
@@ -144,13 +147,15 @@
       img.loading = index < 4 ? "eager" : "lazy";
       img.decoding = "async";
       img.addEventListener("error", function () {
-        if (img.src.indexOf("/thumbs/") !== -1) {
+        if (img.src.indexOf("-480.webp") !== -1) {
+          img.src = variantSrc(photo.src, "");
+        } else if (img.src.indexOf("/thumbs/") !== -1) {
           img.src = photo.src;
         } else {
           tile.hidden = true;
         }
       });
-      img.src = thumbSrc(photo.src);
+      img.src = thumbSrc(photo.src, index);
       tile.appendChild(img);
       bindTile(tile, index);
       return tile;
@@ -169,19 +174,42 @@
   var current = 0;
   var lastFocus = null;
 
-  lbImg.addEventListener("error", function () {
-    /* Varian 1600 belum jadi: pakai foto asli. */
-    if (lbImg.dataset.fallback &&
-        lbImg.src.indexOf("-1600.webp") !== -1) {
-      lbImg.src = lbImg.dataset.fallback;
-    }
-  });
+  /* Nomor urut tampil: hasil muat foto lama yang datang
+     terlambat tidak boleh menimpa foto yang sedang dibuka. */
+  var showSeq = 0;
+
+  var preloadNeighbours = function (index) {
+    [index - 1, index + 1].forEach(function (n) {
+      var photo = photos[(n + photos.length) % photos.length];
+      if (photo) new Image().src = displaySrc(photo.src);
+    });
+  };
 
   var show = function (index) {
     current = (index + photos.length) % photos.length;
     var photo = photos[current];
-    lbImg.dataset.fallback = photo.src;
-    lbImg.src = displaySrc(photo.src);
+    var seq = ++showSeq;
+    /* Pratinjau seketika dari thumbnail ubin yang sudah
+       termuat di mosaik, lalu ganti varian 1600px begitu
+       selesai dimuat. Varian belum jadi: foto asli. */
+    var tileImg = tiles[current] &&
+      tiles[current].querySelector("img");
+    lbImg.src = tileImg ? tileImg.src : thumbSrc(photo.src, current);
+    var full = new Image();
+    full.onload = function () {
+      if (seq !== showSeq) return;
+      lbImg.src = full.src;
+      preloadNeighbours(current);
+    };
+    full.onerror = function () {
+      if (seq !== showSeq) return;
+      if (full.src.indexOf("-1600.webp") !== -1) {
+        full.src = photo.src;
+      } else {
+        preloadNeighbours(current);
+      }
+    };
+    full.src = displaySrc(photo.src);
     lbImg.alt = photo.description;
     var lbTotal = document.createElement("span");
     lbTotal.className = "lb-count-total";

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Buat varian WebP dari photos/ ke thumbs/.
 
-Dua varian per foto: thumbnail lebar maks 800px untuk mosaik
-(thumbs/nama.webp) dan varian tampil lebar maks 1600px untuk
-lightbox (thumbs/nama-1600.webp), pola Edo supaya lightbox
-cepat tanpa mengunduh foto asli ber-MB. Varian 1600 sengaja
-di thumbs/ supaya ikut tercommit workflow yang hanya
-git add thumbs. Varian yatim (foto aslinya sudah dihapus)
-ikut dibuang.
+Tiga varian per foto: thumbnail lebar maks 480px untuk ubin
+kecil mosaik (thumbs/nama-480.webp), thumbnail lebar maks
+800px untuk ubin besar mosaik (thumbs/nama.webp), dan varian
+tampil lebar maks 1600px untuk lightbox
+(thumbs/nama-1600.webp), pola Edo supaya cepat tanpa
+mengunduh foto asli ber-MB. Semua varian sengaja di thumbs/
+supaya ikut tercommit workflow yang hanya git add thumbs.
+Varian yatim (foto aslinya sudah dihapus) ikut dibuang.
 """
 from pathlib import Path
 
@@ -18,7 +19,7 @@ PHOTOS = ROOT / "photos"
 THUMBS = ROOT / "thumbs"
 EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 # (akhiran nama, lebar maks, kualitas WebP)
-VARIANTS = [("", 800, 72), ("-1600", 1600, 82)]
+VARIANTS = [("-480", 480, 72), ("", 800, 72), ("-1600", 1600, 82)]
 
 
 def save_variant(img: Image.Image, dst: Path, max_width: int,
