@@ -6,8 +6,16 @@
 
   var mosaic = document.querySelector(".mosaic");
   var placeLabel = document.querySelector(".place-label");
+  var bwToggle = document.querySelector(".bw-toggle");
   var photos = [];
   var tiles = [];
+
+  /* Tombol lingkaran separuh: mosaik hitam-putih,
+     lightbox tetap warna. */
+  bwToggle.addEventListener("click", function () {
+    var bw = mosaic.classList.toggle("bw");
+    bwToggle.setAttribute("aria-pressed", bw ? "true" : "false");
+  });
   var defaultPlace = "";
 
   /* Mosaik pola gambar unyaa: grid desktop 6 kolom, motif
@@ -84,8 +92,8 @@
   };
 
   /* Hover desktop saja: foto lain meredup, place foto aktif
-     tampil di tengah navbar. Di HP tanpa hover-redup dan
-     label place tidak tampil. */
+     tampil di tengah navbar. Di HP tanpa hover-redup,
+     label place tetap di kanan navbar. */
   var clearHover = function () {
     mosaic.classList.remove("has-hover");
     tiles.forEach(function (tile) {

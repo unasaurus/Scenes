@@ -58,7 +58,7 @@ button {
   cursor: pointer;
 }
 
-/* ===== Header: nama kiri, place foto aktif di tengah ===== */
+/* ===== Header: nama kiri, place tengah, tombol hitam-putih kanan ===== */
 
 .site-head {
   position: sticky;
@@ -92,6 +92,25 @@ button {
   font-weight: 400;
   white-space: nowrap;
 }
+
+/* Ikon lingkaran separuh 11px (75% font navbar 15px),
+   area klik 44px; margin negatif menjaga tinggi header. */
+.bw-toggle {
+  justify-self: end;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -10px -16px -10px 0;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.bw-toggle:hover,
+.bw-toggle:focus-visible,
+.bw-toggle[aria-pressed="true"] { opacity: 1; }
 
 /* ===== Mosaik pola gambar unyaa =====
    Grid desktop 6 kolom, motif 3 baris (12 foto) berulang:
@@ -131,7 +150,11 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: filter 0.35s ease;
 }
+
+/* Tombol hitam-putih: hanya mosaik, lightbox tetap warna. */
+.mosaic.bw .tile img { filter: grayscale(1) contrast(1.05); }
 
 .tile:focus-visible {
   outline: 2px solid var(--accent);
@@ -368,8 +391,21 @@ button {
 
   .site-head { gap: 8px; }
   .brand { font-size: 15px; }
-  /* Label place hanya desktop; di HP navbar cukup nama. */
-  .place-label { display: none; }
+  /* HP: nama kiri, ikon hitam-putih persis tengah navbar. */
+  .bw-toggle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin: 0;
+    transform: translate(-50%, -50%);
+  }
+  /* HP: nama kiri, ikon tengah, label place kanan. */
+  .brand { grid-column: 1; }
+  .place-label {
+    grid-column: 3;
+    justify-self: end;
+    font-size: 13px;
+  }
   /* HP: grid 2 kolom, foto besar selebar penuh,
      foto kecil berpasangan potret; sisa ekor tak
      berpasangan tetap ukuran normal, tidak dilebarkan. */
@@ -429,5 +465,5 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile, .lightbox, .lb-img, .lb-instagram { transition: none; }
+  .tile, .tile img, .bw-toggle, .lightbox, .lb-img, .lb-instagram { transition: none; }
 }

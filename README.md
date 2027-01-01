@@ -29,8 +29,8 @@ dari unasaleansa.com.
   frame, `place`-nya tampil di tengah navbar.
 - Di HP foto feature selebar penuh, foto kecil berpasangan
   potret; sisa ekor tak berpasangan tetap ukuran normal,
-  tidak dilebarkan selebar penuh. Tanpa hover-redup; label `place` di navbar tidak tampil di HP,
-  hanya di desktop.
+  tidak dilebarkan selebar penuh. Tanpa hover-redup; label `place` di navbar kanan HP,
+  tengah desktop.
 - Klik foto: lightbox foto besar di tengah, jumlah foto mepet
   di atas foto, deskripsi singkat di bawah kiri, "@unasalee"
   di dalam foto bawah tengah yang membuka Instagram
@@ -47,6 +47,8 @@ dari unasaleansa.com.
   bagikan (Open Graph / Twitter); gambar bagikannya sementara
   foto profil dari unasaleansa.com, nanti diganti file sendiri
   di repo ini.
+- Tombol lingkaran separuh 11px: navbar kanan desktop,
+  tengah HP. Mosaik jadi hitam-putih, lightbox tetap warna.
 - Gelap tampilan utama (latar hitam, teks putih); sistem terang
   mendapat versi terang. Mengikuti pengaturan sistem, tanpa
   tombol ganti tema.
