@@ -44,9 +44,11 @@ dari unasaleansa.com.
   `#232a30` transparan di tab terang (`favicon.svg`), bentuk
   putih transparan di tab gelap (`favicon-white.svg`), dan
   `apple-touch-icon.svg` putih di atas latar `#232a30`. Kartu
-  bagikan (Open Graph / Twitter) memakai logo yang sama:
-  `thumbs/og-preview.jpg`, logo putih di tengah latar `#232a30`,
-  1080x1080, dibuat otomatis dari `favicon-white.svg` oleh
+  bagikan (Open Graph / Twitter) memakai file logo tersendiri:
+  `thumbs/og-preview.jpg`, logo putih di atas latar hitam,
+  1099x1099. Sumbernya tersimpan terenkode teks di
+  `.github/scripts/og-preview.jpg.b64`; workflow menulisnya
+  kembali sebagai JPG apa adanya lewat
   `.github/scripts/make_thumbs.py`.
 - Tombol lingkaran separuh 15px di navbar kanan desktop
   dan HP. Mosaik jadi hitam-putih, lightbox tetap warna.
