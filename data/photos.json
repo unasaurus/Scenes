@@ -40,7 +40,7 @@
     "description": "Underconstruction"
   },
   {
-    "src": "photos/gedung-tol-road-1.jpg", "place": "Site",
+    "src": "photos/geddung-tol-road-1.jpg", "place": "Site",
     "description": "Stairway to Heaven"
   },
   {
@@ -55,6 +55,10 @@
     "src": "photos/prigi-port-1.jpg", "place": "Places",
     "description": "Prigi Port"
   },
+   {
+    "src": "photos/gw-kkn-tabuhan.jpg", "place": "Vacation",
+    "description": "On The Way Tabuhan Island"
+  },
   {
     "src": "photos/prigi-bay.jpg", "place": "Places",
     "description": "Tree"
@@ -62,10 +66,6 @@
   {
     "src": "photos/gw-jkl-bareng.jpg", "place": "Vacation",
     "description": "JKL Team on Vacation"
-  },
-  {
-    "src": "photos/gw-kkn-tabuhan.jpg", "place": "Vacation",
-    "description": "On The Way Tabuhan Island"
   },
   {
     "src": "photos/view-HMS.jpg", "place": "Places",
@@ -80,10 +80,6 @@
     "description": "Graduation Party"
   },
   {
-    "src": "photos/potret-sipil.jpg", "place": "People",
-    "description": "Engineering Boy"
-  },
-  {
     "src": "https://unasaleansa.com/images/foto-unas_hu_78c717f94cf3b106.webp", "place": "Author",
     "description": "foto atmin wook"
   },
@@ -94,5 +90,9 @@
   {
     "src": "photos/about.jpg", "place": "Author",
     "description": "Atmin memantau member"
+  },
+   {
+    "src": "photos/potret-sipil.jpg", "place": "People",
+    "description": "Engineering Boy"
   }
 ]
