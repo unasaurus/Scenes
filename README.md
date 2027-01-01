@@ -31,7 +31,7 @@ dari unasaleansa.com.
   potret; sisa ekor tak berpasangan tetap ukuran normal,
   tidak dilebarkan selebar penuh. Tanpa hover-redup dan
   tanpa label `place` di HP; label `place` tengah desktop.
-- Klik foto: lightbox foto besar di tengah, jumlah foto mepet
+- Klik foto: lightbox foto besar di tengah, jumlah foto rapat
   di atas foto, deskripsi singkat di bawah kiri, "@unasalee"
   di dalam foto bawah tengah yang membuka Instagram
   [@unasalee](https://www.instagram.com/unasalee/). Desktop:
@@ -47,7 +47,7 @@ dari unasaleansa.com.
   bagikan (Open Graph / Twitter); gambar bagikannya sementara
   foto profil dari unasaleansa.com, nanti diganti file sendiri
   di repo ini.
-- Tombol lingkaran separuh 11px di navbar kanan desktop
+- Tombol lingkaran separuh 15px di navbar kanan desktop
   dan HP. Mosaik jadi hitam-putih, lightbox tetap warna.
 - Gelap tampilan utama (latar hitam, teks putih); sistem terang
   mendapat versi terang. Mengikuti pengaturan sistem, tanpa
@@ -63,8 +63,8 @@ dari unasaleansa.com.
   jangan edit manual. Thumbnail lebar maks 480px
   (`nama-480.webp`) untuk ubin kecil mosaik, 800px
   (`nama.webp`) untuk ubin besar, varian tampil lebar maks
-  1600px (`nama-1600.webp`) untuk lightbox pola Edo supaya
-  cepat tanpa mengunduh foto asli ber-MB. Lightbox menampilkan
+  1600px (`nama-1600.webp`) untuk lightbox agar cepat
+  tanpa mengunduh foto asli yang besar. Lightbox menampilkan
   thumbnail yang sudah termuat dulu, lalu menggantinya dengan
   varian 1600px begitu selesai, dan memuat foto tetangganya
   di latar. Bila varian belum jadi, mosaik/lightbox memakai

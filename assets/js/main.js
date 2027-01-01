@@ -18,7 +18,7 @@
   });
   var defaultPlace = "";
 
-  /* Mosaik pola gambar unyaa: grid desktop 6 kolom, motif
+  /* Mosaik: grid desktop 6 kolom, motif
      3 baris (12 foto) berulang. Foto besar 2x2 kiri mulai
      baris pertama motif, foto besar 2x2 kanan mulai baris
      kedua, tumpang tindih tanpa baris pemisah. Nomor foto
@@ -117,8 +117,8 @@
     tile.addEventListener("click", function () { open(index); });
   };
 
-  /* Varian WebP buatan GitHub Actions pola Edo supaya cepat
-     tanpa mengunduh foto asli ber-MB: ubin kecil mosaik
+  /* Varian WebP dibuat GitHub Actions agar halaman cepat
+     tanpa mengunduh foto asli yang besar: ubin kecil mosaik
      thumbnail 480px (thumbs/nama-480.webp), ubin besar
      800px (thumbs/nama.webp), lightbox varian tampil
      1600px (thumbs/nama-1600.webp). Foto luar repo (URL
@@ -173,7 +173,7 @@
     layout();
   };
 
-  /* Lightbox: jumlah mepet di atas foto, deskripsi bawah
+  /* Lightbox: jumlah rapat di atas foto, deskripsi bawah
      kiri, "@unasalee" di dalam foto bawah tengah. */
   var lightbox = document.querySelector(".lightbox");
   var lbImg = lightbox.querySelector(".lb-img");
@@ -212,9 +212,9 @@
     current = (index + photos.length) % photos.length;
     var photo = photos[current];
     var seq = ++showSeq;
-    /* Pratinjau seketika dari thumbnail ubin yang sudah
-       termuat di mosaik, lalu ganti varian 1600px begitu
-       selesai dimuat. Varian belum jadi: foto asli. */
+    /* Tampilkan thumbnail yang sudah termuat lebih dulu,
+       lalu ganti dengan varian 1600px setelah selesai
+       dimuat. Bila varian belum tersedia, gunakan foto asli. */
     var tileImg = tiles[current] &&
       tiles[current].querySelector("img");
     lbImg.src = tileImg ? tileImg.src : thumbSrc(photo.src, current);

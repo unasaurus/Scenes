@@ -5,10 +5,10 @@ Tiga varian per foto: thumbnail lebar maks 480px untuk ubin
 kecil mosaik (thumbs/nama-480.webp), thumbnail lebar maks
 800px untuk ubin besar mosaik (thumbs/nama.webp), dan varian
 tampil lebar maks 1600px untuk lightbox
-(thumbs/nama-1600.webp), pola Edo supaya cepat tanpa
-mengunduh foto asli ber-MB. Semua varian sengaja di thumbs/
-supaya ikut tercommit workflow yang hanya git add thumbs.
-Varian yatim (foto aslinya sudah dihapus) ikut dibuang.
+(thumbs/nama-1600.webp), agar halaman cepat tanpa
+mengunduh foto asli yang besar. Semua varian disimpan di
+thumbs/ agar ikut tercommit oleh workflow. Varian yang
+foto aslinya sudah dihapus ikut dibuang.
 """
 from pathlib import Path
 

@@ -112,7 +112,7 @@ button {
 .bw-toggle:focus-visible,
 .bw-toggle[aria-pressed="true"] { opacity: 1; }
 
-/* ===== Mosaik pola gambar unyaa =====
+/* ===== Mosaik =====
    Grid desktop 6 kolom, motif 3 baris (12 foto) berulang:
    foto besar 2x2 kiri mulai baris pertama, foto besar 2x2
    kanan mulai baris kedua, tumpang tindih tanpa baris
@@ -414,7 +414,7 @@ button {
   /* Lightbox HP: foto rasio asli selebar layar penuh, tidak
      dicrop. Tutup dan panah di dalam foto; layar penuh
      dengan ketuk dua kali foto, tanpa tombol. Jumlah tetap
-     mepet di atas foto, deskripsi di bawahnya. */
+     rapat di atas foto, deskripsi di bawahnya. */
   .lightbox {
     /* Blok digeser ke atas terasa di HP tinggi; HP pendek
        geserannya mengecil sendiri supaya tidak terpotong. */
