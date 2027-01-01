@@ -31,13 +31,14 @@ dari unasaleansa.com.
   potret; sisa ekor tak berpasangan tetap ukuran normal,
   tidak dilebarkan selebar penuh. Tanpa hover-redup; label `place` di navbar tidak tampil di HP,
   hanya di desktop.
-- Klik foto: lightbox foto besar di tengah, jumlah foto tepat di
-  atas foto, deskripsi singkat di bawah kiri, "@unasalee" samar
-  seukuran deskripsi dan segaris hurufnya di bawah kanan yang
-  membuka Instagram
-  [@unasalee](https://www.instagram.com/unasalee/). Panah,
-  keyboard, dan geser sentuh untuk pindah
-  foto. Tanpa zoom.
+- Klik foto: lightbox foto besar di tengah, jumlah foto mepet
+  di atas foto, deskripsi singkat di bawah kiri, "@unasalee"
+  di dalam foto bawah tengah yang membuka Instagram
+  [@unasalee](https://www.instagram.com/unasalee/). Desktop:
+  tombol layar penuh, jumlah, dan tutup sebaris di luar atas
+  foto, panah di luar dekat tepi foto. HP: layar penuh, tutup,
+  dan panah di dalam foto. Panah, keyboard, dan geser sentuh
+  untuk pindah foto. Tanpa zoom.
 - Favicon sama dengan situs utama unasaleansa.com: bentuk gelap
   `#232a30` transparan di tab terang (`favicon.svg`), bentuk
   putih transparan di tab gelap (`favicon-white.svg`), dan

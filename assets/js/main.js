@@ -165,32 +165,14 @@
     layout();
   };
 
-  /* Lightbox: jumlah di atas foto, deskripsi bawah kiri,
-     "@unasalee" tengah (di dalam foto pada HP). */
+  /* Lightbox: jumlah mepet di atas foto, deskripsi bawah
+     kiri, "@unasalee" di dalam foto bawah tengah. */
   var lightbox = document.querySelector(".lightbox");
-  var lbStage = lightbox.querySelector(".lb-stage");
-  var lbMeta = lightbox.querySelector(".lb-meta");
   var lbImg = lightbox.querySelector(".lb-img");
   var lbCount = lightbox.querySelector(".lb-count");
   var lbDescription = lightbox.querySelector(".lb-description");
-  var lbInstagram = lightbox.querySelector(".lb-instagram");
   var current = 0;
   var lastFocus = null;
-
-  /* "@unasalee" satu simpul: desktop di baris bawah
-     tengah, HP di dalam foto bawah tengah. */
-  var mobileQuery = window.matchMedia("(max-width: 640px)");
-  var placeInstagram = function () {
-    if (mobileQuery.matches) {
-      lbStage.appendChild(lbInstagram);
-    } else {
-      lbMeta.appendChild(lbInstagram);
-    }
-  };
-  placeInstagram();
-  if (mobileQuery.addEventListener) {
-    mobileQuery.addEventListener("change", placeInstagram);
-  }
 
   /* Nomor urut tampil: hasil muat foto lama yang datang
      terlambat tidak boleh menimpa foto yang sedang dibuka. */
