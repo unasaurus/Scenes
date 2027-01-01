@@ -277,7 +277,7 @@ button {
   color: var(--lb-ink);
   font-size: 15px;
   line-height: 1.4;
-  opacity: 0.55;
+  opacity: 1;
 }
 
 /* "@unasalee" di dalam foto bawah tengah, tetap bisa
@@ -298,7 +298,7 @@ button {
   white-space: nowrap;
   text-decoration: none;
   text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
-  opacity: 0.9;
+  opacity: 0.5;
   transform: translateX(-50%);
   transition: opacity 0.2s ease;
 }
