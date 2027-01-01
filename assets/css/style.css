@@ -149,10 +149,10 @@ button {
 }
 
 /* ===== Lightbox =====
-   Desktop persis sketsa unyaa: layar penuh kiri atas, jumlah
-   tengah atas, tutup kanan atas, ketiganya sebaris di luar
-   foto dan mepet tepi atasnya; panah di luar dekat tepi foto,
-   sejajar tengah foto. HP: layar penuh, tutup, dan panah di
+   Desktop: layar penuh kiri atas, jumlah tengah atas, tutup
+   kanan atas, ketiganya sebaris di atas foto, kotak tombol
+   rata tepi foto, tidak keluar tepi; panah di dalam tepi
+   foto, sejajar tengah foto. HP: layar penuh, tutup, dan panah di
    dalam foto supaya foto tetap selebar layar. "@unasalee"
    selalu di dalam foto bawah tengah; deskripsi di bawah foto
    kiri, 2px dari foto. */
@@ -207,8 +207,7 @@ button {
 }
 
 .lb-img {
-  /* Sisakan 52px tiap sisi untuk panah di luar foto. */
-  max-width: calc(100vw - 104px);
+  max-width: 100vw;
   /* 10 ruang atas + 24 jumlah + 2 + 2 + deskripsi 21px. */
   max-height: calc(100vh - 59px);
   max-height: calc(100dvh - 59px);
@@ -287,7 +286,7 @@ button {
 .lb-next:focus-visible { opacity: 1; }
 
 /* Layar penuh dan tutup sama persis 44x44px, berpusat
-   sejajar jumlah, di luar sudut atas foto. */
+   sejajar jumlah, kotak rata tepi foto. */
 .lb-close,
 .lb-fullscreen {
   position: absolute;
@@ -301,10 +300,10 @@ button {
   padding: 0;
 }
 
-.lb-fullscreen { left: -52px; }
+.lb-fullscreen { left: 0; }
 
 .lb-close {
-  right: -52px;
+  right: 0;
   font-size: 34px;
   /* Glyph &times; duduk di bawah tengah barisnya; bantalan
      bawah mengangkatnya sejajar ikon dan jumlah. */
@@ -319,8 +318,8 @@ button {
 .lb-fullscreen[aria-pressed="true"] .lb-fs-expand { display: none; }
 .lb-fullscreen[aria-pressed="true"] .lb-fs-compress { display: block; }
 
-/* Panah di luar foto, celah 8px dari tepi foto, sejajar
-   tengah foto. */
+/* Panah di dalam tepi foto, kotak rata tepi, sejajar tengah
+   foto, tanpa bayangan. */
 .lb-prev,
 .lb-next {
   position: absolute;
@@ -333,11 +332,12 @@ button {
   height: 64px;
   padding: 0;
   font-size: 44px;
+  color: #ffffff;
   transform: translateY(-50%);
 }
 
-.lb-prev { left: -52px; }
-.lb-next { right: -52px; }
+.lb-prev { left: 0; }
+.lb-next { right: 0; }
 
 /* ===== Footer bersih ===== */
 
@@ -400,7 +400,6 @@ button {
   .lb-close {
     top: 42px;
     color: #ffffff;
-    filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.9)) drop-shadow(0 0 6px rgb(0 0 0 / 0.45));
   }
   .lb-fullscreen { left: 8px; }
   .lb-close { right: 8px; }
@@ -422,7 +421,6 @@ button {
     font-size: 32px;
     color: #ffffff;
     opacity: 0.55;
-    text-shadow: 0 1px 8px rgb(0 0 0 / 0.55);
   }
   .lb-prev { left: 0; }
   .lb-next { right: 0; }
