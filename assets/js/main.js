@@ -275,10 +275,20 @@
     window.scrollTo(savedScrollX, savedScrollY);
   };
 
-  /* Layar penuh lightbox: ikon dan label mengikuti keadaan
-     sungguhan browser. Browser tanpa layar penuh elemen
-     (mis. Safari iPhone) tombolnya disembunyikan. */
+  /* Layar penuh lightbox: desktop tombol, HP ketuk dua kali
+     foto. Ikon dan label mengikuti keadaan sungguhan
+     browser. Browser tanpa layar penuh elemen (mis. Safari
+     iPhone) tombolnya disembunyikan. */
   var lbFullscreen = lightbox.querySelector(".lb-fullscreen");
+  var toggleFullscreen = function () {
+    if (!lightbox.requestFullscreen) return;
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+    } else {
+      var request = lightbox.requestFullscreen();
+      if (request && request.catch) request.catch(function () {});
+    }
+  };
   if (!lightbox.requestFullscreen) {
     lbFullscreen.hidden = true;
   } else {
@@ -289,14 +299,7 @@
         active ? "Exit full screen" : "Full screen");
       fitLightbox();
     };
-    lbFullscreen.addEventListener("click", function () {
-      if (document.fullscreenElement) {
-        document.exitFullscreen();
-      } else {
-        var request = lightbox.requestFullscreen();
-        if (request && request.catch) request.catch(function () {});
-      }
-    });
+    lbFullscreen.addEventListener("click", toggleFullscreen);
     document.addEventListener("fullscreenchange", syncFullscreen);
   }
 
@@ -333,22 +336,44 @@
     if (event.key === "ArrowRight") show(current + 1);
   });
 
-  /* Geser sentuh/mouse untuk pindah foto. Tanpa zoom:
-     klik dua kali, roda mouse, dan cubit tidak mengubah foto. */
+  /* Geser sentuh/mouse untuk pindah foto. Tanpa zoom.
+     HP: ketuk dua kali foto masuk/keluar layar penuh. */
   var swipeX = null;
+  var swipeY = null;
+  var lastTap = null;
 
   lbImg.addEventListener("pointerdown", function (event) {
     swipeX = event.clientX;
+    swipeY = event.clientY;
   });
   var endPointer = function (event) {
     if (swipeX !== null) {
       var dx = event.clientX - swipeX;
-      if (Math.abs(dx) > 48) show(current + (dx < 0 ? 1 : -1));
+      var dy = event.clientY - swipeY;
+      if (Math.abs(dx) > 48) {
+        show(current + (dx < 0 ? 1 : -1));
+        lastTap = null;
+      } else if (window.innerWidth <= 640 &&
+          Math.abs(dx) <= 24 && Math.abs(dy) <= 24) {
+        var now = Date.now();
+        if (lastTap && now - lastTap.time <= 350 &&
+            Math.abs(event.clientX - lastTap.x) <= 48 &&
+            Math.abs(event.clientY - lastTap.y) <= 48) {
+          lastTap = null;
+          toggleFullscreen();
+        } else {
+          lastTap = { time: now, x: event.clientX, y: event.clientY };
+        }
+      }
     }
     swipeX = null;
+    swipeY = null;
   };
   lbImg.addEventListener("pointerup", endPointer);
-  lbImg.addEventListener("pointercancel", function () { swipeX = null; });
+  lbImg.addEventListener("pointercancel", function () {
+    swipeX = null;
+    swipeY = null;
+  });
 
   fetch("data/photos.json", { cache: "no-cache" })
     .then(function (response) {

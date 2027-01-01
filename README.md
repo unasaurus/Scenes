@@ -36,8 +36,9 @@ dari unasaleansa.com.
   di dalam foto bawah tengah yang membuka Instagram
   [@unasalee](https://www.instagram.com/unasalee/). Desktop:
   tombol layar penuh, jumlah, dan tutup sebaris di luar atas
-  foto, panah di luar dekat tepi foto. HP: layar penuh, tutup,
-  dan panah di dalam foto. Panah, keyboard, dan geser sentuh
+  foto, panah di luar dekat tepi foto. HP: tutup dan panah
+  di dalam foto, layar penuh ketuk dua kali foto. Panah,
+  keyboard, dan geser sentuh
   untuk pindah foto. Tanpa zoom.
 - Favicon sama dengan situs utama unasaleansa.com: bentuk gelap
   `#232a30` transparan di tab terang (`favicon.svg`), bentuk

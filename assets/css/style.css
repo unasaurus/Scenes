@@ -385,8 +385,9 @@ button {
   }
 
   /* Lightbox HP: foto rasio asli selebar layar penuh, tidak
-     dicrop. Layar penuh, tutup, dan panah di dalam foto;
-     jumlah tetap mepet di atas foto, deskripsi di bawahnya. */
+     dicrop. Tutup dan panah di dalam foto; layar penuh
+     dengan ketuk dua kali foto, tanpa tombol. Jumlah tetap
+     mepet di atas foto, deskripsi di bawahnya. */
   .lightbox {
     /* Blok digeser ke atas terasa di HP tinggi; HP pendek
        geserannya mengecil sendiri supaya tidak terpotong. */
@@ -394,15 +395,15 @@ button {
   }
   .lb-figure { width: 100vw; }
   .lb-count { font-size: 12px; }
+  /* Tombol layar penuh hanya desktop; HP ketuk dua kali. */
+  .lb-fullscreen { display: none; }
   /* Di dalam foto: 10 ruang atas + 24 jumlah + 2 jarak,
      masuk 6px dari tepi atas foto, 8px dari samping. */
-  .lb-fullscreen,
   .lb-close {
     top: 42px;
+    right: 8px;
     color: #ffffff;
   }
-  .lb-fullscreen { left: 8px; }
-  .lb-close { right: 8px; }
   .lb-stage { width: 100vw; }
   .lb-img {
     width: 100vw;
