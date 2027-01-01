@@ -257,8 +257,18 @@
     fitLightbox();
   };
 
+  /* Posisi scroll mosaik diingat saat lightbox dibuka dan
+     dipulihkan persis saat ditutup: mengunci scroll body
+     atau mengembalikan fokus bisa menggeser halaman
+     (terutama HP), jadi keduanya tidak boleh menentukan
+     posisi akhir. */
+  var savedScrollX = 0;
+  var savedScrollY = 0;
+
   var open = function (index) {
     lastFocus = document.activeElement;
+    savedScrollX = window.scrollX;
+    savedScrollY = window.scrollY;
     show(index);
     lightbox.hidden = false;
     fitLightbox();
@@ -268,7 +278,7 @@
         lightbox.classList.add("open");
       });
     });
-    lightbox.querySelector(".lb-close").focus();
+    lightbox.querySelector(".lb-close").focus({ preventScroll: true });
   };
 
   var close = function () {
@@ -276,7 +286,10 @@
     lightbox.classList.remove("open");
     lightbox.hidden = true;
     document.body.style.overflow = "";
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (lastFocus && lastFocus.focus) {
+      lastFocus.focus({ preventScroll: true });
+    }
+    window.scrollTo(savedScrollX, savedScrollY);
   };
 
   lightbox.querySelector(".lb-close").addEventListener("click", function () {
