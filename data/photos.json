@@ -64,12 +64,12 @@
     "description": "Tree"
   },
   {
-    "src": "photos/gw-jkl-bareng.jpg", "place": "Vacation",
-    "description": "JKL Team on Vacation"
-  },
-  {
     "src": "photos/view-HMS.jpg", "place": "Places",
     "description": "Civil Engineering Flags"
+  },
+  {
+    "src": "photos/potret-sipil.jpg", "place": "People",
+    "description": "Engineering Boy"
   },
   {
     "src": "photos/potret-kahim.jpg", "place": "People",
@@ -78,6 +78,10 @@
   {
     "src": "photos/potret-wisuda.jpg", "place": "People",
     "description": "Graduation Party"
+  },
+  {
+    "src": "photos/gw-jkl-bareng.jpg", "place": "Vacation",
+    "description": "JKL Team on Vacation"
   },
   {
     "src": "https://unasaleansa.com/images/foto-unas_hu_78c717f94cf3b106.webp", "place": "Author",
@@ -90,9 +94,5 @@
   {
     "src": "photos/about.jpg", "place": "Author",
     "description": "Atmin memantau member"
-  },
-   {
-    "src": "photos/potret-sipil.jpg", "place": "People",
-    "description": "Engineering Boy"
   }
 ]
