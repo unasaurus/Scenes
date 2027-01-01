@@ -184,6 +184,8 @@ button {
   font-size: 14px;
 }
 
+.lb-count-total { opacity: 0.45; }
+
 .lb-stage {
   overflow: hidden;
   touch-action: none;
@@ -316,7 +318,6 @@ button {
   }
   .lb-figure { width: 100vw; }
   .lb-count { font-size: 12px; }
-  .lb-count-total { opacity: 0.45; }
   .lb-stage { width: 100vw; }
   .lb-img {
     width: 100vw;
