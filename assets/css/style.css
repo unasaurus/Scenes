@@ -191,8 +191,8 @@ button {
 
 .lb-img {
   max-width: calc(100vw - 128px);
-  max-height: calc(100vh - 150px);
-  max-height: calc(100dvh - 150px);
+  max-height: calc(100vh - 64px);
+  max-height: calc(100dvh - 64px);
   width: auto;
   height: auto;
   object-fit: contain;
