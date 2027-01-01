@@ -18,11 +18,11 @@
   });
   var defaultPlace = "";
 
-  /* Menu simpan gambar dari klik kanan dan sentuh lama
-     dinonaktifkan pada foto mosaik dan lightbox. */
+  /* Lapisan transparan di atas foto menerima klik kanan
+     dan sentuh lama agar menu simpan gambar tidak muncul. */
   ["contextmenu", "dragstart"].forEach(function (type) {
     document.addEventListener(type, function (event) {
-      if (event.target.closest(".tile, .lb-img")) {
+      if (event.target.closest(".tile, .lb-shield")) {
         event.preventDefault();
       }
     });
@@ -188,6 +188,7 @@
      kiri, "@unasalee" di dalam foto bawah tengah. */
   var lightbox = document.querySelector(".lightbox");
   var lbImg = lightbox.querySelector(".lb-img");
+  var lbShield = lightbox.querySelector(".lb-shield");
   var lbCount = lightbox.querySelector(".lb-count");
   var lbDescription = lightbox.querySelector(".lb-description");
   var current = 0;
@@ -363,7 +364,7 @@
   var swipeY = null;
   var lastTap = null;
 
-  lbImg.addEventListener("pointerdown", function (event) {
+  lbShield.addEventListener("pointerdown", function (event) {
     swipeX = event.clientX;
     swipeY = event.clientY;
   });
@@ -390,8 +391,8 @@
     swipeX = null;
     swipeY = null;
   };
-  lbImg.addEventListener("pointerup", endPointer);
-  lbImg.addEventListener("pointercancel", function () {
+  lbShield.addEventListener("pointerup", endPointer);
+  lbShield.addEventListener("pointercancel", function () {
     swipeX = null;
     swipeY = null;
   });
