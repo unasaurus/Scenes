@@ -151,8 +151,8 @@ button {
 /* ===== Lightbox =====
    Desktop: layar penuh kiri atas, jumlah tengah atas, tutup
    kanan atas, ketiganya sebaris di atas foto, kotak tombol
-   rata tepi foto, tidak keluar tepi; panah di dalam tepi
-   foto, sejajar tengah foto. HP: layar penuh, tutup, dan panah di
+   rata tepi foto, tidak keluar tepi; panah di luar tepi
+   foto dekat, sejajar tengah foto. HP: layar penuh, tutup, dan panah di
    dalam foto supaya foto tetap selebar layar. "@unasalee"
    selalu di dalam foto bawah tengah; deskripsi di bawah foto
    kiri, 2px dari foto. */
@@ -318,7 +318,7 @@ button {
 .lb-fullscreen[aria-pressed="true"] .lb-fs-expand { display: none; }
 .lb-fullscreen[aria-pressed="true"] .lb-fs-compress { display: block; }
 
-/* Panah di dalam tepi foto, kotak rata tepi, sejajar tengah
+/* Panah di luar tepi foto dekat (celah 8px), sejajar tengah
    foto, tanpa bayangan. */
 .lb-prev,
 .lb-next {
@@ -336,8 +336,8 @@ button {
   transform: translateY(-50%);
 }
 
-.lb-prev { left: 0; }
-.lb-next { right: 0; }
+.lb-prev { left: -52px; }
+.lb-next { right: -52px; }
 
 /* ===== Footer bersih ===== */
 
