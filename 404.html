@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Scenes | Unas Aleansa</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg?v=20261231-10" type="image/svg+xml" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon-white.svg?v=20261231-10" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.svg?v=20261231-10">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0a0a;
+      --ink: #ffffff;
+      --accent: #7ba7c4;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        color-scheme: light;
+        --bg: #fbfbf8;
+        --ink: #232a30;
+        --accent: #3e6b8c;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system,
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 300;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .site-head { padding: 14px 28px 10px; }
+    .brand {
+      color: inherit;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+    .brand:hover, .brand:focus-visible { color: var(--accent); }
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      text-align: center;
+    }
+    .code {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      opacity: 0.55;
+    }
+    h1 {
+      margin: 10px 0 0;
+      font-size: clamp(28px, 6vw, 40px);
+      font-weight: 300;
+      letter-spacing: -0.01em;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 12px 4px;
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 400;
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+    }
+    .back:hover, .back:focus-visible { color: inherit; }
+    @media (max-width: 560px) {
+      .site-head { padding-inline: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-head">
+    <a class="brand" href="https://unasaleansa.com/">Unas Aleansa</a>
+  </header>
+  <main>
+    <div>
+      <p class="code">404</p>
+      <h1>Page not found</h1>
+      <a class="back" href="/">&larr; Back to scenes</a>
+    </div>
+  </main>
+</body>
+</html>
