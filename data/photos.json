@@ -90,6 +90,11 @@
     "description": "Engineering Boy"
   },
   {
+    "src": "photos/graduation-party-20270102-be241f.jpg",
+    "place": "People",
+    "description": "Graduation Party"
+  },
+  {
     "src": "photos/potret-wisuda.jpg",
     "place": "People",
     "description": "Graduation Party"
@@ -128,10 +133,5 @@
     "src": "photos/gedung-k3-mart.jpg",
     "place": "Building",
     "description": "K3 Mart"
-  },
-  {
-    "src": "photos/graduation-party-20270102-be241f.jpg",
-    "place": "People",
-    "description": "Graduation Party"
   }
 ]
