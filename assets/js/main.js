@@ -131,15 +131,15 @@
     tile.addEventListener("click", function () { open(index); });
   };
 
-  /* Varian WebP dibuat GitHub Actions agar halaman cepat
-     tanpa mengunduh foto asli yang besar: ubin kecil mosaik
-     thumbnail 480px (thumbs/nama-480.webp), ubin besar
-     800px (thumbs/nama.webp), lightbox varian tampil
-     1600px (thumbs/nama-1600.webp). Foto luar repo (URL
-     http) apa adanya. Bila varian belum jadi, jatuh ke
-     varian yang lebih besar, terakhir ke foto asli. */
+  /* Repo hanya menyimpan varian WebP tampil, bukan foto
+     asli: ubin kecil mosaik 480px (thumbs/nama-480.webp),
+     ubin besar 800px (thumbs/nama.webp, juga nilai src di
+     data/photos.json), lightbox 1600px
+     (thumbs/nama-1600.webp). Foto luar repo (URL http)
+     apa adanya. Bila varian kecil belum ada, jatuh ke
+     varian 800px. */
   var variantSrc = function (src, suffix) {
-    var m = /^photos\/([^/]+)\.(jpe?g|png|webp)$/i.exec(src);
+    var m = /^thumbs\/([^/]+)\.webp$/i.exec(src);
     return m ? "thumbs/" + m[1] + suffix + ".webp" : src;
   };
   var thumbSrc = function (src, index) {
@@ -250,7 +250,7 @@
     var seq = ++showSeq;
     /* Tampilkan thumbnail yang sudah termuat lebih dulu,
        lalu ganti dengan varian 1600px setelah selesai
-       dimuat. Bila varian belum tersedia, gunakan foto asli. */
+       dimuat. Bila varian 1600px belum tersedia, gunakan varian 800px. */
     var tileImg = tiles[current] &&
       tiles[current].querySelector("img");
     /* Kunci rasio kotak sebelum sumber diganti: thumbnail

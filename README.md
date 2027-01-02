@@ -5,8 +5,8 @@ terpisah dari [unasaleansa.com](https://unasaleansa.com), live di
 GitHub Pages: `https://scenes.unasaleansa.com/` (file `CNAME`
 mengarahkannya; DNS `scenes` CNAME ke `unasaurus.github.io`).
 
-Foto asli ada di `photos/`; foto profil sementara masih dimuat
-dari unasaleansa.com.
+Repo hanya menyimpan varian WebP tampil di `thumbs/`, bukan foto
+asli. Foto profil sementara masih dimuat dari unasaleansa.com.
 
 ## Bentuknya
 
@@ -60,18 +60,14 @@ dari unasaleansa.com.
 
 - `data/photos.json` — satu-satunya daftar foto. Urutan daftar =
   urutan mosaik.
-- `photos/` — file foto asli (dibuat bila perlu).
-- `thumbs/` — varian WebP dibuat otomatis GitHub Actions
-  (`.github/workflows/thumbs.yml`) tiap `photos/` berubah;
-  jangan edit manual. Thumbnail lebar maks 480px
+- `thumbs/` — varian WebP tampil, dibuat web upload saat foto
+  ditambahkan; jangan edit manual. Lebar maks 480px
   (`nama-480.webp`) untuk ubin kecil mosaik, 800px
-  (`nama.webp`) untuk ubin besar, varian tampil lebar maks
-  1600px (`nama-1600.webp`) untuk lightbox agar cepat
-  tanpa mengunduh foto asli yang besar. Lightbox menampilkan
-  thumbnail yang sudah termuat dulu, lalu menggantinya dengan
-  varian 1600px begitu selesai, dan memuat foto tetangganya
-  di latar. Bila varian belum jadi, mosaik/lightbox memakai
-  foto asli dulu.
+  (`nama.webp`) untuk ubin besar dan nilai `src` di
+  `data/photos.json`, 1600px (`nama-1600.webp`) untuk
+  lightbox. Lightbox menampilkan thumbnail yang sudah termuat
+  dulu, lalu menggantinya dengan varian 1600px begitu
+  selesai, dan memuat foto tetangganya di latar.
 - Font Plus Jakarta Sans dimuat dari Google Fonts.
 - `index.html` — header, wadah mosaik, lightbox, footer.
 - `assets/css/style.css` — semua gaya.
@@ -81,12 +77,17 @@ dari unasaleansa.com.
 
 ## Menambah foto
 
-1. Taruh foto di `photos/`, mis. `photos/kali-kebo.jpg`.
-2. Tambahkan 4 baris ke `data/photos.json`:
+Pakai web upload scenes: pilih foto, isi label dan deskripsi,
+unggah. Varian WebP dan entri `data/photos.json` dibuat
+otomatis, foto asli tidak masuk repo.
+
+Manual: buat varian `thumbs/kali-kebo-480.webp`,
+`thumbs/kali-kebo.webp`, dan `thumbs/kali-kebo-1600.webp`,
+lalu tambahkan 4 baris ke `data/photos.json`:
 
    ```json
    {
-     "src": "photos/kali-kebo.jpg", "place": "Kali Kebo",
+     "src": "thumbs/kali-kebo.webp", "place": "Kali Kebo",
      "description": "Camping at Kali Kebo."
    },
    ```
@@ -99,9 +100,9 @@ dari unasaleansa.com.
    apa pun di json. Mau foto tertentu yang besar, pindahkan
    urutannya ke posisi itu.
 
-Hapus foto: hapus 4 barisnya dari `data/photos.json` dan file
-fotonya. Edit: ubah `place`/`description`, atau timpa file foto
-dengan nama yang sama.
+Hapus foto: pakai web upload, atau hapus 4 barisnya dari
+`data/photos.json` dan ketiga file variannya. Edit: ubah
+`place`/`description` lewat web upload atau langsung di json.
 
 Bila bentuk `assets/css/style.css` atau `assets/js/main.js`
 berubah, naikkan versi `?v=` di link-nya di `index.html`.
