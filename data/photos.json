@@ -5,12 +5,12 @@
     "description": "Mirror Selfie"
   },
   {
-    "src": "photos/obelix-sea-view-20270102-d63097.jpg",
+    "src": "photos/obelix-sea-view-20270102-002fd8.jpg",
     "place": "Places",
     "description": "Obelix Sea View"
   },
   {
-    "src": "photos/obelix-sea-view-20270102-002fd8.jpg",
+    "src": "photos/obelix-sea-view-20270102-d63097.jpg",
     "place": "Places",
     "description": "Obelix Sea View"
   },
@@ -20,14 +20,14 @@
     "description": "Sail"
   },
   {
-    "src": "photos/place-dermagabwi.jpg",
-    "place": "Places",
-    "description": "Port Gate"
-  },
-  {
     "src": "photos/place-dermagabwi-1.jpg",
     "place": "Places",
     "description": "Ketapang Port"
+  },
+  {
+    "src": "photos/place-dermagabwi.jpg",
+    "place": "Places",
+    "description": "Port Gate"
   },
   {
     "src": "photos/gw-tumpak-sewu.jpg",
@@ -60,6 +60,11 @@
     "description": "TOL Road"
   },
   {
+    "src": "photos/prigi-bay.jpg",
+    "place": "Places",
+    "description": "Tree"
+  },
+  {
     "src": "photos/prigi-port.jpg",
     "place": "Places",
     "description": "Prigi Port"
@@ -75,9 +80,9 @@
     "description": "On The Way Tabuhan Island"
   },
   {
-    "src": "photos/prigi-bay.jpg",
-    "place": "Places",
-    "description": "Tree"
+    "src": "photos/graduation-party-20270102-be241f.jpg",
+    "place": "People",
+    "description": "Graduation Party"
   },
   {
     "src": "photos/potret-sipil.jpg",
@@ -88,11 +93,6 @@
     "src": "photos/kahim-20270102-b3a1b7.jpg",
     "place": "People",
     "description": "Kahim"
-  },
-  {
-    "src": "photos/graduation-party-20270102-be241f.jpg",
-    "place": "People",
-    "description": "Graduation Party"
   },
   {
     "src": "photos/potret-wisuda.jpg",
