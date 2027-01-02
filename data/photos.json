@@ -110,14 +110,14 @@
     "description": "Hi aku atmin 😹 "
   },
   {
-    "src": "photos/gw-jkl.jpg",
-    "place": "Author",
-    "description": "Atmin candid"
-  },
-  {
     "src": "photos/about.jpg",
     "place": "Author",
     "description": "Atmin memantau member 👀"
+  },
+  {
+    "src": "photos/gw-jkl.jpg",
+    "place": "Author",
+    "description": "Atmin candid"
   },
   {
     "src": "photos/sail-20270102-8a0a75.jpg",
