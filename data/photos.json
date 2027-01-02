@@ -90,6 +90,11 @@
     "description": "Engineering Boy"
   },
   {
+    "src": "photos/kahim-20270102-b3a1b7.jpg",
+    "place": "People",
+    "description": "Kahim"
+  },
+  {
     "src": "photos/graduation-party-20270102-be241f.jpg",
     "place": "People",
     "description": "Graduation Party"
@@ -163,10 +168,5 @@
     "src": "photos/church-20270102-6d3ee2.jpg",
     "place": "Places",
     "description": "Church"
-  },
-  {
-    "src": "photos/kahim-20270102-b3a1b7.jpg",
-    "place": "People",
-    "description": "Kahim"
   }
 ]
