@@ -133,5 +133,10 @@
     "src": "photos/gedung-k3-mart.jpg",
     "place": "Building",
     "description": "K3 Mart"
+  },
+  {
+    "src": "photos/campus-20270102-29dc82.jpg",
+    "place": "Places",
+    "description": "Campus"
   }
 ]
