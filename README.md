@@ -1,110 +1,126 @@
-# scenes
+# Scenes
 
-Foto dari lapangan dan perjalanan, oleh Unas Aleansa. Situs kecil
-terpisah dari [unasaleansa.com](https://unasaleansa.com), live di
-GitHub Pages: `https://scenes.unasaleansa.com/` (file `CNAME`
-mengarahkannya; DNS `scenes` CNAME ke `unasaurus.github.io`).
+A small, static photo gallery for the web. No framework, no build step,
+and no database: one HTML page, one stylesheet, one script, and a JSON
+list of photographs.
 
-Repo hanya menyimpan varian WebP tampil di `thumbs/`, bukan foto
-asli. Foto profil sementara masih dimuat dari unasaleansa.com.
+Live at [scenes.unasaleansa.com](https://scenes.unasaleansa.com/), the
+photography companion to [unasaleansa.com](https://unasaleansa.com/).
 
-## Bentuknya
+## Features
 
-- Satu halaman: header tipis "Unas Aleansa" (tautan ke situs utama)
-  di kiri, `place` foto aktif di tengah navbar. Halaman utama
-  bersih tanpa judul di foto; deskripsi cukup tampil di lightbox
-  saat foto diklik.
-- Mosaik satu grid rapat tanpa album/kelompok. Tanpa
-  tanggal, tanpa filter, tanpa halaman
-  album. Desktop grid 6 kolom, motif 3 baris (12 foto)
-  berulang: foto besar 2x2 kiri mulai baris pertama motif,
-  foto besar 2x2 kanan mulai baris kedua, tumpang tindih
-  tanpa baris pemisah. Nomor foto besar ke-1, ke-8, ke-13,
-  ke-20, ke-25, dst di `data/photos.json`, otomatis tanpa
-  tanda di json. Semua ubin potret 2:3; ubin ekor motif
-  terakhir yang belum lengkap tetap ukuran normal, ruang
-  sisa di kanan/bawahnya kosong menunggu foto berikutnya.
-  Lightbox tetap utuh rasio asli.
-- Hover satu foto (desktop): foto lain meredup ringan tanpa
-  frame, `place`-nya tampil di tengah navbar.
-- Di HP foto feature selebar penuh, foto kecil berpasangan
-  potret; sisa ekor tak berpasangan tetap ukuran normal,
-  tidak dilebarkan selebar penuh. Tanpa hover-redup dan
-  tanpa label `place` di HP; label `place` tengah desktop.
-- Klik foto: lightbox foto besar di tengah, jumlah foto rapat
-  di atas foto, deskripsi singkat di bawah kiri, "@unasalee"
-  di dalam foto bawah tengah yang membuka Instagram
-  [@unasalee](https://www.instagram.com/unasalee/). Desktop:
-  tombol layar penuh, jumlah, dan tutup sebaris di luar atas
-  foto, panah di luar dekat tepi foto. HP: tutup dan panah
-  di dalam foto, layar penuh ketuk dua kali foto. Panah,
-  keyboard, dan geser sentuh
-  untuk pindah foto. Tanpa zoom.
-- Favicon sama dengan situs utama unasaleansa.com: bentuk gelap
-  `#232a30` transparan di tab terang (`favicon.svg`), bentuk
-  putih transparan di tab gelap (`favicon-white.svg`), dan
-  `apple-touch-icon.png` 180x180 putih di atas latar `#232a30`. Kartu
-  bagikan (Open Graph / Twitter) memakai file logo tersendiri:
-  `thumbs/og-preview.jpg`, logo putih di atas latar hitam,
-  1099x1099. Sumbernya tersimpan terenkode teks di
-  `.github/scripts/og-preview.jpg.b64`; workflow menulisnya
-  kembali sebagai JPG apa adanya lewat
-  `.github/scripts/make_thumbs.py`.
-- Tombol lingkaran separuh 15px di navbar kanan desktop
-  dan HP. Mosaik jadi hitam-putih, lightbox tetap warna.
-- Gelap tampilan utama (latar hitam, teks putih); sistem terang
-  mendapat versi terang. Mengikuti pengaturan sistem, tanpa
-  tombol ganti tema.
+- **Mosaic layout** — photographs sit in a tight grid with larger
+  feature tiles woven through it in a repeating rhythm. The order in
+  the data file is the order on the page; certain positions
+  automatically become feature tiles.
+- **Lightbox** — clicking a photograph opens it large, at its natural
+  aspect ratio, with a short description and a position counter.
+  Navigate with the arrow buttons, keyboard arrows, or touch swipe;
+  `Esc` closes. Full screen is available from a button on desktop and
+  a double tap on mobile.
+- **Black-and-white toggle** — one button switches the mosaic between
+  color and monochrome. The lightbox always stays in color.
+- **Responsive** — the grid adapts from a six-column desktop layout to
+  a simpler mobile arrangement with full-width feature photographs.
+- **System theme** — dark by default, with a light variant that
+  follows the visitor's operating system setting. No theme switcher.
+- **Lightweight images** — only display-sized WebP variants are stored
+  in this repository. Original camera files are kept elsewhere, so the
+  repository stays small and no camera metadata (EXIF) is published.
 
-## Struktur
+## How it works
 
-- `data/photos.json` — satu-satunya daftar foto. Urutan daftar =
-  urutan mosaik.
-- `thumbs/` — varian WebP tampil, dibuat web upload saat foto
-  ditambahkan; jangan edit manual. Lebar maks 480px
-  (`nama-480.webp`) untuk ubin kecil mosaik, 800px
-  (`nama.webp`) untuk ubin besar dan nilai `src` di
-  `data/photos.json`, 1600px (`nama-1600.webp`) untuk
-  lightbox. Lightbox menampilkan thumbnail yang sudah termuat
-  dulu, lalu menggantinya dengan varian 1600px begitu
-  selesai, dan memuat foto tetangganya di latar.
-- Font Plus Jakarta Sans dimuat dari Google Fonts.
-- `index.html` — header, wadah mosaik, lightbox, footer.
-- `assets/css/style.css` — semua gaya.
-- `assets/js/main.js` — membaca daftar foto, menyusun mosaik,
-  hover, dan lightbox. Jumlah foto di footer dan lightbox
-  dihitung otomatis.
+The page loads `data/photos.json`, builds the mosaic in the browser,
+and picks the right image size for each tile. Each photograph exists in
+three widths:
 
-## Menambah foto
+| File | Width | Used for |
+| --- | --- | --- |
+| `thumbs/name-480.webp` | 480 px | small mosaic tiles |
+| `thumbs/name.webp` | 800 px | feature tiles |
+| `thumbs/name-1600.webp` | 1600 px | lightbox |
 
-Pakai web upload scenes: pilih foto, isi label dan deskripsi,
-unggah. Varian WebP dan entri `data/photos.json` dibuat
-otomatis, foto asli tidak masuk repo.
+The lightbox shows the already-loaded smaller image first, swaps in
+the 1600 px variant when it arrives, and preloads the neighboring
+photographs so navigation feels instant.
 
-Manual: buat varian `thumbs/kali-kebo-480.webp`,
-`thumbs/kali-kebo.webp`, dan `thumbs/kali-kebo-1600.webp`,
-lalu tambahkan 4 baris ke `data/photos.json`:
+## Repository structure
+
+```text
+.
+├── index.html              page shell: header, mosaic, lightbox, footer
+├── 404.html                not-found page
+├── assets/
+│   ├── css/style.css       all styling
+│   └── js/main.js          mosaic, hover labels, lightbox
+├── data/
+│   └── photos.json         the photograph list, in display order
+├── thumbs/                 WebP display variants (see table above)
+├── favicon.svg             icon for light browser chrome
+├── favicon-white.svg       icon for dark browser chrome
+├── apple-touch-icon.png    home-screen icon
+└── CNAME                   custom domain for GitHub Pages
+```
+
+## Adding a photograph
+
+1. Export three WebP variants of the photograph into `thumbs/`,
+   following the naming pattern in the table above. Strip EXIF
+   metadata during export.
+2. Add an entry to `data/photos.json` at the position where the
+   photograph should appear:
 
    ```json
    {
-     "src": "thumbs/kali-kebo.webp", "place": "Kali Kebo",
+     "src": "thumbs/kali-kebo.webp",
+     "place": "Vacation",
      "description": "Camping at Kali Kebo."
-   },
+   }
    ```
 
-   Jangan lupa koma di akhir entri sebelumnya. Entri terakhir
-   tanpa koma sesudah `}`.
+   - `src` — the 800 px variant; the other sizes are derived from
+     this name.
+   - `place` — a short label shown while hovering on desktop.
+   - `description` — one line shown in the lightbox.
 
-   Foto besar otomatis: urutan ke-1, ke-8, ke-13, ke-20,
-   ke-25, dst tampil besar bergantian kiri-kanan, tanpa tanda
-   apa pun di json. Mau foto tertentu yang besar, pindahkan
-   urutannya ke posisi itu.
+3. Commit and push. GitHub Pages republishes automatically.
 
-Hapus foto: pakai web upload, atau hapus 4 barisnya dari
-`data/photos.json` dan ketiga file variannya. Edit: ubah
-`place`/`description` lewat web upload atau langsung di json.
+To remove a photograph, delete its JSON entry and its three variant
+files. To reorder, move entries within the JSON list.
 
-Bila bentuk `assets/css/style.css` atau `assets/js/main.js`
-berubah, naikkan versi `?v=` di link-nya di `index.html`.
-GitHub Pages menyimpan cache; HTML baru dengan CSS lama dari
-cache bisa membuat mosaik kolaps jadi kosong.
+## Running your own copy
+
+1. Fork this repository.
+2. Replace the photographs: clear `thumbs/` and `data/photos.json`,
+   then add your own following the steps above.
+3. Make it yours in `index.html`: title, description, header name and
+   link, footer, social link in the lightbox, and the Open Graph
+   image (`thumbs/og-preview.jpg`).
+4. Remove `CNAME`, or change it to your own domain.
+5. In the fork's settings, enable GitHub Pages from the `main` branch.
+
+There is nothing to install. To preview locally, serve the folder
+with any static file server, for example:
+
+```sh
+python3 -m http.server
+```
+
+Then open <http://localhost:8000>. Opening `index.html` directly from
+disk will not work, because the browser blocks loading the JSON file
+that way.
+
+One maintenance note: when `assets/css/style.css` or
+`assets/js/main.js` changes, bump the `?v=` version in `index.html`
+so returning visitors do not mix a new page with cached assets.
+
+## License
+
+- **Code** (HTML, CSS, JavaScript, and configuration) is available
+  under the [MIT License](https://opensource.org/license/mit). You may
+  use, copy, modify, and redistribute it, provided the copyright and
+  permission notices are kept.
+- **Photographs, name, and logo** are © Unas Aleansa, all rights
+  reserved. They are included so the site can be viewed as published;
+  please do not reuse them in your own projects. Replace them with
+  your own when forking.
