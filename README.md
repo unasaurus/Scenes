@@ -116,11 +116,8 @@ so returning visitors do not mix a new page with cached assets.
 
 ## License
 
-- **Code** (HTML, CSS, JavaScript, and configuration) is available
-  under the [MIT License](https://opensource.org/license/mit). You may
-  use, copy, modify, and redistribute it, provided the copyright and
-  permission notices are kept.
-- **Photographs, name, and logo** are © Unas Aleansa, all rights
-  reserved. They are included so the site can be viewed as published;
-  please do not reuse them in your own projects. Replace them with
-  your own when forking.
+The code in this repository is available under the MIT License.
+
+All photographs are © Unas Aleansa, all rights reserved. They may not be copied, downloaded for reuse, redistributed, modified, or used commercially without written permission. This includes the WebP display versions stored in this repository.
+
+The site name and logo are also © Unas Aleansa and are not covered by the code license. If you fork this project, replace the photographs and branding with your own.
