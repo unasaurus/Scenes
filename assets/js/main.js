@@ -1,5 +1,6 @@
-// scenes — daftar foto di data/photos.json, mosaik disusun di sini.
-// Lightbox: transisi halus, geser untuk pindah foto, tanpa zoom.
+// Scenes: photographs are listed in data/photos.json and the
+// mosaic is built here. Lightbox: smooth transitions, swipe to
+// navigate, no zoom.
 
 (function () {
   "use strict";
@@ -9,21 +10,20 @@
   var bwToggle = document.querySelector(".bw-toggle");
   var photos = [];
   var tiles = [];
-  /* Rasio asli tiap foto, dicatat saat thumbnail atau
-     varian tampil selesai dimuat. Dipakai mengunci kotak
-     lightbox sebelum foto tampil. */
+  /* Natural ratio of each photograph, recorded when its
+     thumbnail or display variant loads. Used to lock the
+     lightbox frame before the photograph appears. */
   var ratios = [];
 
-  /* Tombol lingkaran separuh: mosaik hitam-putih,
-     lightbox tetap warna. */
+  /* Half-circle toggle: monochrome mosaic, color lightbox. */
   bwToggle.addEventListener("click", function () {
     var bw = mosaic.classList.toggle("bw");
     bwToggle.setAttribute("aria-pressed", bw ? "true" : "false");
   });
   var defaultPlace = "";
 
-  /* Lapisan transparan di atas foto menerima klik kanan
-     dan sentuh lama agar menu simpan gambar tidak muncul. */
+  /* The transparent layer over photographs receives right
+     clicks and long presses so the image menu does not appear. */
   ["contextmenu", "dragstart"].forEach(function (type) {
     document.addEventListener(type, function (event) {
       if (event.target.closest(".tile, .lb-shield")) {
@@ -32,21 +32,20 @@
     });
   });
 
-  /* Mosaik: grid desktop 6 kolom, motif
-     3 baris (12 foto) berulang. Foto besar 2x2 kiri mulai
-     baris pertama motif, foto besar 2x2 kanan mulai baris
-     kedua, tumpang tindih tanpa baris pemisah. Nomor foto
-     besar: ke-1, ke-8, ke-13, ke-20, ke-25, dst. Semua ubin
-     potret 2:3. Di HP foto besar selebar penuh, foto kecil
-     berpasangan, urutan lurus. Motif terakhir yang belum
-     lengkap dibiarkan apa adanya: ubin ekor tetap ukuran
-     normal pola, ruang sisa di kanan/bawahnya kosong
-     menunggu foto berikutnya. */
+  /* Mosaic: six-column desktop grid with a repeating
+     three-row motif (12 photographs). A 2x2 feature tile starts
+     the first row at the left, another starts the second row at
+     the right, overlapping with no separator row. Feature
+     positions are 1, 8, 13, 20, 25, ... All tiles are 2:3
+     portrait. On mobile, feature tiles are full width and small
+     tiles pair up in straight order. An incomplete final motif
+     is left as is: tail tiles keep their normal pattern size
+     and the remaining space stays empty. */
   var isFeature = function (index) {
     var m = index % 12;
     return m === 0 || m === 7;
   };
-  /* Posisi tiap foto dalam motif desktop: [kolom, baris]. */
+  /* Position of each photograph in the desktop motif: [column, row]. */
   var motifSpots = [
     [0, 0], [2, 0], [3, 0], [4, 0], [5, 0], [2, 1],
     [3, 1], [4, 1], [0, 2], [1, 2], [2, 2], [3, 2]
@@ -56,10 +55,10 @@
     if (!tiles.length) return;
     var mobile = window.innerWidth <= 640;
     var cols = mobile ? 2 : 6;
-    /* Ukuran ubin tetap normal di semua keadaan, termasuk
-       ekor: foto besar pola selebar penuh di HP, foto kecil
-       berpasangan potret. Sisa tak berpasangan dibiarkan
-       kosong di sampingnya, tidak dilebarkan. */
+    /* Tiles keep their normal size in every state, tail
+       included: feature tiles full width on mobile, small tiles
+       in portrait pairs. An unpaired remainder stays empty
+       beside it instead of stretching. */
     var spans = tiles.map(function (tile, index) {
       return isFeature(index) ? { c: 2, r: 2 } : { c: 1, r: 1 };
     });
@@ -90,8 +89,8 @@
       var span = spans[index], spot = spots[index];
       tile.style.gridColumn = (spot.x + 1) + " / span " + span.c;
       tile.style.gridRow = (spot.y + 1) + " / span " + span.r;
-      /* Satu sel = potret 2:3, jadi rasio ubin mengikuti
-         jumlah kolom/baris yang dimakannya. */
+      /* One cell is 2:3 portrait, so tile ratio follows the
+         columns and rows it spans. */
       tile.style.aspectRatio = span.c + " / " + (span.r * 1.5);
       mosaic.appendChild(tile);
     });
@@ -105,9 +104,8 @@
     });
   };
 
-  /* Hover desktop saja: foto lain meredup, place foto aktif
-     tampil di tengah navbar. Di HP tanpa hover-redup dan
-     tanpa label place. */
+  /* Desktop hover only: other tiles dim and the active
+     label shows in the header center. Mobile has neither. */
   var clearHover = function () {
     mosaic.classList.remove("has-hover");
     tiles.forEach(function (tile) {
@@ -131,13 +129,13 @@
     tile.addEventListener("click", function () { open(index); });
   };
 
-  /* Repo hanya menyimpan varian WebP tampil, bukan foto
-     asli: ubin kecil mosaik 480px (thumbs/nama-480.webp),
-     ubin besar 800px (thumbs/nama.webp, juga nilai src di
-     data/photos.json), lightbox 1600px
-     (thumbs/nama-1600.webp). Foto luar repo (URL http)
-     apa adanya. Bila varian kecil belum ada, jatuh ke
-     varian 800px. */
+  /* The repository stores only display WebP variants, not
+     originals: 480px for small mosaic tiles
+     (thumbs/name-480.webp), 800px for feature tiles
+     (thumbs/name.webp, also the src in data/photos.json), and
+     1600px for the lightbox (thumbs/name-1600.webp). External
+     URLs are used as given. A missing small variant falls back
+     to the 800px one. */
   var variantSrc = function (src, suffix) {
     var m = /^thumbs\/([^/]+)\.webp$/i.exec(src);
     return m ? "thumbs/" + m[1] + suffix + ".webp" : src;
@@ -193,8 +191,8 @@
     layout();
   };
 
-  /* Lightbox: jumlah rapat di atas foto, deskripsi bawah
-     kiri, "@unasalee" di dalam foto bawah tengah. */
+  /* Lightbox: counter tight above the frame, description
+     below at the left, social link overlaid bottom center. */
   var lightbox = document.querySelector(".lightbox");
   var lbImg = lightbox.querySelector(".lb-img");
   var lbShield = lightbox.querySelector(".lb-shield");
@@ -203,23 +201,23 @@
   var current = 0;
   var lastFocus = null;
 
-  /* Nomor urut tampil: hasil muat foto lama yang datang
-     terlambat tidak boleh menimpa foto yang sedang dibuka. */
+  /* Display sequence number: a late-loading earlier
+     photograph must not replace the one now open. */
   var showSeq = 0;
 
-  /* Deskripsi panjang membungkus 2 baris: foto desktop
-     menyusut secukupnya supaya baris bawah tidak keluar
-     layar. HP foto tetap selebar penuh. */
+  /* A long description wraps to two lines: the desktop
+     photograph shrinks just enough to keep the bottom line on
+     screen. Mobile stays full width. */
   var lbFigure = lightbox.querySelector(".lb-figure");
   var fitLightbox = function () {
-    /* Lebar sebaris hanya untuk deskripsi dua baris;
-       dibersihkan dulu supaya ukuran CSS berlaku lagi
-       saat layar berubah atau masuk layar penuh. */
+    /* Inline width is only for two-line descriptions; clear
+       it first so CSS sizing applies again on resize or when
+       entering full screen. */
     lbImg.style.width = "";
     if (window.innerWidth <= 640 || lightbox.hidden) return;
-    /* offsetHeight, bukan rect: transisi scale foto tidak
-       ikut terhitung. Lebar dikecilkan mengikuti rasio
-       supaya kotak foto menyusut utuh, bukan terpotong. */
+    /* offsetHeight, not the rect: the scale transition is
+       excluded. Width shrinks with the ratio so the whole frame
+       scales down instead of being cropped. */
     var excess = lbFigure.offsetHeight - window.innerHeight;
     if (excess > 0 && lbImg.offsetHeight > excess) {
       var ratio = lbImg.offsetWidth / lbImg.offsetHeight;
@@ -248,15 +246,15 @@
     var shown = current;
     var photo = photos[current];
     var seq = ++showSeq;
-    /* Tampilkan thumbnail yang sudah termuat lebih dulu,
-       lalu ganti dengan varian 1600px setelah selesai
-       dimuat. Bila varian 1600px belum tersedia, gunakan varian 800px. */
+    /* Show the already-loaded thumbnail first, then swap in
+       the 1600px variant once loaded. If it is unavailable, use
+       the 800px variant. */
     var tileImg = tiles[current] &&
       tiles[current].querySelector("img");
-    /* Kunci rasio kotak sebelum sumber diganti: thumbnail
-       dan varian 1600px tampil di kotak yang sama persis,
-       termasuk foto persegi. Bila rasio belum tercatat,
-       bawaan potret 2:3 dari CSS yang berlaku. */
+    /* Lock the frame ratio before swapping the source:
+       thumbnail and 1600px variant share the exact same box,
+       square photographs included. Without a recorded ratio,
+       the CSS 2:3 portrait default applies. */
     var ratio = ratios[current] ||
       (tileImg && tileImg.naturalWidth && tileImg.naturalHeight
         ? tileImg.naturalWidth / tileImg.naturalHeight
@@ -301,11 +299,10 @@
     fitLightbox();
   };
 
-  /* Posisi scroll mosaik diingat saat lightbox dibuka dan
-     dipulihkan persis saat ditutup: mengunci scroll body
-     atau mengembalikan fokus bisa menggeser halaman
-     (terutama HP), jadi keduanya tidak boleh menentukan
-     posisi akhir. */
+  /* Mosaic scroll position is saved when the lightbox opens
+     and restored exactly on close: locking body scroll or
+     returning focus can shift the page (especially on mobile),
+     so neither may decide the final position. */
   var savedScrollX = 0;
   var savedScrollY = 0;
 
@@ -339,10 +336,10 @@
     window.scrollTo(savedScrollX, savedScrollY);
   };
 
-  /* Layar penuh lightbox: desktop tombol, HP ketuk dua kali
-     foto. Ikon dan label mengikuti keadaan sungguhan
-     browser. Browser tanpa layar penuh elemen (mis. Safari
-     iPhone) tombolnya disembunyikan. */
+  /* Lightbox full screen: button on desktop, double tap on
+     mobile. Icon and label follow the browser's actual state.
+     Where element full screen is unsupported (for example
+     iPhone Safari), the button is hidden. */
   var lbFullscreen = lightbox.querySelector(".lb-fullscreen");
   var toggleFullscreen = function () {
     if (!lightbox.requestFullscreen) return;
@@ -400,8 +397,8 @@
     if (event.key === "ArrowRight") show(current + 1);
   });
 
-  /* Geser sentuh/mouse untuk pindah foto. Tanpa zoom.
-     HP: ketuk dua kali foto masuk/keluar layar penuh. */
+  /* Touch or mouse swipe navigates. No zoom. On mobile, a
+     double tap toggles full screen. */
   var swipeX = null;
   var swipeY = null;
   var lastTap = null;

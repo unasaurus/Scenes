@@ -1,6 +1,6 @@
-/* scenes — mosaik grid rapat, foto feature besar, font tipis.
-   Gelap tampilan utama; sistem terang mendapat versi terang.
-   Tanpa tombol: skema mengikuti pengaturan sistem. */
+/* Scenes: tight mosaic grid with large feature tiles.
+   Dark by default; a light variant follows the system setting.
+   There is no theme switcher. */
 
 :root {
   color-scheme: dark;
@@ -58,7 +58,7 @@ button {
   cursor: pointer;
 }
 
-/* ===== Header: nama kiri, place tengah, tombol hitam-putih kanan ===== */
+/* ===== Header: name left, label center, monochrome toggle right ===== */
 
 .site-head {
   position: sticky;
@@ -93,8 +93,8 @@ button {
   white-space: nowrap;
 }
 
-/* Ikon lingkaran separuh 15px, seukuran font navbar,
-   area klik 44px; margin negatif menjaga tinggi header. */
+/* 15px half-circle icon matching the header text size, with a
+   44px hit area; negative margins keep the header height. */
 .bw-toggle {
   justify-self: end;
   align-self: center;
@@ -112,13 +112,14 @@ button {
 .bw-toggle:focus-visible,
 .bw-toggle[aria-pressed="true"] { opacity: 1; }
 
-/* ===== Mosaik =====
-   Grid desktop 6 kolom, motif 3 baris (12 foto) berulang:
-   foto besar 2x2 kiri mulai baris pertama, foto besar 2x2
-   kanan mulai baris kedua, tumpang tindih tanpa baris
-   pemisah. Nomor besar ke-1, ke-8, ke-13, ke-20, dst.
-   Semua ubin potret 2:3, posisi diatur main.js, ubin ekor
-   motif terakhir tetap ukuran normal. Lightbox utuh rasio asli. */
+/* ===== Mosaic =====
+   Six-column desktop grid with a repeating three-row motif
+   (12 photographs): a 2x2 feature tile at the left of the first
+   row and another at the right of the second, overlapping with
+   no separator row. Feature positions are 1, 8, 13, 20, ...
+   Tiles are 2:3 portrait; main.js sets positions, and tiles in
+   an incomplete final motif keep their normal size. The
+   lightbox shows the full frame at its natural ratio. */
 
 .mosaic {
   display: grid;
@@ -142,7 +143,7 @@ button {
   transition: opacity 0.35s ease, filter 0.35s ease;
 }
 
-/* Posisi, rentang, dan rasio ubin diatur main.js. */
+/* Tile position, span, and ratio are set by main.js. */
 
 .tile img {
   position: absolute;
@@ -154,8 +155,8 @@ button {
   transition: filter 0.35s ease;
 }
 
-/* Lapisan transparan menerima klik dan sentuhan agar menu
-   simpan gambar browser tidak muncul pada foto. */
+/* A transparent layer receives clicks and touches so the
+   browser image menu does not appear over photographs. */
 .tile::after,
 .lb-shield {
   position: absolute;
@@ -175,7 +176,7 @@ button {
   -webkit-user-drag: none;
 }
 
-/* Tombol hitam-putih: hanya mosaik, lightbox tetap warna. */
+/* Monochrome toggle: mosaic only, lightbox stays in color. */
 .mosaic.bw .tile img { filter: grayscale(1) contrast(1.05); }
 
 .tile:focus-visible {
@@ -194,13 +195,12 @@ button {
 }
 
 /* ===== Lightbox =====
-   Desktop: layar penuh kiri atas, jumlah tengah atas, tutup
-   kanan atas, ketiganya sebaris di atas foto, kotak tombol
-   rata tepi foto, tidak keluar tepi; panah di luar tepi
-   foto dekat, sejajar tengah foto. HP: layar penuh, tutup, dan panah di
-   dalam foto supaya foto tetap selebar layar. "@unasalee"
-   selalu di dalam foto bawah tengah; deskripsi di bawah foto
-   kiri, 2px dari foto. */
+   Desktop: full-screen top left, counter top center, and close
+   top right share a row above the photograph, flush with its
+   edges; arrows sit just outside, vertically centered. Mobile:
+   full-screen, close, and arrows overlay the photograph so it
+   stays full width. The social link overlays the bottom center;
+   the description sits below, left aligned, 2px from the frame. */
 
 .lightbox {
   position: fixed;
@@ -222,8 +222,8 @@ button {
 .lb-figure {
   position: relative;
   margin: 0;
-  /* Ruang 10px di atas baris jumlah: kotak tombol 44px
-     berpusat sejajar jumlah tanpa keluar layar. */
+  /* 10px above the counter row: the 44px button boxes center
+     on the counter without leaving the screen. */
   padding-top: 10px;
   display: flex;
   flex-direction: column;
@@ -233,7 +233,7 @@ button {
   min-width: 0;
 }
 
-/* Baris jumlah tipis 24px, 2px di atas foto. */
+/* Slim 24px counter row, 2px above the photograph. */
 .lb-count {
   height: 24px;
   margin: 0 0 2px;
@@ -252,10 +252,11 @@ button {
 }
 
 .lb-img {
-  /* Kotak foto dikunci dari rasio foto sebelum thumbnail
-     tampil, jadi pergantian ke varian 1600px tidak mengubah
-     ukuran tampil. Rasio diisi main.js; bawaan potret 2:3.
-     10 ruang atas + 24 jumlah + 2 + 2 + deskripsi 21px. */
+  /* The frame is locked to the photograph ratio before the
+     thumbnail shows, so swapping in the 1600px variant does not
+     change the displayed size. main.js sets the ratio; the
+     default is 2:3 portrait. 59px = 10 top space + 24 counter
+     + 2 + 2 + 21 description. */
   width: min(100vw, calc((100vh - 59px) * var(--lb-ratio, 0.6667)));
   width: min(100vw, calc((100dvh - 59px) * var(--lb-ratio, 0.6667)));
   max-width: 100vw;
@@ -271,9 +272,9 @@ button {
   -webkit-user-select: none;
 }
 
-/* Deskripsi bawah foto kiri. Lebar dikunci selebar foto
-   (width 0 + min-width 100%) supaya deskripsi panjang
-   membungkus, tidak melebar melewati foto. */
+/* Description below the photograph, left aligned. Width is
+   locked to the frame (width 0 + min-width 100%) so long text
+   wraps instead of widening past the photograph. */
 .lb-meta {
   align-self: stretch;
   width: 0;
@@ -285,9 +286,9 @@ button {
   opacity: 1;
 }
 
-/* "@unasalee" di dalam foto bawah tengah, tetap bisa
-   diklik, area sentuh 44px, bayangan tipis supaya terbaca
-   di foto terang. */
+/* Social link overlaid at the bottom center of the
+   photograph: clickable, 44px touch area, soft shadow so it
+   stays readable on bright frames. */
 .lb-instagram {
   position: absolute;
   left: 50%;
@@ -336,8 +337,8 @@ button {
 .lb-prev:focus-visible,
 .lb-next:focus-visible { opacity: 1; }
 
-/* Layar penuh dan tutup sama persis 44x44px, berpusat
-   sejajar jumlah, kotak rata tepi foto. */
+/* Full-screen and close are both 44x44px, centered on the
+   counter row, flush with the photograph edges. */
 .lb-close,
 .lb-fullscreen {
   position: absolute;
@@ -356,21 +357,21 @@ button {
 .lb-close {
   right: 0;
   font-size: 34px;
-  /* Glyph &times; duduk di bawah tengah barisnya; bantalan
-     bawah mengangkatnya sejajar ikon dan jumlah. */
+  /* The &times; glyph sits below its line center; bottom
+     padding lifts it level with the icon and counter. */
   padding-bottom: 11px;
 }
 
-/* Ikon layar penuh berganti jadi kecilkan saat aktif.
-   Browser tanpa layar penuh elemen: tombol disembunyikan
-   main.js, aturan ini mengalahkan display flex di atas. */
+/* The full-screen icon becomes a shrink icon while active.
+   Where element full screen is unsupported, main.js hides the
+   button; this rule overrides the flex display above. */
 .lb-fullscreen[hidden] { display: none; }
 .lb-fullscreen .lb-fs-compress { display: none; }
 .lb-fullscreen[aria-pressed="true"] .lb-fs-expand { display: none; }
 .lb-fullscreen[aria-pressed="true"] .lb-fs-compress { display: block; }
 
-/* Panah di luar tepi foto dekat (celah 8px), sejajar tengah
-   foto, tanpa bayangan. */
+/* Arrows just outside the photograph (8px gap), vertically
+   centered, without shadow. */
 .lb-prev,
 .lb-next {
   position: absolute;
@@ -390,7 +391,7 @@ button {
 .lb-prev { left: -52px; }
 .lb-next { right: -52px; }
 
-/* ===== Footer bersih ===== */
+/* ===== Footer ===== */
 
 .site-foot {
   margin-top: 90px;
@@ -412,22 +413,22 @@ button {
 
 .foot-row p { margin: 0; }
 
-/* ===== HP ===== */
+/* ===== Mobile ===== */
 
 @media (max-width: 640px) {
   :root { --edge: 16px; }
 
   .site-head { gap: 8px; }
-  /* Lightbox terbuka: navbar HP sembunyi, tidak tembus
-     samar di belakang latar lightbox. */
+  /* With the lightbox open, the mobile header hides instead
+     of showing faintly through the backdrop. */
   body.lightbox-open .site-head { visibility: hidden; }
   .brand { font-size: 15px; }
-  /* HP: nama kiri, ikon hitam-putih kanan, tanpa label place. */
+  /* Mobile: name left, monochrome icon right, no label. */
   .place-label { display: none; }
   .bw-toggle { grid-column: 3; }
-  /* HP: grid 2 kolom, foto besar selebar penuh,
-     foto kecil berpasangan potret; sisa ekor tak
-     berpasangan tetap ukuran normal, tidak dilebarkan. */
+  /* Mobile: two-column grid, feature tiles full width, small
+     tiles in portrait pairs; an unpaired tail tile keeps its
+     normal size instead of stretching. */
   .mosaic {
     grid-template-columns: repeat(2, 1fr);
     gap: 3px;
@@ -439,21 +440,21 @@ button {
     filter: none;
   }
 
-  /* Lightbox HP: foto rasio asli selebar layar penuh, tidak
-     dicrop. Tutup dan panah di dalam foto; layar penuh
-     dengan ketuk dua kali foto, tanpa tombol. Jumlah tetap
-     rapat di atas foto, deskripsi di bawahnya. */
+  /* Mobile lightbox: natural ratio, full screen width, no
+     crop. Close and arrows overlay the photograph; full screen
+     is a double tap, with no button. The counter stays tight
+     above the frame, the description below it. */
   .lightbox {
-    /* Blok digeser ke atas terasa di HP tinggi; HP pendek
-       geserannya mengecil sendiri supaya tidak terpotong. */
+    /* The block shifts up on tall screens; on short screens
+       the shift shrinks so nothing is cut off. */
     padding-bottom: clamp(0px, calc((100dvh - 700px) / 3), 48px);
   }
   .lb-figure { width: 100vw; }
   .lb-count { font-size: 12px; }
-  /* Tombol layar penuh hanya desktop; HP ketuk dua kali. */
+  /* Full-screen button is desktop only; mobile double-taps. */
   .lb-fullscreen { display: none; }
-  /* Di dalam foto: 10 ruang atas + 24 jumlah + 2 jarak,
-     masuk 6px dari tepi atas foto, 8px dari samping. */
+  /* Inside the frame: 10 top space + 24 counter + 2 gap,
+     then 6px from the top edge and 8px from the side. */
   .lb-close {
     top: 42px;
     right: 8px;

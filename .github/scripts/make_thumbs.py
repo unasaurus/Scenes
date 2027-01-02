@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Tulis kartu bagikan thumbs/og-preview.jpg dari sumber terenkode.
+"""Write the share card thumbs/og-preview.jpg from its encoded source.
 
-Foto asli tidak lagi disimpan di repo; varian WebP 480/800/1600px
-dibuat web upload saat foto ditambahkan. Skrip ini hanya menulis
-ulang kartu bagikan dari og-preview.jpg.b64 di folder yang sama:
-logo putih di atas latar hitam, 1099x1099.
+Only display WebP variants (480/800/1600px) are stored in this
+repository; originals are kept elsewhere. This script only rewrites
+the share card from og-preview.jpg.b64 beside it: a white logo on a
+black background, 1099x1099.
 """
 import base64
 from pathlib import Path
