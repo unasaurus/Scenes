@@ -252,12 +252,17 @@ button {
 }
 
 .lb-img {
+  /* Kotak foto dikunci dari rasio foto sebelum thumbnail
+     tampil, jadi pergantian ke varian 1600px tidak mengubah
+     ukuran tampil. Rasio diisi main.js; bawaan potret 2:3.
+     10 ruang atas + 24 jumlah + 2 + 2 + deskripsi 21px. */
+  width: min(100vw, calc((100vh - 59px) * var(--lb-ratio, 0.6667)));
+  width: min(100vw, calc((100dvh - 59px) * var(--lb-ratio, 0.6667)));
   max-width: 100vw;
-  /* 10 ruang atas + 24 jumlah + 2 + 2 + deskripsi 21px. */
   max-height: calc(100vh - 59px);
   max-height: calc(100dvh - 59px);
-  width: auto;
   height: auto;
+  aspect-ratio: var(--lb-ratio, 0.6667);
   object-fit: contain;
   pointer-events: none;
   transform-origin: center;

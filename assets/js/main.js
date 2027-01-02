@@ -9,6 +9,10 @@
   var bwToggle = document.querySelector(".bw-toggle");
   var photos = [];
   var tiles = [];
+  /* Rasio asli tiap foto, dicatat saat thumbnail atau
+     varian tampil selesai dimuat. Dipakai mengunci kotak
+     lightbox sebelum foto tampil. */
+  var ratios = [];
 
   /* Tombol lingkaran separuh: mosaik hitam-putih,
      lightbox tetap warna. */
@@ -165,6 +169,11 @@
       img.draggable = false;
       img.loading = index < 4 ? "eager" : "lazy";
       img.decoding = "async";
+      img.addEventListener("load", function () {
+        if (img.naturalWidth && img.naturalHeight) {
+          ratios[index] = img.naturalWidth / img.naturalHeight;
+        }
+      });
       img.addEventListener("error", function () {
         if (img.src.indexOf("-480.webp") !== -1) {
           img.src = variantSrc(photo.src, "");
@@ -203,25 +212,40 @@
      layar. HP foto tetap selebar penuh. */
   var lbFigure = lightbox.querySelector(".lb-figure");
   var fitLightbox = function () {
-    lbImg.style.maxHeight = "";
+    /* Lebar sebaris hanya untuk deskripsi dua baris;
+       dibersihkan dulu supaya ukuran CSS berlaku lagi
+       saat layar berubah atau masuk layar penuh. */
+    lbImg.style.width = "";
     if (window.innerWidth <= 640 || lightbox.hidden) return;
     /* offsetHeight, bukan rect: transisi scale foto tidak
-       ikut terhitung. */
+       ikut terhitung. Lebar dikecilkan mengikuti rasio
+       supaya kotak foto menyusut utuh, bukan terpotong. */
     var excess = lbFigure.offsetHeight - window.innerHeight;
-    if (excess > 0) {
-      lbImg.style.maxHeight = (lbImg.offsetHeight - excess) + "px";
+    if (excess > 0 && lbImg.offsetHeight > excess) {
+      var ratio = lbImg.offsetWidth / lbImg.offsetHeight;
+      lbImg.style.width =
+        ((lbImg.offsetHeight - excess) * ratio) + "px";
     }
   };
 
   var preloadNeighbours = function (index) {
     [index - 1, index + 1].forEach(function (n) {
-      var photo = photos[(n + photos.length) % photos.length];
-      if (photo) new Image().src = displaySrc(photo.src);
+      var i = (n + photos.length) % photos.length;
+      var photo = photos[i];
+      if (!photo) return;
+      var img = new Image();
+      img.onload = function () {
+        if (img.naturalWidth && img.naturalHeight) {
+          ratios[i] = img.naturalWidth / img.naturalHeight;
+        }
+      };
+      img.src = displaySrc(photo.src);
     });
   };
 
   var show = function (index) {
     current = (index + photos.length) % photos.length;
+    var shown = current;
     var photo = photos[current];
     var seq = ++showSeq;
     /* Tampilkan thumbnail yang sudah termuat lebih dulu,
@@ -229,10 +253,28 @@
        dimuat. Bila varian belum tersedia, gunakan foto asli. */
     var tileImg = tiles[current] &&
       tiles[current].querySelector("img");
+    /* Kunci rasio kotak sebelum sumber diganti: thumbnail
+       dan varian 1600px tampil di kotak yang sama persis,
+       termasuk foto persegi. Bila rasio belum tercatat,
+       bawaan potret 2:3 dari CSS yang berlaku. */
+    var ratio = ratios[current] ||
+      (tileImg && tileImg.naturalWidth && tileImg.naturalHeight
+        ? tileImg.naturalWidth / tileImg.naturalHeight
+        : 0);
+    if (ratio) {
+      ratios[current] = ratio;
+      lbImg.style.setProperty("--lb-ratio", ratio);
+    } else {
+      lbImg.style.removeProperty("--lb-ratio");
+    }
     lbImg.src = tileImg ? tileImg.src : thumbSrc(photo.src, current);
     var full = new Image();
     full.onload = function () {
+      if (full.naturalWidth && full.naturalHeight) {
+        ratios[shown] = full.naturalWidth / full.naturalHeight;
+      }
       if (seq !== showSeq) return;
+      lbImg.style.setProperty("--lb-ratio", ratios[shown]);
       lbImg.src = full.src;
       fitLightbox();
       preloadNeighbours(current);
