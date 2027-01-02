@@ -56,6 +56,9 @@ photographs so navigation feels instant.
 ├── data/
 │   └── photos.json         the photograph list, in display order
 ├── thumbs/                 WebP display variants (see table above)
+├── .github/
+│   ├── scripts/            check_site.py, make_thumbs.py, og-preview.jpg.b64
+│   └── workflows/          check.yml, thumbs.yml
 ├── favicon.svg             icon for light browser chrome
 ├── favicon-white.svg       icon for dark browser chrome
 ├── apple-touch-icon.png    home-screen icon
@@ -87,6 +90,25 @@ photographs so navigation feels instant.
 
 To remove a photograph, delete its JSON entry and its three variant
 files. To reorder, move entries within the JSON list.
+
+## Automation
+
+Two GitHub Actions workflows keep the repository in shape. Neither is
+needed to preview the site locally.
+
+- **Check site files** (`check.yml`) runs on every push to `main` and on
+  pull requests. It syntax-checks the JavaScript in `assets/js/` with
+  `node --check`, then runs `.github/scripts/check_site.py`: every local
+  `src` in `data/photos.json` must exist in `thumbs/` together with its
+  `-480` and `-1600` variants, no `src` may point at `photos/`, and the
+  local CSS and JavaScript named in `index.html` must exist. External
+  image URLs are skipped. The workflow only reads the repository.
+- **Update share card** (`thumbs.yml`) runs when something under
+  `.github/scripts/`, the workflow file itself, or `thumbs/*.webp`
+  changes, and can be started by hand with `workflow_dispatch`. It
+  decodes `og-preview.jpg.b64` into `thumbs/og-preview.jpg` (a white
+  logo on a black background, 1099×1099) and commits the result back to
+  `main` only if the image changed.
 
 ## Running your own copy
 
