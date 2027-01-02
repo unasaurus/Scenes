@@ -1,98 +1,127 @@
 [
-   {
-    "src": "photos/gw-mirror-selfie.jpg", "place": "Site",
+  {
+    "src": "photos/gw-mirror-selfie.jpg",
+    "place": "Site",
     "description": "Mirror Selfie"
   },
   {
-    "src": "photos/gedung-jogja.jpg", "place": "Building",
+    "src": "photos/gedung-jogja.jpg",
+    "place": "Building",
     "description": "Building"
   },
   {
-    "src": "photos/gedung-madam.jpg", "place": "Building",
+    "src": "photos/gedung-madam.jpg",
+    "place": "Building",
     "description": "Madam"
   },
   {
-    "src": "photos/gedung-k3-mart.jpg", "place": "Building",
+    "src": "photos/gedung-k3-mart.jpg",
+    "place": "Building",
     "description": "K3 Mart"
   },
   {
-    "src": "photos/place-dermagabwi.jpg", "place": "Places",
+    "src": "photos/place-dermagabwi.jpg",
+    "place": "Places",
     "description": "Port Gate"
   },
   {
-    "src": "photos/place-dermagabwi-1.jpg", "place": "Places",
+    "src": "photos/place-dermagabwi-1.jpg",
+    "place": "Places",
     "description": "Ketapang Port"
   },
-   {
-    "src": "photos/gw-tumpak-sewu.jpg", "place": "Vacation",
+  {
+    "src": "photos/gw-tumpak-sewu.jpg",
+    "place": "Vacation",
     "description": "Pose Atmin"
   },
   {
-    "src": "photos/gw-tumpak-sewu-1.jpg", "place": "Vacation",
+    "src": "photos/gw-tumpak-sewu-1.jpg",
+    "place": "Vacation",
     "description": "Tumpak Sewu w/ JKL Team"
   },
   {
-    "src": "photos/gedung-proyek.jpg", "place": "Site",
+    "src": "photos/gedung-proyek.jpg",
+    "place": "Site",
     "description": "Underconstruction"
   },
   {
-    "src": "photos/gedung-proyek-1.jpg", "place": "Site",
+    "src": "photos/gedung-proyek-1.jpg",
+    "place": "Site",
     "description": "Underconstruction"
   },
   {
-    "src": "photos/geddung-tol-road-1.jpg", "place": "Site",
+    "src": "photos/geddung-tol-road-1.jpg",
+    "place": "Site",
     "description": "Stairway to Heaven"
   },
   {
-    "src": "photos/gedung-tol-road.jpg", "place": "Site",
+    "src": "photos/gedung-tol-road.jpg",
+    "place": "Site",
     "description": "TOL Road"
   },
   {
-    "src": "photos/prigi-port.jpg", "place": "Places",
+    "src": "photos/prigi-port.jpg",
+    "place": "Places",
     "description": "Prigi Port"
   },
   {
-    "src": "photos/prigi-port-1.jpg", "place": "Places",
+    "src": "photos/prigi-port-1.jpg",
+    "place": "Places",
     "description": "Prigi Port"
   },
-   {
-    "src": "photos/gw-kkn-tabuhan.jpg", "place": "Vacation",
+  {
+    "src": "photos/gw-kkn-tabuhan.jpg",
+    "place": "Vacation",
     "description": "On The Way Tabuhan Island"
   },
   {
-    "src": "photos/prigi-bay.jpg", "place": "Places",
+    "src": "photos/prigi-bay.jpg",
+    "place": "Places",
     "description": "Tree"
   },
   {
-    "src": "photos/view-HMS.jpg", "place": "Places",
+    "src": "photos/view-HMS.jpg",
+    "place": "Places",
     "description": "Civil Engineering Flags"
   },
   {
-    "src": "photos/potret-sipil.jpg", "place": "People",
+    "src": "photos/potret-sipil.jpg",
+    "place": "People",
     "description": "Engineering Boy"
   },
   {
-    "src": "photos/potret-kahim.jpg", "place": "People",
+    "src": "photos/potret-kahim.jpg",
+    "place": "People",
     "description": "Al Kahim HMS"
   },
   {
-    "src": "photos/potret-wisuda.jpg", "place": "People",
+    "src": "photos/potret-wisuda.jpg",
+    "place": "People",
     "description": "Graduation Party"
   },
   {
-    "src": "photos/gw-jkl-bareng.jpg", "place": "Vacation",
+    "src": "photos/gw-jkl-bareng.jpg",
+    "place": "Vacation",
     "description": "JKL Team on Vacation"
   },
   {
-    "src": "https://unasaleansa.com/images/foto-unas_hu_78c717f94cf3b106.webp", "place": "Author",
+    "src": "https://unasaleansa.com/images/foto-unas_hu_78c717f94cf3b106.webp",
+    "place": "Author",
     "description": "Hi aku atmin 😹 "
   },
   {
-    "src": "photos/gw-jkl.jpg", "place": "Author",
+    "src": "photos/gw-jkl.jpg",
+    "place": "Author",
     "description": "Atmin candid"
   },
   {
-    "src": "photos/about.jpg", "place": "Author",
+    "src": "photos/about.jpg",
+    "place": "Author",
     "description": "Atmin memantau member 👀"
+  },
+  {
+    "src": "photos/sail-20270102-8a0a75.jpg",
+    "place": "Places",
+    "description": "Sail"
   }
 ]
