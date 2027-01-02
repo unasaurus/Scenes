@@ -26,7 +26,8 @@
      clicks and long presses so the image menu does not appear. */
   ["contextmenu", "dragstart"].forEach(function (type) {
     document.addEventListener(type, function (event) {
-      if (event.target.closest(".tile, .lb-shield")) {
+      if (event.target.closest &&
+          event.target.closest(".tile, .lb-shield")) {
         event.preventDefault();
       }
     });
@@ -54,45 +55,32 @@
   var layout = function () {
     if (!tiles.length) return;
     var mobile = window.innerWidth <= 640;
-    var cols = mobile ? 2 : 6;
     /* Tiles keep their normal size in every state, tail
        included: feature tiles full width on mobile, small tiles
        in portrait pairs. An unpaired remainder stays empty
-       beside it instead of stretching. */
-    var spans = tiles.map(function (tile, index) {
-      return isFeature(index) ? { c: 2, r: 2 } : { c: 1, r: 1 };
-    });
-    var place = function () {
-      var spots = new Array(spans.length);
-      if (mobile) {
-        var x = 0, y = 0;
-        spans.forEach(function (span, index) {
-          if (span.c > 1 && x > 0) { x = 0; y++; }
-          spots[index] = { x: x, y: y };
-          x += span.c;
-          if (x >= cols) { x = 0; y += span.r; }
-        });
-      } else {
-        spans.forEach(function (span, index) {
-          var spot = motifSpots[index % 12];
-          spots[index] = {
-            x: spot[0],
-            y: spot[1] + Math.floor(index / 12) * 3
-          };
-        });
-      }
-      return spots;
-    };
-    var spots = place();
-    mosaic.textContent = "";
+       beside it instead of stretching. Every tile is 2:3
+       portrait (see .tile in style.css), feature tiles included,
+       so only position and span are set here. Existing tiles are
+       left in place so a resize does not drop keyboard focus. */
+    var status = mosaic.querySelector(".mosaic-status");
+    if (status) status.remove();
+    var x = 0, y = 0;
     tiles.forEach(function (tile, index) {
-      var span = spans[index], spot = spots[index];
-      tile.style.gridColumn = (spot.x + 1) + " / span " + span.c;
-      tile.style.gridRow = (spot.y + 1) + " / span " + span.r;
-      /* One cell is 2:3 portrait, so tile ratio follows the
-         columns and rows it spans. */
-      tile.style.aspectRatio = span.c + " / " + (span.r * 1.5);
-      mosaic.appendChild(tile);
+      var feature = isFeature(index);
+      var span = feature ? 2 : 1;
+      var spot;
+      if (mobile) {
+        if (feature && x > 0) { x = 0; y++; }
+        spot = { x: x, y: y };
+        x += span;
+        if (x >= 2) { x = 0; y += span; }
+      } else {
+        var motif = motifSpots[index % 12];
+        spot = { x: motif[0], y: motif[1] + Math.floor(index / 12) * 3 };
+      }
+      tile.style.gridColumn = (spot.x + 1) + " / span " + span;
+      tile.style.gridRow = (spot.y + 1) + " / span " + span;
+      if (tile.parentNode !== mosaic) mosaic.appendChild(tile);
     });
   };
   var queueLayout = function () {
@@ -146,6 +134,7 @@
   var displaySrc = function (src) { return variantSrc(src, "-1600"); };
 
   var build = function (list) {
+    if (!Array.isArray(list)) throw new Error("photos.json is not a list");
     photos = list.map(function (photo) {
       return {
         src: photo.src || "",
@@ -173,10 +162,12 @@
         }
       });
       img.addEventListener("error", function () {
-        if (img.src.indexOf("-480.webp") !== -1) {
-          img.src = variantSrc(photo.src, "");
-        } else if (img.src.indexOf("/thumbs/") !== -1) {
-          img.src = photo.src;
+        /* Fall back -480 -> 800 once. Comparing resolved URLs
+           keeps a missing 800px variant from retrying itself
+           in an endless error loop; the tile then hides. */
+        var fallback = new URL(photo.src, window.location.href).href;
+        if (img.src.indexOf("-480.webp") !== -1 && img.src !== fallback) {
+          img.src = fallback;
         } else {
           tile.hidden = true;
         }
@@ -188,6 +179,11 @@
     });
     document.getElementById("photo-count").textContent =
       photos.length + (photos.length === 1 ? " photograph" : " photographs");
+    if (!photos.length) {
+      var status = mosaic.querySelector(".mosaic-status");
+      if (status) status.textContent = "No photographs yet.";
+      return;
+    }
     layout();
   };
 
@@ -198,6 +194,7 @@
   var lbShield = lightbox.querySelector(".lb-shield");
   var lbCount = lightbox.querySelector(".lb-count");
   var lbDescription = lightbox.querySelector(".lb-description");
+  var lbClose = lightbox.querySelector(".lb-close");
   var current = 0;
   var lastFocus = null;
 
@@ -227,8 +224,14 @@
   };
 
   var preloadNeighbours = function (index) {
+    /* With one or two photographs the neighbours are the current
+       photograph or each other; preload each at most once. */
+    var seen = {};
+    seen[index] = true;
     [index - 1, index + 1].forEach(function (n) {
       var i = (n + photos.length) % photos.length;
+      if (seen[i]) return;
+      seen[i] = true;
       var photo = photos[i];
       if (!photo) return;
       var img = new Image();
@@ -272,15 +275,20 @@
         ratios[shown] = full.naturalWidth / full.naturalHeight;
       }
       if (seq !== showSeq) return;
-      lbImg.style.setProperty("--lb-ratio", ratios[shown]);
+      if (ratios[shown]) {
+        lbImg.style.setProperty("--lb-ratio", ratios[shown]);
+      }
       lbImg.src = full.src;
       fitLightbox();
       preloadNeighbours(current);
     };
     full.onerror = function () {
       if (seq !== showSeq) return;
-      if (full.src.indexOf("-1600.webp") !== -1) {
-        full.src = photo.src;
+      /* Fall back to the 800px variant once, never to the URL
+         that just failed. */
+      var fallback = new URL(photo.src, window.location.href).href;
+      if (full.src !== fallback) {
+        full.src = fallback;
       } else {
         preloadNeighbours(current);
       }
@@ -317,10 +325,11 @@
     document.body.style.overflow = "hidden";
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
-        lightbox.classList.add("open");
+        /* A close within these two frames wins. */
+        if (!lightbox.hidden) lightbox.classList.add("open");
       });
     });
-    lightbox.querySelector(".lb-close").focus({ preventScroll: true });
+    lbClose.focus({ preventScroll: true });
   };
 
   var close = function () {
@@ -364,9 +373,7 @@
     document.addEventListener("fullscreenchange", syncFullscreen);
   }
 
-  lightbox.querySelector(".lb-close").addEventListener("click", function () {
-    close();
-  });
+  lbClose.addEventListener("click", close);
   lightbox.querySelector(".lb-prev").addEventListener("click", function () {
     show(current - 1);
   });
@@ -380,8 +387,12 @@
   document.addEventListener("keydown", function (event) {
     if (lightbox.hidden) return;
     if (event.key === "Tab") {
-      var focusable = Array.prototype.slice.call(
-        lightbox.querySelectorAll("button, a[href]"));
+      /* Visible controls only: the full-screen button is hidden
+         on mobile and where element full screen is unsupported,
+         and must not anchor the trap. */
+      var focusable = Array.prototype.filter.call(
+        lightbox.querySelectorAll("button, a[href]"),
+        function (el) { return el.offsetParent !== null; });
       var first = focusable[0];
       var last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) {

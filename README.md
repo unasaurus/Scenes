@@ -99,10 +99,12 @@ needed to preview the site locally.
 - **Check site files** (`check.yml`) runs on every push to `main` and on
   pull requests. It syntax-checks the JavaScript in `assets/js/` with
   `node --check`, then runs `.github/scripts/check_site.py`: every local
-  `src` in `data/photos.json` must exist in `thumbs/` together with its
-  `-480` and `-1600` variants, no `src` may point at `photos/`, and the
-  local CSS and JavaScript named in `index.html` must exist. External
-  image URLs are skipped. The workflow only reads the repository.
+  `src` in `data/photos.json` must be a flat `thumbs/name.webp` path
+  (no duplicates) whose file exists together with its `-480` and
+  `-1600` variants, no `src` may point at `photos/`, and the local
+  stylesheet, script, and icons named in `index.html` must exist.
+  External image URLs are skipped. The workflow only reads the
+  repository.
 - **Update share card** (`thumbs.yml`) runs when something under
   `.github/scripts/`, the workflow file itself, or `thumbs/*.webp`
   changes, and can be started by hand with `workflow_dispatch`. It

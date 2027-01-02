@@ -143,7 +143,7 @@ button {
   transition: opacity 0.35s ease, filter 0.35s ease;
 }
 
-/* Tile position, span, and ratio are set by main.js. */
+/* Tile position and span are set by main.js. */
 
 .tile img {
   position: absolute;
@@ -268,8 +268,6 @@ button {
   pointer-events: none;
   transform-origin: center;
   transition: transform 0.35s ease;
-  user-select: none;
-  -webkit-user-select: none;
 }
 
 /* Description below the photograph, left aligned. Width is
@@ -283,7 +281,6 @@ button {
   color: var(--lb-ink);
   font-size: 15px;
   line-height: 1.4;
-  opacity: 1;
 }
 
 /* Social link overlaid at the bottom center of the
@@ -349,7 +346,6 @@ button {
   justify-content: center;
   width: 44px;
   height: 44px;
-  padding: 0;
 }
 
 .lb-fullscreen { left: 0; }
@@ -382,7 +378,6 @@ button {
   justify-content: center;
   width: 44px;
   height: 64px;
-  padding: 0;
   font-size: 44px;
   color: #ffffff;
   transform: translateY(-50%);
@@ -463,8 +458,6 @@ button {
   .lb-stage { width: 100vw; }
   .lb-img {
     width: 100vw;
-    max-width: 100vw;
-    height: auto;
     max-height: none;
   }
   .lb-meta {
@@ -474,9 +467,7 @@ button {
   .lb-instagram { font-size: 13px; }
   .lb-prev,
   .lb-next {
-    width: 44px;
     font-size: 32px;
-    color: #ffffff;
     opacity: 0.55;
   }
   .lb-prev { left: 0; }
@@ -485,5 +476,6 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile, .tile img, .bw-toggle, .lightbox, .lb-img, .lb-instagram { transition: none; }
+  .tile, .tile img, .bw-toggle, .lightbox, .lb-img, .lb-instagram,
+  .lb-close, .lb-fullscreen, .lb-prev, .lb-next { transition: none; }
 }
