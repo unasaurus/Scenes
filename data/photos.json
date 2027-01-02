@@ -5,19 +5,19 @@
     "description": "Mirror Selfie"
   },
   {
-    "src": "photos/gedung-jogja.jpg",
-    "place": "Building",
-    "description": "Building"
+    "src": "photos/obelix-sea-view-20270102-d63097.jpg",
+    "place": "Places",
+    "description": "Obelix Sea View"
   },
   {
-    "src": "photos/gedung-madam.jpg",
-    "place": "Building",
-    "description": "Madam"
+    "src": "photos/obelix-sea-view-20270102-002fd8.jpg",
+    "place": "Places",
+    "description": "Obelix Sea View"
   },
   {
-    "src": "photos/gedung-k3-mart.jpg",
-    "place": "Building",
-    "description": "K3 Mart"
+    "src": "photos/sail-20270102-8a0a75.jpg",
+    "place": "Places",
+    "description": "Sail"
   },
   {
     "src": "photos/place-dermagabwi.jpg",
@@ -120,18 +120,18 @@
     "description": "Atmin candid"
   },
   {
-    "src": "photos/sail-20270102-8a0a75.jpg",
-    "place": "Places",
-    "description": "Sail"
+    "src": "photos/gedung-jogja.jpg",
+    "place": "Building",
+    "description": "Building"
   },
   {
-    "src": "photos/obelix-sea-view-20270102-d63097.jpg",
-    "place": "Places",
-    "description": "Obelix Sea View"
+    "src": "photos/gedung-madam.jpg",
+    "place": "Building",
+    "description": "Madam"
   },
   {
-    "src": "photos/obelix-sea-view-20270102-002fd8.jpg",
-    "place": "Places",
-    "description": "Obelix Sea View"
+    "src": "photos/gedung-k3-mart.jpg",
+    "place": "Building",
+    "description": "K3 Mart"
   }
 ]
